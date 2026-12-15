@@ -74,8 +74,21 @@ def parse_simple_yaml(text: str) -> dict[str, Any]:
             return int(val)
         return val
 
+    def _strip_comment(raw: str) -> str:
+        """Cut a trailing `#` comment that sits outside quotes (YAML semantics)."""
+        in_single = in_double = False
+        for idx, ch in enumerate(raw):
+            if ch == "'" and not in_double:
+                in_single = not in_single
+            elif ch == '"' and not in_single:
+                in_double = not in_double
+            elif ch == "#" and not in_single and not in_double:
+                if idx == 0 or raw[idx - 1] in " \t":
+                    return raw[:idx]
+        return raw
+
     for raw_line in text.splitlines():
-        line = raw_line.split("#", 1)[0].rstrip()
+        line = _strip_comment(raw_line).rstrip()
         if not line.strip():
             continue
         if line.lstrip().startswith("- ") and current_key is not None:
