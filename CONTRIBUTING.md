@@ -1,5 +1,7 @@
 # Contributing a New Lesson
 
+> Before authoring a lesson from the backlog, read the full [Lesson Authoring Guidelines](guides/lesson-authoring-guidelines.md) (and [AGENTS.md](AGENTS.md) if working as an AI coding agent).
+
 Every lesson in `learn` is a self-contained directory under `curriculum/<track-id>/<nn>-<slug>/`:
 
 ```text
@@ -40,4 +42,9 @@ summary: "One-line summary shown in PATH_BY_LEVEL.md and `./learn info`."
    ./learn start <lesson-id> --force
    ./learn test <lesson-id>
    ```
-4. Update `ROADMAP.md` to mark the lesson `[x]`.
+4. Update `curriculum/lesson_plan.json` (`"status": "published"` and `"readme_path"`), regenerate `ROADMAP.md`, and validate the plan:
+   ```bash
+   python3 tools/sync_github_backlog.py --sync-roadmap
+   python3 tools/sync_github_backlog.py --dry-run
+   ```
+5. Reference `Closes #<issue-number>` in your commit/PR if closing a backlog issue.
