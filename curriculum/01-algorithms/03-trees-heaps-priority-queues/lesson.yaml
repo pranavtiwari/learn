@@ -1,0 +1,11 @@
+id: 01-03
+slug: trees-heaps-priority-queues
+title: "Trees, Heaps & Priority Queues"
+track: 01-algorithms
+level: L1
+order: 2
+language: python
+estimated_minutes: 60
+prerequisites: [01-01]
+tags: [algorithms, heaps, priority-queue, trees]
+summary: "Implement cache-friendly d-ary heaps, indexed priority queues with decrease-key, and balanced ordered trees."

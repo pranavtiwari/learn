@@ -1,0 +1,11 @@
+id: 00-03
+slug: debugging-logging-rca
+title: "Debugging, Logging & Root-Cause Analysis"
+track: 00-foundations
+level: L1
+order: 3
+language: python
+estimated_minutes: 60
+prerequisites: [00-02]
+tags: [debugging, logging, observability, root-cause-analysis]
+summary: "Apply structured logging, correlation IDs, and systematic hypothesis-driven debugging to isolate root causes rapidly."

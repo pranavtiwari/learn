@@ -2,4 +2,6 @@
 
 **Primary Language:** `rust`
 
-_No lessons published in this track yet. See [ROADMAP.md](../ROADMAP.md) for the planned syllabus and [CONTRIBUTING.md](../CONTRIBUTING.md) to add a lesson._
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `03-01` | [Bits, Memory, Pointers & Binary Serialization](../curriculum/03-systems-os/01-bits-memory-binary-serialization/README.md) | **L1** | `rust` | 60m | — |

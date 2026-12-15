@@ -1,0 +1,11 @@
+id: 01-01
+slug: complexity-amortization-memory-layout
+title: "Complexity, Amortization & Memory Layout"
+track: 01-algorithms
+level: L1
+order: 1
+language: python
+estimated_minutes: 60
+prerequisites: []
+tags: [algorithms, amortized-analysis, dynamic-array, memory-layout]
+summary: "Analyze amortized complexity via potential functions and measure how contiguous memory layout beats pointer-heavy structures."

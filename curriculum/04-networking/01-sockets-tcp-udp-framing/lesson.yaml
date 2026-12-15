@@ -1,0 +1,11 @@
+id: 04-01
+slug: sockets-tcp-udp-framing
+title: "Sockets, TCP/UDP & Length-Prefixed Framing"
+track: 04-networking
+level: L1
+order: 3
+language: go
+estimated_minutes: 60
+prerequisites: []
+tags: [networking, tcp, udp, framing, sockets]
+summary: "Overcome TCP's byte-stream semantics with length-prefixed framing, partial-read handling, timeouts, and UDP datagram multiplexers."

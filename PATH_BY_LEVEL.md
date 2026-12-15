@@ -6,9 +6,17 @@ Jump directly to the tier that matches your current experience.
 
 | ID | Lesson | Track | Language | Est. Time | Summary |
 |---|---|---|---|---|---|
+| `00-01` | [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) | `00-foundations` | `python` | 60m | Design cohesive Python modules with clear boundary contracts, explicit error models, and composable interfaces. |
+| `01-01` | [Complexity, Amortization & Memory Layout](curriculum/01-algorithms/01-complexity-amortization-memory-layout/README.md) | `01-algorithms` | `python` | 60m | Analyze amortized complexity via potential functions and measure how contiguous memory layout beats pointer-heavy structures. |
 | `01-02` | [Hash Tables & Robin Hood Hashing](curriculum/01-algorithms/02-robin-hood-hashing/README.md) | `01-algorithms` | `python` | 60m | Build an open-addressing hash map with Robin Hood probing, backward-shift deletion, and dynamic resizing. |
+| `00-02` | [Testing Mastery: Unit, Property-Based & Fuzzing](curriculum/00-foundations/02-testing-mastery-property-fuzz/README.md) | `00-foundations` | `python` | 60m | Build deterministic unit suites, stateful property-based invariants, and coverage-guided fuzz harnesses in pure Python. |
+| `01-03` | [Trees, Heaps & Priority Queues](curriculum/01-algorithms/03-trees-heaps-priority-queues/README.md) | `01-algorithms` | `python` | 60m | Implement cache-friendly d-ary heaps, indexed priority queues with decrease-key, and balanced ordered trees. |
 | `02-01` | [Git Internals from Scratch](curriculum/02-version-control/01-git-internals/README.md) | `02-version-control` | `python` | 60m | Implement a working mini-Git object store (blobs, trees, commits) binary-compatible with real Git. |
+| `02-02` | [Branching, Rebasing, Bisect & History Recovery](curriculum/02-version-control/02-branching-rebasing-bisect/README.md) | `02-version-control` | `python` | 60m | Master Git DAG operations programmatically: lowest common ancestors, cherry-picking, interactive rebase planning, and automated bisect. |
 | `08-01` | [Hashing, HMAC, Constant-Time & Password KDFs](curriculum/08-cryptography-security/01-hashing-hmac-kdf/README.md) | `08-cryptography-security` | `python` | 60m | Implement constant-time comparison, RFC 2104 HMAC-SHA256 from raw SHA-256, salted PBKDF2 password hashing, and signed expiring tokens. |
+| `00-03` | [Debugging, Logging & Root-Cause Analysis](curriculum/00-foundations/03-debugging-logging-rca/README.md) | `00-foundations` | `python` | 60m | Apply structured logging, correlation IDs, and systematic hypothesis-driven debugging to isolate root causes rapidly. |
+| `03-01` | [Bits, Memory, Pointers & Binary Serialization](curriculum/03-systems-os/01-bits-memory-binary-serialization/README.md) | `03-systems-os` | `rust` | 60m | Master endianness, struct alignment/padding, varint encoding, and zero-allocation binary wire codecs in Rust. |
+| `04-01` | [Sockets, TCP/UDP & Length-Prefixed Framing](curriculum/04-networking/01-sockets-tcp-udp-framing/README.md) | `04-networking` | `go` | 60m | Overcome TCP's byte-stream semantics with length-prefixed framing, partial-read handling, timeouts, and UDP datagram multiplexers. |
 
 ## L2 (Builder)
 
