@@ -1,0 +1,11 @@
+id: 09-06
+slug: deterministic-evals-rag-agents
+title: "Deterministic Evals, RAG & Sandboxed Tool-Calling Agents"
+track: 09-ai-systems
+level: L3
+order: 17
+language: python
+estimated_minutes: 75
+prerequisites: [01-06, 09-02]
+tags: [rag, bm25, vector-search, rrf, agents, tool-calling, evals, metrics]
+summary: "Build a hybrid BM25+vector RAG retriever, a schema-validated tool-calling loop, and a reproducible precision/recall/faithfulness eval harness."

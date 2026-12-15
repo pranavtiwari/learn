@@ -1,0 +1,11 @@
+id: 14-05
+slug: numerical-linalg-optimization
+title: "Numerical Linear Algebra & Optimization (LU/Cholesky, SVD & Gradient Methods)"
+track: 14-numerical-quant
+level: L3
+order: 16
+language: python
+estimated_minutes: 90
+prerequisites: [14-01]
+tags: [numerical-linear-algebra, lu-decomposition, cholesky, qr, svd, jacobi-eigen, power-iteration, conjugate-gradient, lbfgs, condition-number]
+summary: "Implement partial-pivoted LU, Cholesky decomposition, power/Jacobi SVD, and L-BFGS/conjugate gradient solvers from scratch in pure Python."

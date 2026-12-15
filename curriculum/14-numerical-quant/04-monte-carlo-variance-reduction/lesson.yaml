@@ -1,0 +1,11 @@
+id: 14-04
+slug: monte-carlo-variance-reduction
+title: "Monte Carlo Simulation, Variance Reduction & Tail-Risk Estimation"
+track: 14-numerical-quant
+level: L3
+order: 16
+language: python
+estimated_minutes: 75
+prerequisites: [14-01]
+tags: [monte-carlo, variance-reduction, antithetic, control-variate, stratified, importance-sampling, bootstrap, var]
+summary: "Accelerate Monte Carlo convergence using antithetic variates, control variates, and importance sampling for rare tail events and risk metrics."

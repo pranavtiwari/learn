@@ -1,0 +1,11 @@
+id: 09-04
+slug: training-loops-adamw-tiny-lm
+title: "Training Loops, AdamW & Tiny Language Model"
+track: 09-ai-systems
+level: L3
+order: 16
+language: python
+estimated_minutes: 90
+prerequisites: [09-03]
+tags: [ai, llm, training, adamw, cross-entropy, pytorch, from-scratch]
+summary: "Assemble an end-to-end GPT training loop with cross-entropy loss, gradient clipping, cosine warmup schedules, and decoupled AdamW."
