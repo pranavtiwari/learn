@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (52) | `[ ]` Planned (51) | **Total:** 103 units across 18 tracks
+Status legend: `[x]` Published & tested (56) | `[ ]` Planned (47) | **Total:** 103 units across 18 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -48,7 +48,7 @@ Status legend: `[x]` Published & tested (52) | `[ ]` Planned (51) | **Total:** 1
 - [ ] `05-03` LSM-Trees, Memtables & SSTables (L3)
 - [ ] `05-04` Disk-Backed B+Tree Index (L3)
 - [ ] `05-05` Volcano Query Execution Engine (L3)
-- [ ] `05-06` Transactions, ACID & Snapshot Isolation (MVCC) (L4)
+- [x] `05-06` [Transactions, ACID & Snapshot Isolation (MVCC)](curriculum/05-storage-systems/06-transactions-acid-mvcc/README.md) (L4)
 - [x] `05-07` [SQL Mastery, Composite Indexes & Query Plan Optimization](curriculum/05-storage-systems/07-sql-mastery-query-optimization/README.md) (L2)
 
 ## Track 06: Distributed Systems (`go`)
@@ -57,7 +57,7 @@ Status legend: `[x]` Published & tested (52) | `[ ]` Planned (51) | **Total:** 1
 - [x] `06-03` [Partitioning & Consistent Hashing](curriculum/06-distributed-systems/03-consistent-hashing/README.md) (L3)
 - [ ] `06-04` Replication: Leader-Follower & Dynamo Quorums (L3)
 - [x] `06-05` [Consensus: Raft Leader Election & Log Replication](curriculum/06-distributed-systems/05-raft-consensus/README.md) (L4)
-- [ ] `06-06` Distributed Transactions (2PC) & Outbox Pattern (L4)
+- [x] `06-06` [Distributed Transactions (2PC) & Outbox Pattern](curriculum/06-distributed-systems/06-distributed-transactions-2pc-outbox/README.md) (L4)
 
 ## Track 07: Cloud Deployments, Containers & SRE (`go`)
 - [x] `07-01` [Containers from Scratch & Multi-Stage Dockerfiles](curriculum/07-cloud-sre/01-containers-from-scratch/README.md) (L2)
@@ -107,11 +107,11 @@ Status legend: `[x]` Published & tested (52) | `[ ]` Planned (51) | **Total:** 1
 - [ ] `12-05` Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues (L4)
 
 ## Track 13: Deterministic Simulation, Verification & Reliability (`go`)
-- [ ] `13-01` Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock) (L4)
+- [x] `13-01` [Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock)](curriculum/13-simulation-verification/01-deterministic-simulation-testing/README.md) (L4)
 - [x] `13-02` [The Tail at Scale: Hedged Requests & Load Shedding](curriculum/13-simulation-verification/02-tail-at-scale/README.md) (L3)
 - [ ] `13-03` Zero-Downtime Schema Migrations (Expand-and-Contract & Dual-Write Verification) (L3)
 - [ ] `13-04` Model Checking, State-Space Exploration & Invariant Checking (Mini TLA+) (L3)
-- [ ] `13-05` Linearizability Checking & Jepsen-Style Fault Harnesses (L4)
+- [x] `13-05` [Linearizability Checking & Jepsen-Style Fault Harnesses](curriculum/13-simulation-verification/05-linearizability-jepsen-harnesses/README.md) (L4)
 
 ## Track 14: Numerical Computing, Probability & Quantitative Engineering (`python`)
 - [x] `14-01` [Floating-Point Survival Guide: Log-Sum-Exp & Softmax Stability](curriculum/14-numerical-quant/01-floating-point-stability/README.md) (L2)

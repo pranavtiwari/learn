@@ -1,0 +1,11 @@
+id: 13-01
+slug: deterministic-simulation-testing
+title: "Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock)"
+track: 13-simulation-verification
+level: L4
+order: 24
+language: go
+estimated_minutes: 105
+prerequisites: [06-02, 06-05]
+tags: [simulation, deterministic-testing, fault-injection, virtual-time, seeded-rng, verification]
+summary: "Build a single-process deterministic discrete-event simulator with virtual clocks, seeded PRNGs, packet drops/partitions, and crash-restart injection."
