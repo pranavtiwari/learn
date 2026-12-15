@@ -1,0 +1,11 @@
+id: 06-06
+slug: distributed-transactions-2pc-outbox
+title: "Distributed Transactions (2PC) & Outbox Pattern"
+track: 06-distributed-systems
+level: L4
+order: 24
+language: go
+estimated_minutes: 105
+prerequisites: [06-05, 05-01]
+tags: [distributed-systems, transactions, two-phase-commit, wal, outbox, saga, recovery]
+summary: "Implement a WAL-backed Two-Phase Commit coordinator/participant protocol alongside the transactional Outbox + Saga compensation pattern."

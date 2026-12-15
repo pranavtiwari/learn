@@ -1,0 +1,11 @@
+id: 05-06
+slug: transactions-acid-mvcc
+title: "Transactions, ACID & Snapshot Isolation (MVCC)"
+track: 05-storage-systems
+level: L4
+order: 23
+language: go
+estimated_minutes: 120
+prerequisites: [05-03, 05-04]
+tags: [storage, databases, mvcc, transactions, acid, snapshot-isolation, ssi]
+summary: "Implement Multi-Version Concurrency Control with timestamp-ordered version chains, Snapshot Isolation, and Serializable SSI conflict detection."
