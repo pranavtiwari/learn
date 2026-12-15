@@ -1,0 +1,11 @@
+id: 00-02
+slug: testing-mastery-property-fuzz
+title: "Testing Mastery: Unit, Property-Based & Fuzzing"
+track: 00-foundations
+level: L1
+order: 2
+language: python
+estimated_minutes: 60
+prerequisites: [00-01]
+tags: [testing, property-based, fuzzing, shrinking]
+summary: "Build deterministic unit suites, stateful property-based invariants, and coverage-guided fuzz harnesses in pure Python."

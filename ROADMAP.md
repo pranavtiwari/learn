@@ -1,19 +1,19 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (17) | `[ ]` Planned (86) | **Total:** 103 units across 18 tracks
+Status legend: `[x]` Published & tested (25) | `[ ]` Planned (78) | **Total:** 103 units across 18 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
-- [ ] `00-01` Clean Code, Modularity & API Design (L1)
-- [ ] `00-02` Testing Mastery: Unit, Property-Based & Fuzzing (L1)
-- [ ] `00-03` Debugging, Logging & Root-Cause Analysis (L1)
+- [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
+- [x] `00-02` [Testing Mastery: Unit, Property-Based & Fuzzing](curriculum/00-foundations/02-testing-mastery-property-fuzz/README.md) (L1)
+- [x] `00-03` [Debugging, Logging & Root-Cause Analysis](curriculum/00-foundations/03-debugging-logging-rca/README.md) (L1)
 - [x] `00-04` [Concurrency: Bounded Queue & Worker Pool](curriculum/00-foundations/04-concurrency-primitives/README.md) (L2)
 - [ ] `00-05` Back-of-the-Envelope Estimation — Jeff Dean's Numbers (L2)
 - [ ] `00-06` Reading & Refactoring Legacy Codebases — Characterization Tests & Seams (L2)
 
 ## Track 01: Algorithms & Practical Data Structures (`python`)
-- [ ] `01-01` Complexity, Amortization & Memory Layout (L1)
+- [x] `01-01` [Complexity, Amortization & Memory Layout](curriculum/01-algorithms/01-complexity-amortization-memory-layout/README.md) (L1)
 - [x] `01-02` [Hash Tables & Robin Hood Hashing](curriculum/01-algorithms/02-robin-hood-hashing/README.md) (L1)
-- [ ] `01-03` Trees, Heaps & Priority Queues (L1)
+- [x] `01-03` [Trees, Heaps & Priority Queues](curriculum/01-algorithms/03-trees-heaps-priority-queues/README.md) (L1)
 - [ ] `01-04` Graphs, Shortest Paths & Dependency Resolution (L2)
 - [ ] `01-05` Dynamic Programming & Myers Diff Algorithm (L2)
 - [ ] `01-06` Tries, Inverted Indexes & Full-Text Search (L2)
@@ -21,13 +21,13 @@ Status legend: `[x]` Published & tested (17) | `[ ]` Planned (86) | **Total:** 1
 
 ## Track 02: Version Control & Engineering Workflow (`python`)
 - [x] `02-01` [Git Internals from Scratch](curriculum/02-version-control/01-git-internals/README.md) (L1)
-- [ ] `02-02` Branching, Rebasing, Bisect & History Recovery (L1)
+- [x] `02-02` [Branching, Rebasing, Bisect & History Recovery](curriculum/02-version-control/02-branching-rebasing-bisect/README.md) (L1)
 - [ ] `02-03` Code Review, CI Pipelines & Release Engineering (L2)
 - [ ] `02-04` Content-Addressed Incremental Build Runner — Mini Bazel / Make (L2)
 - [ ] `02-05` Packfiles, Delta Compression & Three-Way Merge Engine (L3)
 
 ## Track 03: Computer Systems, OS & Performance Engineering (`rust`)
-- [ ] `03-01` Bits, Memory, Pointers & Binary Serialization (L1)
+- [x] `03-01` [Bits, Memory, Pointers & Binary Serialization](curriculum/03-systems-os/01-bits-memory-binary-serialization/README.md) (L1)
 - [ ] `03-02` Processes, Virtual Memory & Unix Shell from Scratch (L2)
 - [ ] `03-03` Event Loops, Non-Blocking I/O & Async Runtimes (L3)
 - [ ] `03-04` CPU Caches, Profiling & 10x Performance Optimization (L3)
@@ -35,7 +35,7 @@ Status legend: `[x]` Published & tested (17) | `[ ]` Planned (86) | **Total:** 1
 - [ ] `03-06` Linux & Production Forensics — FD Leaks, Thread Dumps & Flamegraphs (L2)
 
 ## Track 04: Networking & Web Internals (`go`)
-- [ ] `04-01` Sockets, TCP/UDP & Length-Prefixed Framing (L1)
+- [x] `04-01` [Sockets, TCP/UDP & Length-Prefixed Framing](curriculum/04-networking/01-sockets-tcp-udp-framing/README.md) (L1)
 - [x] `04-02` [HTTP/1.1 Server from Raw Sockets](curriculum/04-networking/02-http-from-sockets/README.md) (L2)
 - [ ] `04-03` DNS Packet Parser & Resolver Client (L2)
 - [ ] `04-04` L7 Load Balancer & Token-Bucket Rate Limiter (L3)

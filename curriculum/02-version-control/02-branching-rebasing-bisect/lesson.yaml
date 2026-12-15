@@ -1,0 +1,11 @@
+id: 02-02
+slug: branching-rebasing-bisect
+title: "Branching, Rebasing, Bisect & History Recovery"
+track: 02-version-control
+level: L1
+order: 2
+language: python
+estimated_minutes: 60
+prerequisites: [02-01]
+tags: [git, dag, rebase, bisect, reflog]
+summary: "Master Git DAG operations programmatically: lowest common ancestors, cherry-picking, interactive rebase planning, and automated bisect."

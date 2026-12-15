@@ -1,0 +1,11 @@
+id: 03-01
+slug: bits-memory-binary-serialization
+title: "Bits, Memory, Pointers & Binary Serialization"
+track: 03-systems-os
+level: L1
+order: 3
+language: rust
+estimated_minutes: 60
+prerequisites: []
+tags: [rust, binary-serialization, endianness, varint]
+summary: "Master endianness, struct alignment/padding, varint encoding, and zero-allocation binary wire codecs in Rust."

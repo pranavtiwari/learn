@@ -1,0 +1,11 @@
+id: 00-01
+slug: clean-code-api-design
+title: "Clean Code, Modularity & API Design"
+track: 00-foundations
+level: L1
+order: 1
+language: python
+estimated_minutes: 60
+prerequisites: []
+tags: [clean-code, api-design, modularity, dependency-injection]
+summary: "Design cohesive Python modules with clear boundary contracts, explicit error models, and composable interfaces."
