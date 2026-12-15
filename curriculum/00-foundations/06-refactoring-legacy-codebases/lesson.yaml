@@ -1,0 +1,11 @@
+id: 00-06
+slug: refactoring-legacy-codebases
+title: "Reading & Refactoring Legacy Codebases — Characterization Tests & Seams"
+track: 00-foundations
+level: L2
+order: 4
+language: python
+estimated_minutes: 75
+prerequisites: [00-02, 00-03]
+tags: [refactoring, legacy-code, characterization-tests, seams, strangler-fig, dependency-injection]
+summary: "Safely evolve untested legacy code by introducing seams, writing characterization tests, and decomposing monoliths incrementally."

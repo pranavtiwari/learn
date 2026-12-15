@@ -1,0 +1,11 @@
+id: 03-06
+slug: linux-production-forensics
+title: "Linux & Production Forensics — FD Leaks, Thread Dumps & Flamegraphs"
+track: 03-systems-os
+level: L2
+order: 5
+language: rust
+estimated_minutes: 75
+prerequisites: [03-02]
+tags: [forensics, flamegraphs, fd-leaks, thread-dumps, deadlock, profiling]
+summary: "Build diagnostic tooling to fold stack samples into flamegraphs, detect file-descriptor leaks, and pinpoint lock contention."

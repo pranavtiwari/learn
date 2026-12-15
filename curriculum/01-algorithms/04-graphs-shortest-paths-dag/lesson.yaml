@@ -1,0 +1,11 @@
+id: 01-04
+slug: graphs-shortest-paths-dag
+title: "Graphs, Shortest Paths & Dependency Resolution"
+track: 01-algorithms
+level: L2
+order: 3
+language: python
+estimated_minutes: 75
+prerequisites: [01-02, 01-03]
+tags: [algorithms, graphs, shortest-paths, topological-sort, scc]
+summary: "Master topological sorting, cycle diagnostics, Tarjan strongly connected components, and Dijkstra/A* shortest paths."

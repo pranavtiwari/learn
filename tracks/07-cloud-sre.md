@@ -2,4 +2,7 @@
 
 **Primary Language:** `go`
 
-_No lessons published in this track yet. See [ROADMAP.md](../ROADMAP.md) for the planned syllabus and [CONTRIBUTING.md](../CONTRIBUTING.md) to add a lesson._
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `07-01` | [Containers from Scratch & Multi-Stage Dockerfiles](../curriculum/07-cloud-sre/01-containers-from-scratch/README.md) | **L2** | `go` | 75m | `04-02` |
+| `07-02` | [Kubernetes Control Loops & Production Manifests](../curriculum/07-cloud-sre/02-kubernetes-control-loops/README.md) | **L2** | `go` | 90m | `07-01` |

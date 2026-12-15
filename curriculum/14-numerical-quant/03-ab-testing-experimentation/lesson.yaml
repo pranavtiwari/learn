@@ -1,0 +1,11 @@
+id: 14-03
+slug: ab-testing-experimentation
+title: "Experimentation & A/B Testing Evaluator (Power, Peeking & p-Values)"
+track: 14-numerical-quant
+level: L2
+order: 10
+language: python
+estimated_minutes: 75
+prerequisites: [14-01]
+tags: [experimentation, ab-testing, power-analysis, welch-t-test, cuped, srm, sequential-testing]
+summary: "Design statistically sound A/B tests: sample-size power analysis, Welch's t-test, CUPED variance reduction, and sequential testing without peeking bias."

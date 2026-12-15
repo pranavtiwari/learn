@@ -1,0 +1,11 @@
+id: 07-01
+slug: containers-from-scratch
+title: "Containers from Scratch & Multi-Stage Dockerfiles"
+track: 07-cloud-sre
+level: L2
+order: 4
+language: go
+estimated_minutes: 75
+prerequisites: [04-02]
+tags: [containers, namespaces, cgroups, oci, docker, overlayfs]
+summary: "Demystify Linux namespaces, cgroups, union filesystems, and OCI image layers by building a mini container-layer unpacker and isolation runner."

@@ -1,0 +1,11 @@
+id: 02-04
+slug: incremental-build-runner
+title: "Content-Addressed Incremental Build Runner — Mini Bazel / Make"
+track: 02-version-control
+level: L2
+order: 4
+language: python
+estimated_minutes: 75
+prerequisites: [02-01, 01-04]
+tags: [build-systems, content-addressing, caching, dag, hermeticity, bazel]
+summary: "Build a hermetic, content-addressed build runner that caches action outputs by input and toolchain digests."

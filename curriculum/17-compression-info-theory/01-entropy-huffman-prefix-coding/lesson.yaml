@@ -1,0 +1,11 @@
+id: 17-01
+slug: entropy-huffman-prefix-coding
+title: "Entropy, Information Theory & Huffman Prefix Coding"
+track: 17-compression-info-theory
+level: L2
+order: 4
+language: python
+estimated_minutes: 60
+prerequisites: [01-03]
+tags: [compression, information-theory, entropy, huffman, prefix-codes, bit-packing]
+summary: "Connect Shannon entropy and Kraft's inequality to optimal prefix-free codes by building a canonical Huffman bit-level compressor."

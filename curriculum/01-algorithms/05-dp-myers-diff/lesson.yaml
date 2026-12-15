@@ -1,0 +1,11 @@
+id: 01-05
+slug: dp-myers-diff
+title: "Dynamic Programming & Myers Diff Algorithm"
+track: 01-algorithms
+level: L2
+order: 3
+language: python
+estimated_minutes: 75
+prerequisites: [01-01]
+tags: [algorithms, dynamic-programming, diff, myers]
+summary: "Formulate sequence alignment with DP and implement Eugene Myers' O(ND) shortest-edit-script diff algorithm."

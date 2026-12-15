@@ -1,0 +1,11 @@
+id: 02-03
+slug: code-review-ci-release
+title: "Code Review, CI Pipelines & Release Engineering"
+track: 02-version-control
+level: L2
+order: 4
+language: python
+estimated_minutes: 60
+prerequisites: [02-02, 00-02]
+tags: [conventional-commits, semver, ci, merge-queue, changelog, artifacts]
+summary: "Build deterministic CI validation, semantic-version release automation, and merge-queue conflict detection."

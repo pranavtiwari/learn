@@ -1,0 +1,11 @@
+id: 08-05
+slug: authn-authz-oauth2-zanzibar
+title: "AuthN/AuthZ at Scale: OAuth2, JWT Pitfalls & Mini Zanzibar (ReBAC)"
+track: 08-cryptography-security
+level: L2
+order: 9
+language: python
+estimated_minutes: 75
+prerequisites: [08-01, 08-03]
+tags: [authentication, authorization, oauth2, jwt, pkce, zanzibar, rebac]
+summary: "Eliminate JWT algorithm-confusion bugs, implement OAuth2 PKCE token flows, and build a Google Zanzibar-style ReBAC authorization engine."
