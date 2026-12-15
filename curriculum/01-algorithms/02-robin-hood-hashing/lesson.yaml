@@ -1,0 +1,11 @@
+id: 01-02
+slug: robin-hood-hashing
+title: "Hash Tables & Robin Hood Hashing"
+track: 01-algorithms
+level: L1
+order: 1
+language: python
+estimated_minutes: 60
+prerequisites: []
+tags: [algorithms, data-structures, hashing, cache-locality]
+summary: "Build an open-addressing hash map with Robin Hood probing, backward-shift deletion, and dynamic resizing."

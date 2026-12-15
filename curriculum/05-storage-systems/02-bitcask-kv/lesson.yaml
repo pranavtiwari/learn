@@ -1,0 +1,11 @@
+id: 05-02
+slug: bitcask-kv
+title: "Bitcask Key-Value Store with Compaction"
+track: 05-storage-systems
+level: L2
+order: 4
+language: go
+estimated_minutes: 90
+prerequisites: [05-01]
+tags: [storage, databases, bitcask, kv-store, compaction]
+summary: "Build a persistent, crash-safe Bitcask key-value engine with an in-memory KeyDir, tombstones, and atomic log compaction."

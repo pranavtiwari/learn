@@ -1,0 +1,11 @@
+id: 06-02
+slug: logical-vector-clocks
+title: "Logical Clocks, Causality & Vector Clocks"
+track: 06-distributed-systems
+level: L3
+order: 12
+language: go
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [distributed-systems, causality, lamport-clocks, vector-clocks, conflicts]
+summary: "Build Lamport timestamps, vector clocks, and a Dynamo-style causal key-value store that detects and reconciles concurrent sibling writes."

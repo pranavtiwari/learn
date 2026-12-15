@@ -1,0 +1,11 @@
+id: 14-01
+slug: floating-point-stability
+title: "Floating-Point Survival Guide: Log-Sum-Exp & Softmax Stability"
+track: 14-numerical-quant
+level: L2
+order: 9
+language: python
+estimated_minutes: 60
+prerequisites: [01-02]
+tags: [numerical-computing, ieee754, stability, softmax, welford, kahan]
+summary: "Master IEEE-754 binary64 layout, Kahan compensated summation, Welford's online variance, and numerically stable Log-Sum-Exp / Softmax."

@@ -1,0 +1,29 @@
+# Learner workspace & local progress (kept out of git so pulls never conflict)
+work/
+.learn-progress.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Go
+*.test
+*.out
+
+# Rust
+target/
+
+# C / C++
+*.o
+*.a
+*.so
+*.dylib
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

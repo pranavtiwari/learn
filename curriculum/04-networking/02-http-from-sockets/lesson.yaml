@@ -1,0 +1,11 @@
+id: 04-02
+slug: http-from-sockets
+title: "HTTP/1.1 Server from Raw Sockets"
+track: 04-networking
+level: L2
+order: 3
+language: go
+estimated_minutes: 90
+prerequisites: [00-04]
+tags: [networking, tcp, http, sockets, concurrency]
+summary: "Build an HTTP/1.1 server directly on TCP net.Listener with request parsing, routing (404/405), Content-Length bodies, and keep-alive."

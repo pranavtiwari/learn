@@ -1,0 +1,11 @@
+id: 08-02
+slug: symmetric-aead
+title: "Symmetric Encryption, Padding Oracles & AEAD"
+track: 08-cryptography-security
+level: L2
+order: 7
+language: python
+estimated_minutes: 90
+prerequisites: [08-01]
+tags: [cryptography, security, padding-oracle, chacha20, aead, symmetric]
+summary: "Implement PKCS#7, CBC mode, a working padding-oracle decryption attack, RFC 8439 ChaCha20, and Encrypt-then-MAC AEAD."

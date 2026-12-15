@@ -1,0 +1,11 @@
+id: 08-01
+slug: hashing-hmac-kdf
+title: "Hashing, HMAC, Constant-Time & Password KDFs"
+track: 08-cryptography-security
+level: L1
+order: 2
+language: python
+estimated_minutes: 60
+prerequisites: []
+tags: [cryptography, security, hmac, kdf, timing-attack]
+summary: "Implement constant-time comparison, RFC 2104 HMAC-SHA256 from raw SHA-256, salted PBKDF2 password hashing, and signed expiring tokens."

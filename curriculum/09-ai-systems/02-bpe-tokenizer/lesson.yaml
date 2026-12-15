@@ -1,0 +1,11 @@
+id: 09-02
+slug: bpe-tokenizer
+title: "Byte-Pair Encoding (BPE) Tokenizer from Scratch"
+track: 09-ai-systems
+level: L2
+order: 6
+language: python
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [ai, llm, tokenization, bpe, nlp]
+summary: "Build a GPT-style byte-level BPE tokenizer (train, encode, decode) with deterministic merge ranking and lossless UTF-8 round-tripping."

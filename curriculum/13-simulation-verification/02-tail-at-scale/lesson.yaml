@@ -1,0 +1,11 @@
+id: 13-02
+slug: tail-at-scale
+title: "The Tail at Scale: Hedged Requests & Load Shedding"
+track: 13-simulation-verification
+level: L3
+order: 13
+language: go
+estimated_minutes: 75
+prerequisites: [06-03]
+tags: [reliability, tail-latency, hedged-requests, load-shedding, p99]
+summary: "Tame fan-out tail latency with bounded-budget hedged requests, concurrency load shedding, and partial fan-out results."

@@ -1,0 +1,11 @@
+id: 06-03
+slug: consistent-hashing
+title: "Partitioning & Consistent Hashing"
+track: 06-distributed-systems
+level: L3
+order: 4
+language: go
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [distributed-systems, sharding, consistent-hashing, replication]
+summary: "Build a consistent hash ring with virtual nodes, minimal key churn on topology changes, and distinct-node replication lists."

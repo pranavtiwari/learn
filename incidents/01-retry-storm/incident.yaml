@@ -1,0 +1,8 @@
+id: inc-01
+slug: retry-storm
+title: "Cascading Retry Storm on Payment Gateway"
+level: L2
+language: python
+estimated_minutes: 45
+tags: [incident, reliability, retries, backoff, circuit-breaker]
+summary: "Diagnose and fix a client causing 5x retry amplification and preventing downstream recovery during a gateway brownout."

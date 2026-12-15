@@ -1,0 +1,11 @@
+id: 06-05
+slug: raft-consensus
+title: "Consensus: Raft Leader Election & Log Replication"
+track: 06-distributed-systems
+level: L4
+order: 14
+language: go
+estimated_minutes: 120
+prerequisites: [05-01, 06-02, 06-03]
+tags: [distributed-systems, consensus, raft, replication, fault-tolerance]
+summary: "Implement a deterministic Raft consensus state machine with leader election, log conflict repair, and the Figure 8 safety invariant."

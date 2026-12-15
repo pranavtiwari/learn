@@ -1,0 +1,11 @@
+id: 08-03
+slug: public-key-merkle
+title: "Public-Key Crypto, Diffie-Hellman & Merkle Proofs"
+track: 08-cryptography-security
+level: L2
+order: 8
+language: python
+estimated_minutes: 75
+prerequisites: [08-01]
+tags: [cryptography, security, diffie-hellman, schnorr, signatures, merkle-tree]
+summary: "Implement safe-prime Diffie-Hellman key exchange, deterministic Schnorr signatures (the algebra behind Ed25519), and domain-separated Merkle proofs."

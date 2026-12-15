@@ -1,0 +1,39 @@
+name: Evaluate Curriculum
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-solutions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Check toolchains
+        run: ./learn doctor
+
+      - name: Verify indexes are up to date
+        run: |
+          ./learn sync-indexes
+          git diff --exit-code PATH_SEQUENTIAL.md PATH_BY_LEVEL.md tracks/
+
+      - name: Run all lesson test suites against reference solutions
+        run: ./learn test --all --solution
+
+      - name: Run all incident lab suites against reference fixes
+        run: ./learn incident test --all --solution
+
+      - name: Run lesson benchmarks against reference solutions
+        run: ./learn bench 01-02 --solution

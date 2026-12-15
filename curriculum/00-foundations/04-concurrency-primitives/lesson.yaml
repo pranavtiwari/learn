@@ -1,0 +1,11 @@
+id: 00-04
+slug: concurrency-primitives
+title: "Concurrency: Bounded Queue & Worker Pool"
+track: 00-foundations
+level: L2
+order: 3
+language: python
+estimated_minutes: 60
+prerequisites: [01-02]
+tags: [concurrency, threading, backpressure, worker-pool]
+summary: "Build a thread-safe BoundedQueue with condition variables and backpressure, plus a deadlock-free WorkerPool with TaskFuture."

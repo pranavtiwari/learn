@@ -1,0 +1,9 @@
+# Track 06: Distributed Systems
+
+**Primary Language:** `go`
+
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `06-03` | [Partitioning & Consistent Hashing](../curriculum/06-distributed-systems/03-consistent-hashing/README.md) | **L3** | `go` | 75m | `01-02` |
+| `06-02` | [Logical Clocks, Causality & Vector Clocks](../curriculum/06-distributed-systems/02-logical-vector-clocks/README.md) | **L3** | `go` | 75m | `01-02` |
+| `06-05` | [Consensus: Raft Leader Election & Log Replication](../curriculum/06-distributed-systems/05-raft-consensus/README.md) | **L4** | `go` | 120m | `05-01`, `06-02`, `06-03` |

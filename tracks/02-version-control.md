@@ -1,0 +1,7 @@
+# Track 02: Version Control & Engineering Workflow
+
+**Primary Language:** `python`
+
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `02-01` | [Git Internals from Scratch](../curriculum/02-version-control/01-git-internals/README.md) | **L1** | `python` | 60m | — |

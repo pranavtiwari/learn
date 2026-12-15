@@ -1,0 +1,7 @@
+# Track 04: Networking & Web Internals
+
+**Primary Language:** `go`
+
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `04-02` | [HTTP/1.1 Server from Raw Sockets](../curriculum/04-networking/02-http-from-sockets/README.md) | **L2** | `go` | 90m | `00-04` |

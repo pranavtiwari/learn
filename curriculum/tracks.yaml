@@ -1,0 +1,73 @@
+tracks:
+  - id: 00-foundations
+    name: "Software Craftsmanship & Engineering Foundations"
+    language: python
+    description: "Clean architecture, testing mastery, debugging, concurrency, and back-of-the-envelope estimation."
+  - id: 01-algorithms
+    name: "Algorithms & Practical Data Structures"
+    language: python
+    description: "Cache-aware arrays, Robin Hood hash tables, graphs, Myers diff, search indexes, and probabilistic structures."
+  - id: 02-version-control
+    name: "Version Control & Engineering Workflow"
+    language: python
+    description: "Git internals from scratch, history surgery, code review, and automated release pipelines."
+  - id: 03-systems-os
+    name: "Computer Systems, OS & Performance Engineering"
+    language: rust
+    description: "Binary serialization, Unix shells, async event loops, CPU cache profiling, and memory allocators."
+  - id: 04-networking
+    name: "Networking & Web Internals"
+    language: go
+    description: "TCP framing, HTTP/1.1 from raw sockets, DNS packet parsing, load balancers, and rate limiters."
+  - id: 05-storage-systems
+    name: "Storage Systems & Databases"
+    language: go
+    description: "Write-ahead logs, Bitcask, LSM-Trees, B+Trees, query execution engines, and MVCC transactions."
+  - id: 06-distributed-systems
+    name: "Distributed Systems"
+    language: go
+    description: "Resilient RPCs, logical/vector clocks, consistent hashing, quorums, Raft consensus, and 2PC."
+  - id: 07-cloud-sre
+    name: "Cloud Deployments, Containers & SRE"
+    language: go
+    description: "Containers from scratch, Kubernetes control loops, declarative IaC, observability, and chaos engineering."
+  - id: 08-cryptography-security
+    name: "Cryptography & Security"
+    language: python
+    description: "KDFs, HMAC, AEAD, Diffie-Hellman, TLS 1.3/PKI, Zanzibar AuthZ, web/systems defense, and threat modeling."
+  - id: 09-ai-systems
+    name: "AI & ML Systems from First Principles"
+    language: python
+    description: "Autograd from scratch, BPE tokenization, Transformers, training loops, KV-cache inference, and evals."
+  - id: 10-compilers
+    name: "Compilers, Interpreters & Developer Tooling"
+    language: rust
+    description: "Lexing, recursive-descent parsing, ASTs, bytecode compilation, and stack-based virtual machines."
+  - id: 11-data-streaming
+    name: "Data Engineering, Columnar Storage & Streaming"
+    language: go
+    description: "Columnar formats (Parquet/Arrow), compression, partitioned event logs (Kafka), and event-time windowing."
+  - id: 12-hardware-gpu
+    name: "Hardware Sympathy, Lock-Free Concurrency & GPUs"
+    language: rust
+    description: "Lock-free ring buffers, false sharing, SIMD, zero-copy I/O, and GPU roofline/memory hierarchy models."
+  - id: 13-simulation-verification
+    name: "Deterministic Simulation, Verification & Reliability"
+    language: go
+    description: "Deterministic simulation testing (DST), tail-latency mitigation (hedged requests), and zero-downtime migrations."
+  - id: 14-numerical-quant
+    name: "Numerical Computing, Probability & Quantitative Engineering"
+    language: python
+    description: "IEEE-754 numerical stability, queuing theory (Little's Law), Monte Carlo, and rigorous A/B testing."
+  - id: 15-frontend-crdts
+    name: "Browser Internals, Reactive UI & Local-First CRDTs"
+    language: python
+    description: "CRDTs from scratch, reactive dependency graphs, and browser rendering pipeline internals."
+  - id: 16-system-design-capstones
+    name: "Large-Scale System Design, APIs & Capstones"
+    language: go
+    description: "Wire-protocol evolution, RFC/design trade-offs, and multi-component distributed capstone systems."
+  - id: 17-compression-info-theory
+    name: "Compression & Information Theory"
+    language: python
+    description: "Entropy, Huffman prefix codes, LZ77 sliding windows, and mini-LZ4/Deflate compression."

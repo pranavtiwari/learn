@@ -1,0 +1,11 @@
+id: 09-01
+slug: autograd-from-scratch
+title: "Autograd Engine from Scratch"
+track: 09-ai-systems
+level: L2
+order: 5
+language: python
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [ai, ml-systems, autograd, backpropagation, neural-networks]
+summary: "Build a reverse-mode automatic differentiation engine (micrograd-style) and train an MLP from first principles."

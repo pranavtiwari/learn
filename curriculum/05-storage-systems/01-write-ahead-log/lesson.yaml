@@ -1,0 +1,11 @@
+id: 05-01
+slug: write-ahead-log
+title: "Crash-Safe Write-Ahead Log (WAL)"
+track: 05-storage-systems
+level: L2
+order: 3
+language: go
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [storage, databases, wal, crash-recovery, durability]
+summary: "Build an append-only Write-Ahead Log with CRC32 checksums, fsync durability, and torn-write tail recovery."

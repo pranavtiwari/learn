@@ -1,0 +1,11 @@
+id: 02-01
+slug: git-internals
+title: "Git Internals from Scratch"
+track: 02-version-control
+level: L1
+order: 2
+language: python
+estimated_minutes: 60
+prerequisites: []
+tags: [git, version-control, merkle-dag, content-addressable]
+summary: "Implement a working mini-Git object store (blobs, trees, commits) binary-compatible with real Git."

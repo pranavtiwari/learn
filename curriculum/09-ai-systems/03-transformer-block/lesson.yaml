@@ -1,0 +1,11 @@
+id: 09-03
+slug: transformer-block
+title: "Multi-Head Causal Self-Attention & Transformer Block"
+track: 09-ai-systems
+level: L3
+order: 10
+language: python
+estimated_minutes: 90
+prerequisites: [09-01, 09-02, 14-01]
+tags: [ai, llm, transformer, attention, gpt, deep-learning]
+summary: "Build scaled dot-product attention, multi-head causal self-attention, LayerNorm, GELU FFN, and a GPT-style Pre-LN Transformer block in pure Python."
