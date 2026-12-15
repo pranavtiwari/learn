@@ -1,0 +1,11 @@
+id: 09-07
+slug: ai-safety-prompt-injection-sandboxing
+title: "AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions"
+track: 09-ai-systems
+level: L3
+order: 18
+language: python
+estimated_minutes: 75
+prerequisites: [09-06, 08-07]
+tags: [ai, llm, security, prompt-injection, sandboxing, taint-tracking]
+summary: "Protect tool-using agents against indirect prompt injection using taint tracking, privilege separation, and human-approval policy gates."

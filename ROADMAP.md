@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (47) | `[ ]` Planned (56) | **Total:** 103 units across 18 tracks
+Status legend: `[x]` Published & tested (52) | `[ ]` Planned (51) | **Total:** 103 units across 18 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -80,10 +80,10 @@ Status legend: `[x]` Published & tested (47) | `[ ]` Planned (56) | **Total:** 1
 - [x] `09-01` [Autograd Engine from Scratch](curriculum/09-ai-systems/01-autograd-from-scratch/README.md) (L2)
 - [x] `09-02` [Byte-Pair Encoding (BPE) Tokenizer from Scratch](curriculum/09-ai-systems/02-bpe-tokenizer/README.md) (L2)
 - [x] `09-03` [Multi-Head Causal Self-Attention & Transformer Block](curriculum/09-ai-systems/03-transformer-block/README.md) (L3)
-- [ ] `09-04` Training Loops, AdamW & Tiny Language Model (L3)
+- [x] `09-04` [Training Loops, AdamW & Tiny Language Model](curriculum/09-ai-systems/04-training-loops-adamw-tiny-lm/README.md) (L3)
 - [ ] `09-05` LLM Inference: KV Cache, Sampling & INT8 Quantization (L4)
-- [ ] `09-06` Deterministic Evals, RAG & Sandboxed Tool-Calling Agents (L3)
-- [ ] `09-07` AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions (L3)
+- [x] `09-06` [Deterministic Evals, RAG & Sandboxed Tool-Calling Agents](curriculum/09-ai-systems/06-deterministic-evals-rag-agents/README.md) (L3)
+- [x] `09-07` [AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions](curriculum/09-ai-systems/07-ai-safety-prompt-injection-sandboxing/README.md) (L3)
 
 ## Track 10: Compilers, Interpreters & Developer Tooling (`rust`)
 - [x] `10-01` [Lexing, Recursive-Descent Parsing & ASTs](curriculum/10-compilers/01-lexing-pratt-parsing-ast/README.md) (L2)
@@ -117,8 +117,8 @@ Status legend: `[x]` Published & tested (47) | `[ ]` Planned (56) | **Total:** 1
 - [x] `14-01` [Floating-Point Survival Guide: Log-Sum-Exp & Softmax Stability](curriculum/14-numerical-quant/01-floating-point-stability/README.md) (L2)
 - [x] `14-02` [Queuing Theory & Little's Law Simulator (M/M/1 & M/M/k)](curriculum/14-numerical-quant/02-queuing-theory-littles-law/README.md) (L2)
 - [x] `14-03` [Experimentation & A/B Testing Evaluator (Power, Peeking & p-Values)](curriculum/14-numerical-quant/03-ab-testing-experimentation/README.md) (L2)
-- [ ] `14-04` Monte Carlo Simulation, Variance Reduction & Tail-Risk Estimation (L3)
-- [ ] `14-05` Numerical Linear Algebra & Optimization (LU/Cholesky, SVD & Gradient Methods) (L3)
+- [x] `14-04` [Monte Carlo Simulation, Variance Reduction & Tail-Risk Estimation](curriculum/14-numerical-quant/04-monte-carlo-variance-reduction/README.md) (L3)
+- [x] `14-05` [Numerical Linear Algebra & Optimization (LU/Cholesky, SVD & Gradient Methods)](curriculum/14-numerical-quant/05-numerical-linalg-optimization/README.md) (L3)
 
 ## Track 15: Browser Internals, Reactive UI & Local-First CRDTs (`python`)
 - [ ] `15-01` CRDTs from Scratch (G-Counter, LWW-Element-Set & Collaborative State) (L3)
