@@ -1,0 +1,11 @@
+id: 00-05
+slug: back-of-the-envelope-estimation
+title: "Back-of-the-Envelope Estimation — Jeff Dean's Numbers"
+track: 00-foundations
+level: L2
+order: 3
+language: python
+estimated_minutes: 60
+prerequisites: [00-04]
+tags: [estimation, latency, littles-law, capacity-planning, throughput]
+summary: "Model latency, throughput, storage, and memory budgets quantitatively using hardware latency numbers and Little's Law."

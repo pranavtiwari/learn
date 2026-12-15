@@ -1,0 +1,11 @@
+id: 06-01
+slug: resilient-rpcs-idempotency
+title: "Failure Modes, Retries, Circuit Breakers & Idempotency"
+track: 06-distributed-systems
+level: L2
+order: 4
+language: go
+estimated_minutes: 75
+prerequisites: [04-01]
+tags: [distributed-systems, retries, backoff, circuit-breaker, idempotency, rpc]
+summary: "Tame partial failures with bounded exponential-backoff jitter, circuit breakers, retry budgets, and server-side idempotency keys."

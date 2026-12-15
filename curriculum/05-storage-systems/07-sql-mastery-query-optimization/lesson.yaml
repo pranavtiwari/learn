@@ -1,0 +1,11 @@
+id: 05-07
+slug: sql-mastery-query-optimization
+title: "SQL Mastery, Composite Indexes & Query Plan Optimization"
+track: 05-storage-systems
+level: L2
+order: 15
+language: go
+estimated_minutes: 75
+prerequisites: [05-04]
+tags: [storage, databases, sql, indexes, query-planner, selectivity, pagination]
+summary: "Analyze query selectivity, composite B-Tree index column order, covering indexes, and cost-based join ordering using a realistic query planner."

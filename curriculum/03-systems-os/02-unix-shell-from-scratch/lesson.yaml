@@ -1,0 +1,11 @@
+id: 03-02
+slug: unix-shell-from-scratch
+title: "Processes, Virtual Memory & Unix Shell from Scratch"
+track: 03-systems-os
+level: L2
+order: 4
+language: rust
+estimated_minutes: 90
+prerequisites: [03-01]
+tags: [rust, processes, fork-exec, pipes, redirection, job-control, signals]
+summary: "Build a POSIX-style shell supporting pipelines, file-descriptor redirections, process groups, and signal handling."

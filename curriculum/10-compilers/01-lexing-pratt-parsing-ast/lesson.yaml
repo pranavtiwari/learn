@@ -1,0 +1,11 @@
+id: 10-01
+slug: lexing-pratt-parsing-ast
+title: "Lexing, Recursive-Descent Parsing & ASTs"
+track: 10-compilers
+level: L2
+order: 4
+language: rust
+estimated_minutes: 75
+prerequisites: [03-01]
+tags: [rust, lexer, parser, pratt, ast, interpreter]
+summary: "Build a span-tracking lexer and Pratt/recursive-descent parser that constructs typed ASTs with clean syntax-error recovery."

@@ -2,4 +2,8 @@
 
 **Primary Language:** `python`
 
-_No lessons published in this track yet. See [ROADMAP.md](../ROADMAP.md) for the planned syllabus and [CONTRIBUTING.md](../CONTRIBUTING.md) to add a lesson._
+| ID | Lesson | Level | Language | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| `15-02` | [Fine-Grained Reactive Graph (Signals & Dependency Tracking)](../curriculum/15-frontend-crdts/02-fine-grained-reactive-graph/README.md) | **L2** | `python` | 75m | `01-04` |
+| `15-04` | [HTML/CSS Parser, DOM Tree & Selector Matching Engine](../curriculum/15-frontend-crdts/04-html-css-dom-selector-engine/README.md) | **L2** | `python` | 75m | `01-03` |
+| `15-03` | [Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling](../curriculum/15-frontend-crdts/03-browser-rendering-pipeline/README.md) | **L2** | `python` | 75m | `15-02` |

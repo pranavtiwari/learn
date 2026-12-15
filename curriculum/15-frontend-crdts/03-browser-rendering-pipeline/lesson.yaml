@@ -1,0 +1,11 @@
+id: 15-03
+slug: browser-rendering-pipeline
+title: "Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling"
+track: 15-frontend-crdts
+level: L2
+order: 5
+language: python
+estimated_minutes: 75
+prerequisites: [15-02]
+tags: [frontend, rendering-pipeline, layout, paint, frame-budget]
+summary: "Implement a simplified CSS box-model layout engine, dirty-subtree invalidation, paint display-list builder, and 16.6ms frame-budget profiler."

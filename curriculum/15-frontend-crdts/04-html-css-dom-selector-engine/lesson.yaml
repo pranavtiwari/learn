@@ -1,0 +1,11 @@
+id: 15-04
+slug: html-css-dom-selector-engine
+title: "HTML/CSS Parser, DOM Tree & Selector Matching Engine"
+track: 15-frontend-crdts
+level: L2
+order: 4
+language: python
+estimated_minutes: 75
+prerequisites: [01-03]
+tags: [frontend, html, css, dom, selector-engine, cascade]
+summary: "Parse HTML and CSS stylesheets from scratch, build a DOM node tree, and resolve CSS specificity and cascade rules right-to-left."

@@ -1,0 +1,11 @@
+id: 01-06
+slug: tries-inverted-indexes
+title: "Tries, Inverted Indexes & Full-Text Search"
+track: 01-algorithms
+level: L2
+order: 3
+language: python
+estimated_minutes: 75
+prerequisites: [01-02]
+tags: [algorithms, tries, radix-trie, inverted-index, search, bm25]
+summary: "Build a radix trie for prefix autocomplete and a compressed postings-list inverted index with BM25 ranking."

@@ -1,0 +1,11 @@
+id: 14-02
+slug: queuing-theory-littles-law
+title: "Queuing Theory & Little's Law Simulator (M/M/1 & M/M/k)"
+track: 14-numerical-quant
+level: L2
+order: 10
+language: python
+estimated_minutes: 75
+prerequisites: [14-01]
+tags: [queuing-theory, littles-law, erlang-c, mm1, simulation]
+summary: "Verify Little's Law (L = λW), Erlang-C pooling gains, and knee-of-the-curve saturation via discrete-event M/M/1 and M/M/k simulations."

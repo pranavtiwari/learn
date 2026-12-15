@@ -1,0 +1,11 @@
+id: 07-02
+slug: kubernetes-control-loops
+title: "Kubernetes Control Loops & Production Manifests"
+track: 07-cloud-sre
+level: L2
+order: 5
+language: go
+estimated_minutes: 90
+prerequisites: [07-01]
+tags: [kubernetes, controllers, reconciliation, workqueue, deployment, pdb]
+summary: "Implement level-triggered reconciliation loops with workqueues, owner references, readiness gates, and Pod Disruption Budgets."

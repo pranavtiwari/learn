@@ -1,0 +1,11 @@
+id: 15-02
+slug: fine-grained-reactive-graph
+title: "Fine-Grained Reactive Graph (Signals & Dependency Tracking)"
+track: 15-frontend-crdts
+level: L2
+order: 4
+language: python
+estimated_minutes: 75
+prerequisites: [01-04]
+tags: [frontend, signals, reactivity, reactive-graph, computed, effects]
+summary: "Build a glitch-free Signal/Computed/Effect reactive runtime with automatic dependency tracking, batching, and topological propagation."
