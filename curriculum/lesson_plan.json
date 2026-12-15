@@ -1,0 +1,2125 @@
+{
+  "schema_version": 1,
+  "repo": "pranavtiwari/learn",
+  "tracks": [
+    {
+      "id": "00-foundations",
+      "number": "00",
+      "name": "Software Craftsmanship & Engineering Foundations",
+      "language": "python",
+      "description": "Clean architecture, testing mastery, debugging, concurrency, and back-of-the-envelope estimation.",
+      "units": [
+        {
+          "id": "00-01",
+          "slug": "clean-code-api-design",
+          "title": "Clean Code, Modularity & API Design",
+          "track": "00-foundations",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": null,
+          "summary": "Design cohesive Python modules with clear boundary contracts, explicit error models, and composable interfaces.",
+          "learning_objectives": [
+            "Separate pure domain logic from I/O side effects using dependency injection",
+            "Design narrow, type-annotated public APIs that make invalid states unrepresentable",
+            "Replace brittle boolean flags and deep nesting with explicit state types and early returns"
+          ],
+          "deliverable": "Refactor a tightly coupled order-processing module into clean domain services, immutable value objects, and typed error boundaries passing behavioral and contract tests."
+        },
+        {
+          "id": "00-02",
+          "slug": "testing-mastery-property-fuzz",
+          "title": "Testing Mastery: Unit, Property-Based & Fuzzing",
+          "track": "00-foundations",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["00-01"],
+          "readme_path": null,
+          "summary": "Build deterministic unit suites, stateful property-based invariants, and coverage-guided fuzz harnesses in pure Python.",
+          "learning_objectives": [
+            "Write behavior-focused unit tests with deterministic fakes instead of brittle mocks",
+            "Formulate algebraic and round-trip invariants for property-based test shrinking",
+            "Build a seeded mutation fuzzer that uncovers edge-case parser and boundary bugs"
+          ],
+          "deliverable": "Implement a lightweight property-based testing & shrinking runner plus a differential test suite that catches planted edge-case defects."
+        },
+        {
+          "id": "00-03",
+          "slug": "debugging-logging-rca",
+          "title": "Debugging, Logging & Root-Cause Analysis",
+          "track": "00-foundations",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["00-02"],
+          "readme_path": null,
+          "summary": "Apply structured logging, correlation IDs, and systematic hypothesis-driven debugging to isolate root causes rapidly.",
+          "learning_objectives": [
+            "Propagate correlation IDs across call boundaries using contextvars",
+            "Emit machine-parseable structured JSON logs with bounded cardinality",
+            "Use binary search and minimal reproducers to isolate silent corruption and race bugs"
+          ],
+          "deliverable": "Build a structured contextual logger and diagnose three planted failure scenarios in a multi-stage pipeline using log correlation and minimal reproducer tests."
+        },
+        {
+          "id": "00-04",
+          "slug": "concurrency-primitives",
+          "title": "Concurrency: Bounded Queue & Worker Pool",
+          "track": "00-foundations",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/00-foundations/04-concurrency-primitives/README.md",
+          "summary": "Build a thread-safe BoundedQueue with condition variables and backpressure, plus a deadlock-free WorkerPool with TaskFuture.",
+          "learning_objectives": [
+            "Coordinate producer and consumer threads safely using mutexes and condition variables",
+            "Enforce bounded capacity and backpressure without busy-waiting",
+            "Implement graceful shutdown and exception propagation through a TaskFuture abstraction"
+          ],
+          "deliverable": "Implement BoundedQueue, TaskFuture, and WorkerPool in Python with full thread-safety and deadlock-free shutdown."
+        },
+        {
+          "id": "00-05",
+          "slug": "back-of-the-envelope-estimation",
+          "title": "Back-of-the-Envelope Estimation — Jeff Dean's Numbers",
+          "track": "00-foundations",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["00-04"],
+          "readme_path": null,
+          "summary": "Model latency, throughput, storage, and memory budgets quantitatively using hardware latency numbers and Little's Law.",
+          "learning_objectives": [
+            "Memorize order-of-magnitude latency and bandwidth constants across CPU, RAM, SSD, and network",
+            "Compute QPS, peak-to-average headroom, IOPS, and network egress budgets for system designs",
+            "Predict serialization, cache-miss, and disk-fsync bottlenecks before writing code"
+          ],
+          "deliverable": "Build a capacity-modeling calculator and pass scenario-based estimation checks for storage sizing, tail latency budgets, and bandwidth saturation."
+        },
+        {
+          "id": "00-06",
+          "slug": "refactoring-legacy-codebases",
+          "title": "Reading & Refactoring Legacy Codebases — Characterization Tests & Seams",
+          "track": "00-foundations",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["00-02", "00-03"],
+          "readme_path": null,
+          "summary": "Safely evolve untested legacy code by introducing seams, writing characterization tests, and decomposing monoliths incrementally.",
+          "learning_objectives": [
+            "Lock down existing undocumented behavior with golden-master characterization tests",
+            "Identify and introduce object and link seams to break hard-coded global dependencies",
+            "Execute strangler-fig extractions without altering externally observable behavior"
+          ],
+          "deliverable": "Decompose a provided tangled legacy billing script into testable components while keeping 100% behavioral parity on characterization snapshots."
+        }
+      ]
+    },
+    {
+      "id": "01-algorithms",
+      "number": "01",
+      "name": "Algorithms & Practical Data Structures",
+      "language": "python",
+      "description": "Cache-aware arrays, Robin Hood hash tables, graphs, Myers diff, search indexes, and probabilistic structures.",
+      "units": [
+        {
+          "id": "01-01",
+          "slug": "complexity-amortization-memory-layout",
+          "title": "Complexity, Amortization & Memory Layout",
+          "track": "01-algorithms",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": null,
+          "summary": "Analyze amortized complexity via potential functions and measure how contiguous memory layout beats pointer-heavy structures.",
+          "learning_objectives": [
+            "Prove O(1) amortized append/shrink bounds using the accounting and potential methods",
+            "Build a dynamic array and ring buffer with geometric growth and hysteresis shrinking",
+            "Measure cache-locality and allocation overhead vs. linked structures"
+          ],
+          "deliverable": "Implement a dynamic array and ring-buffer deque with deterministic resize policies and amortized operation-cost instrumentation."
+        },
+        {
+          "id": "01-02",
+          "slug": "robin-hood-hashing",
+          "title": "Hash Tables & Robin Hood Hashing",
+          "track": "01-algorithms",
+          "level": "L1",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": "curriculum/01-algorithms/02-robin-hood-hashing/README.md",
+          "summary": "Build an open-addressing hash map with Robin Hood probing, backward-shift deletion, and dynamic resizing.",
+          "learning_objectives": [
+            "Understand why open addressing outperforms separate chaining on modern CPU caches",
+            "Bound probe sequence variance using Robin Hood distance-stealing swaps",
+            "Implement tombstone-free backward-shift deletion and early-exit lookups"
+          ],
+          "deliverable": "Implement RobinHoodHashMap supporting put, get, delete, __contains__, keys, and dynamic resizing validated against Python dict."
+        },
+        {
+          "id": "01-03",
+          "slug": "trees-heaps-priority-queues",
+          "title": "Trees, Heaps & Priority Queues",
+          "track": "01-algorithms",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["01-01"],
+          "readme_path": null,
+          "summary": "Implement cache-friendly d-ary heaps, indexed priority queues with decrease-key, and balanced ordered trees.",
+          "learning_objectives": [
+            "Represent complete d-ary heaps in flat arrays using index arithmetic",
+            "Support O(log n) arbitrary-entry updates and removals via an indexed handle map",
+            "Implement an ordered interval/binary search tree with range queries"
+          ],
+          "deliverable": "Build an IndexedMinHeap (with push, pop, update_priority, remove) and a timer-wheel / task scheduler backed by it."
+        },
+        {
+          "id": "01-04",
+          "slug": "graphs-shortest-paths-dag",
+          "title": "Graphs, Shortest Paths & Dependency Resolution",
+          "track": "01-algorithms",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02", "01-03"],
+          "readme_path": null,
+          "summary": "Master topological sorting, cycle diagnostics, Tarjan strongly connected components, and Dijkstra/A* shortest paths.",
+          "learning_objectives": [
+            "Compute deterministic topological build orders and extract minimal cycle witnesses",
+            "Find strongly connected components in linear time using Tarjan's algorithm",
+            "Implement Dijkstra and A* shortest-path search over weighted directed graphs"
+          ],
+          "deliverable": "Implement a dependency resolver and weighted shortest-path router supporting cycle reporting, SCC condensation, and heuristic search."
+        },
+        {
+          "id": "01-05",
+          "slug": "dp-myers-diff",
+          "title": "Dynamic Programming & Myers Diff Algorithm",
+          "track": "01-algorithms",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-01"],
+          "readme_path": null,
+          "summary": "Formulate sequence alignment with DP and implement Eugene Myers' O(ND) shortest-edit-script diff algorithm.",
+          "learning_objectives": [
+            "Translate edit-distance recurrence relations into space-optimized dynamic programming",
+            "Understand the edit graph framing behind Myers' O((M+N)D) greedy diagonal search",
+            "Reconstruct minimal line-level diffs and unified diff hunks"
+          ],
+          "deliverable": "Build a line-oriented Myers diff engine that outputs minimal edit scripts and unified diff patches matching Git-style hunks."
+        },
+        {
+          "id": "01-06",
+          "slug": "tries-inverted-indexes",
+          "title": "Tries, Inverted Indexes & Full-Text Search",
+          "track": "01-algorithms",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": null,
+          "summary": "Build a radix trie for prefix autocomplete and a compressed postings-list inverted index with BM25 ranking.",
+          "learning_objectives": [
+            "Compress sparse prefix trees into memory-efficient radix (Patricia) tries",
+            "Intersect and union sorted posting lists using galloping/skip pointers",
+            "Score boolean and phrase queries with BM25 term-frequency and inverse-document-frequency weights"
+          ],
+          "deliverable": "Implement a full-text search index supporting tokenization, AND/OR/phrase queries, top-k BM25 ranking, and prefix autocomplete."
+        },
+        {
+          "id": "01-07",
+          "slug": "probabilistic-data-structures",
+          "title": "Probabilistic Data Structures: Bloom Filter, CMS & HLL",
+          "track": "01-algorithms",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["01-02"],
+          "readme_path": null,
+          "summary": "Trade exactness for sub-linear memory with Bloom filters, Count-Min Sketch frequency estimators, and HyperLogLog cardinality counters.",
+          "learning_objectives": [
+            "Size Bloom filter bit arrays and hash counts analytically from target false-positive rates",
+            "Bound heavy-hitter frequency overestimation with Count-Min Sketch and conservative updates",
+            "Estimate stream cardinality within ~1.04/sqrt(m) error using HyperLogLog leading-zero registers"
+          ],
+          "deliverable": "Implement BloomFilter, CountMinSketch, and HyperLogLog from scratch using double hashing and validate statistical accuracy bounds."
+        }
+      ]
+    },
+    {
+      "id": "02-version-control",
+      "number": "02",
+      "name": "Version Control & Engineering Workflow",
+      "language": "python",
+      "description": "Git internals from scratch, history surgery, code review, and automated release pipelines.",
+      "units": [
+        {
+          "id": "02-01",
+          "slug": "git-internals",
+          "title": "Git Internals from Scratch",
+          "track": "02-version-control",
+          "level": "L1",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": "curriculum/02-version-control/01-git-internals/README.md",
+          "summary": "Implement a working mini-Git object store (blobs, trees, commits) binary-compatible with real Git.",
+          "learning_objectives": [
+            "Understand content-addressed SHA-1 storage with zlib compression",
+            "Serialize and parse Git blob, tree, and commit object formats",
+            "Manage symbolic HEAD, branch refs, and commit parent DAG traversal"
+          ],
+          "deliverable": "Implement init, hash-object, cat-file, write-tree, commit-tree, and log binary-compatible with standard Git."
+        },
+        {
+          "id": "02-02",
+          "slug": "branching-rebasing-bisect",
+          "title": "Branching, Rebasing, Bisect & History Recovery",
+          "track": "02-version-control",
+          "level": "L1",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["02-01"],
+          "readme_path": null,
+          "summary": "Master Git DAG operations programmatically: lowest common ancestors, cherry-picking, interactive rebase planning, and automated bisect.",
+          "learning_objectives": [
+            "Find merge bases (lowest common ancestors) across branching commit DAGs",
+            "Automate binary-search regression hunting (`bisect`) over linear and branched histories",
+            "Implement reflog-style reachability tracking and safe dangling-commit recovery"
+          ],
+          "deliverable": "Extend the mini-Git engine with merge-base, cherry-pick, rebase-onto, reflog, and an automated bisect runner."
+        },
+        {
+          "id": "02-03",
+          "slug": "code-review-ci-release",
+          "title": "Code Review, CI Pipelines & Release Engineering",
+          "track": "02-version-control",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["02-02", "00-02"],
+          "readme_path": null,
+          "summary": "Build deterministic CI validation, semantic-version release automation, and merge-queue conflict detection.",
+          "learning_objectives": [
+            "Parse conventional commit histories to compute SemVer bumps and structured changelogs",
+            "Model merge queues and speculative batch testing to keep main green under high commit velocity",
+            "Automate reproducible artifact checksums and provenance manifests"
+          ],
+          "deliverable": "Implement a local CI/release orchestrator supporting SemVer calculation, changelog generation, and speculative merge-queue batching."
+        },
+        {
+          "id": "02-04",
+          "slug": "incremental-build-runner",
+          "title": "Content-Addressed Incremental Build Runner — Mini Bazel / Make",
+          "track": "02-version-control",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["02-01", "01-04"],
+          "readme_path": null,
+          "summary": "Build a hermetic, content-addressed build runner that caches action outputs by input and toolchain digests.",
+          "learning_objectives": [
+            "Compute action cache keys from source file hashes, command arguments, and transitive inputs",
+            "Execute independent build targets concurrently in topological DAG order",
+            "Guarantee hermetic rebuilds and detect undeclared input/output violations"
+          ],
+          "deliverable": "Build a mini content-addressed build runner with remote-style CAS caching, parallel DAG execution, and zero unnecessary rebuilds."
+        },
+        {
+          "id": "02-05",
+          "slug": "packfiles-delta-three-way-merge",
+          "title": "Packfiles, Delta Compression & Three-Way Merge Engine",
+          "track": "02-version-control",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["02-01", "01-05"],
+          "readme_path": null,
+          "summary": "Implement Git-style delta encoding, packfile indexing, and a conflict-annotating three-way merge engine.",
+          "learning_objectives": [
+            "Encode and apply copy/insert binary delta instructions across similar object versions",
+            "Serialize packfile headers, object entries, and fanout index tables",
+            "Perform line-level three-way merging against a common ancestor with conflict markers"
+          ],
+          "deliverable": "Build a delta packer/unpacker and a 3-way text merger handling clean auto-merges, overlapping edits, and criss-cross base conflicts."
+        }
+      ]
+    },
+    {
+      "id": "03-systems-os",
+      "number": "03",
+      "name": "Computer Systems, OS & Performance Engineering",
+      "language": "rust",
+      "description": "Binary serialization, Unix shells, async event loops, CPU cache profiling, and memory allocators.",
+      "units": [
+        {
+          "id": "03-01",
+          "slug": "bits-memory-binary-serialization",
+          "title": "Bits, Memory, Pointers & Binary Serialization",
+          "track": "03-systems-os",
+          "level": "L1",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": null,
+          "summary": "Master endianness, struct alignment/padding, varint encoding, and zero-allocation binary wire codecs in Rust.",
+          "learning_objectives": [
+            "Control bitfields, alignment, and little/big-endian byte order explicitly",
+            "Implement LEB128/varint, zigzag encoding, and length-prefixed record framing",
+            "Design safe slice-backed zero-copy readers with bounds and overflow checks"
+          ],
+          "deliverable": "Implement a binary record encoder/decoder in Rust with CRC framing, varints, and fuzz-safe bounds validation."
+        },
+        {
+          "id": "03-02",
+          "slug": "unix-shell-from-scratch",
+          "title": "Processes, Virtual Memory & Unix Shell from Scratch",
+          "track": "03-systems-os",
+          "level": "L2",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-01"],
+          "readme_path": null,
+          "summary": "Build a POSIX-style shell supporting pipelines, file-descriptor redirections, process groups, and signal handling.",
+          "learning_objectives": [
+            "Manage process lifecycle with fork/exec, waitpid, exit codes, and zombie reaping",
+            "Wire multi-stage pipelines and file redirections using pipe and dup2 semantics",
+            "Coordinate foreground/background job control and SIGINT/SIGCHLD handling"
+          ],
+          "deliverable": "Implement a working Unix shell in Rust supporting builtins, multi-stage pipes, I/O redirection, quoting, and background jobs."
+        },
+        {
+          "id": "03-03",
+          "slug": "event-loops-async-runtimes",
+          "title": "Event Loops, Non-Blocking I/O & Async Runtimes",
+          "track": "03-systems-os",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-02"],
+          "readme_path": null,
+          "summary": "Build a single-threaded reactor and cooperative Future executor from scratch on top of non-blocking OS I/O.",
+          "learning_objectives": [
+            "Understand edge-triggered vs. level-triggered readiness polling (kqueue/epoll/poll)",
+            "Implement Rust Waker, Poll, and a task scheduler with a timer wheel",
+            "Drive thousands of concurrent non-blocking sockets without thread-per-connection overhead"
+          ],
+          "deliverable": "Build a mini async runtime in Rust with a reactor loop, timer futures, and a concurrent TCP echo/timeout server."
+        },
+        {
+          "id": "03-04",
+          "slug": "cpu-caches-profiling-optimization",
+          "title": "CPU Caches, Profiling & 10x Performance Optimization",
+          "track": "03-systems-os",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-01", "01-01"],
+          "readme_path": null,
+          "summary": "Eliminate cache misses, branch mispredictions, and heap allocations to achieve order-of-magnitude speedups on data kernels.",
+          "learning_objectives": [
+            "Analyze L1/L2/L3 cache line utilization, spatial locality, and prefetching",
+            "Eliminate branch mispredictions via branchless arithmetic and data partitioning",
+            "Build a cache-oblivious/blocked matrix and hash-join kernel benchmarked against naive baselines"
+          ],
+          "deliverable": "Optimize a provided slow Rust analytics workload using cache blocking, arena allocation, and branchless loops to meet strict speedup targets."
+        },
+        {
+          "id": "03-05",
+          "slug": "memory-allocators-gc",
+          "title": "Memory Allocators & Garbage Collection",
+          "track": "03-systems-os",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-01"],
+          "readme_path": null,
+          "summary": "Implement both a manual arena/free-list slab allocator and a tri-color mark-sweep garbage collector over a simulated heap.",
+          "learning_objectives": [
+            "Manage segregated size classes, block headers, boundary tags, and free-block coalescing",
+            "Diagnose internal vs. external fragmentation and slab allocation trade-offs",
+            "Implement tri-color mark-and-sweep root tracing over cyclic object graphs"
+          ],
+          "deliverable": "Implement a coalescing free-list/slab allocator and a cyclic mark-sweep GC in Rust passing stress and leak-freedom tests."
+        },
+        {
+          "id": "03-06",
+          "slug": "linux-production-forensics",
+          "title": "Linux & Production Forensics — FD Leaks, Thread Dumps & Flamegraphs",
+          "track": "03-systems-os",
+          "level": "L2",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["03-02"],
+          "readme_path": null,
+          "summary": "Build diagnostic tooling to fold stack samples into flamegraphs, detect file-descriptor leaks, and pinpoint lock contention.",
+          "learning_objectives": [
+            "Aggregate sampled stack traces into folded stacks and compute self vs. inclusive hot paths",
+            "Analyze open file-descriptor tables and socket states to spot resource leaks",
+            "Detect mutex wait chains and thread-pool starvation from thread-dump snapshots"
+          ],
+          "deliverable": "Build a forensic analyzer in Rust that parses stack samples and proc/thread snapshots to emit hotspot rankings, deadlock cycles, and FD leak reports."
+        }
+      ]
+    },
+    {
+      "id": "04-networking",
+      "number": "04",
+      "name": "Networking & Web Internals",
+      "language": "go",
+      "description": "TCP framing, HTTP/1.1 from raw sockets, DNS packet parsing, load balancers, and rate limiters.",
+      "units": [
+        {
+          "id": "04-01",
+          "slug": "sockets-tcp-udp-framing",
+          "title": "Sockets, TCP/UDP & Length-Prefixed Framing",
+          "track": "04-networking",
+          "level": "L1",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": null,
+          "summary": "Overcome TCP's byte-stream semantics with length-prefixed framing, partial-read handling, timeouts, and UDP datagram multiplexers.",
+          "learning_objectives": [
+            "Handle partial reads/writes properly on stream sockets without assuming message boundaries",
+            "Implement length-prefixed binary framing and delimiter-based line framing with max-frame caps",
+            "Enforce read/write deadlines and graceful half-close (`CloseWrite`) semantics"
+          ],
+          "deliverable": "Implement a framed RPC/message codec and concurrent TCP server/client in Go verified under fragmented packet writes."
+        },
+        {
+          "id": "04-02",
+          "slug": "http-from-sockets",
+          "title": "HTTP/1.1 Server from Raw Sockets",
+          "track": "04-networking",
+          "level": "L2",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": ["00-04"],
+          "readme_path": "curriculum/04-networking/02-http-from-sockets/README.md",
+          "summary": "Build an HTTP/1.1 server directly on TCP net.Listener with request parsing, routing (404/405), Content-Length bodies, and keep-alive.",
+          "learning_objectives": [
+            "Parse HTTP/1.1 request lines, case-insensitive headers, and Content-Length bodies from raw TCP streams",
+            "Implement persistent keep-alive connections and Connection: close semantics",
+            "Route paths with accurate 404 Not Found and 405 Method Not Allowed (Allow header) handling"
+          ],
+          "deliverable": "Implement a compliant HTTP/1.1 server on top of raw Go net.Listener passing concurrent keep-alive and malformed-request tests."
+        },
+        {
+          "id": "04-03",
+          "slug": "dns-packet-parser-resolver",
+          "title": "DNS Packet Parser & Resolver Client",
+          "track": "04-networking",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["04-01"],
+          "readme_path": null,
+          "summary": "Encode and decode RFC 1035 DNS wire packets including label compression pointers, and build a caching iterative/recursive resolver.",
+          "learning_objectives": [
+            "Pack and unpack 12-byte DNS headers, questions, and A/AAAA/CNAME/TXT resource records",
+            "Resolve DNS name-compression pointers safely while guarding against pointer loops",
+            "Implement a TTL-respecting DNS cache with UDP-to-TCP truncation fallback"
+          ],
+          "deliverable": "Build a binary DNS wire codec and UDP/TCP resolver client in Go with compression-loop protection and TTL caching."
+        },
+        {
+          "id": "04-04",
+          "slug": "l7-load-balancer-rate-limiter",
+          "title": "L7 Load Balancer & Token-Bucket Rate Limiter",
+          "track": "04-networking",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["04-02"],
+          "readme_path": null,
+          "summary": "Build a reverse proxy with active/passive health checks, power-of-two-choices balancing, and per-tenant token-bucket rate limiting.",
+          "learning_objectives": [
+            "Proxy HTTP requests cleanly while managing hop-by-hop headers and X-Forwarded-* metadata",
+            "Combine EWMA latency / least-connections backend selection with active health probes",
+            "Implement lock-efficient token-bucket and sliding-window rate limiters per client key"
+          ],
+          "deliverable": "Implement an L7 reverse proxy and rate limiter in Go verified under backend failures, slow upstreams, and bursty traffic."
+        },
+        {
+          "id": "04-05",
+          "slug": "http2-framing-multiplexing",
+          "title": "HTTP/2 Framing, Multiplexing & Flow Control",
+          "track": "04-networking",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["04-02"],
+          "readme_path": null,
+          "summary": "Eliminate HTTP/1.1 head-of-line blocking by implementing HTTP/2 binary frames, stream multiplexing, and window-based flow control.",
+          "learning_objectives": [
+            "Encode and decode 9-byte HTTP/2 frame headers (DATA, HEADERS, SETTINGS, WINDOW_UPDATE, GOAWAY)",
+            "Multiplex interleaved request/response streams concurrently over a single TCP connection",
+            "Enforce per-stream and connection-level flow-control windows to prevent buffer bloat"
+          ],
+          "deliverable": "Build a mini HTTP/2 multiplexed frame engine and HPACK-lite header table in Go supporting concurrent out-of-order streams."
+        },
+        {
+          "id": "04-06",
+          "slug": "reliable-transport-over-udp",
+          "title": "Reliable Transport over UDP — Congestion Control & ARQ",
+          "track": "04-networking",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["04-01"],
+          "readme_path": null,
+          "summary": "Build a reliable, ordered, congestion-controlled transport protocol over lossy packet channels using selective ACKs and RTT estimation.",
+          "learning_objectives": [
+            "Implement sequence numbers, cumulative/selective ACKs, and retransmission timers using Jacobson/Karels SRTT",
+            "Detect packet loss via timeouts and triple-duplicate ACKs (fast retransmit)",
+            "Implement AIMD / slow-start congestion window control over a simulated lossy/reordering network"
+          ],
+          "deliverable": "Implement a reliable sliding-window transport protocol over an unreliable PacketConn achieving lossless ordered delivery under packet drop and reordering."
+        }
+      ]
+    },
+    {
+      "id": "05-storage-systems",
+      "number": "05",
+      "name": "Storage Systems & Databases",
+      "language": "go",
+      "description": "Write-ahead logs, Bitcask, LSM-Trees, B+Trees, query execution engines, and MVCC transactions.",
+      "units": [
+        {
+          "id": "05-01",
+          "slug": "write-ahead-log",
+          "title": "Crash-Safe Write-Ahead Log (WAL)",
+          "track": "05-storage-systems",
+          "level": "L2",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/05-storage-systems/01-write-ahead-log/README.md",
+          "summary": "Build an append-only Write-Ahead Log with CRC32 checksums, fsync durability, and torn-write tail recovery.",
+          "learning_objectives": [
+            "Design length-prefixed binary log records protected by CRC32 checksums",
+            "Guarantee crash durability with explicit file sync semantics",
+            "Recover cleanly from torn writes and corrupted tail records by truncating to the last valid offset"
+          ],
+          "deliverable": "Implement a segmented/append-only WAL in Go that survives simulated crashes and partial writes without losing committed records."
+        },
+        {
+          "id": "05-02",
+          "slug": "bitcask-kv",
+          "title": "Bitcask Key-Value Store with Compaction",
+          "track": "05-storage-systems",
+          "level": "L2",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": ["05-01"],
+          "readme_path": "curriculum/05-storage-systems/02-bitcask-kv/README.md",
+          "summary": "Build a persistent, crash-safe Bitcask key-value engine with an in-memory KeyDir, tombstones, and atomic log compaction.",
+          "learning_objectives": [
+            "Index on-disk log offsets in an in-memory KeyDir for O(1) single-seek reads",
+            "Persist deletes as tombstone records and rebuild KeyDir on restart",
+            "Compact stale values and tombstones atomically without blocking correctness"
+          ],
+          "deliverable": "Implement a Bitcask storage engine in Go supporting Put, Get, Delete, recovery from disk, and log compaction."
+        },
+        {
+          "id": "05-03",
+          "slug": "lsm-trees-memtables-sstables",
+          "title": "LSM-Trees, Memtables & SSTables",
+          "track": "05-storage-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["05-01", "01-07"],
+          "readme_path": null,
+          "summary": "Build a sorted Log-Structured Merge-Tree engine with a skiplist memtable, immutable SSTables, sparse indexes, and leveled compaction.",
+          "learning_objectives": [
+            "Maintain sorted writes in a WAL-backed skiplist memtable and flush them to block-indexed SSTables",
+            "Speed up negative point lookups using per-SSTable Bloom filters and sparse block indexes",
+            "Execute k-way merge-sort compaction across overlapping SSTables while preserving newest versions and tombstones"
+          ],
+          "deliverable": "Implement an LSM-Tree KV store in Go supporting Get, Put, Delete, Scan(start, end) range queries, and multi-level compaction."
+        },
+        {
+          "id": "05-04",
+          "slug": "disk-backed-bplustree",
+          "title": "Disk-Backed B+Tree Index",
+          "track": "05-storage-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 120,
+          "prerequisites": ["05-01"],
+          "readme_path": null,
+          "summary": "Implement a fixed-size slotted-page B+Tree with a buffer pool manager, node splits/merges, and sibling leaf range scans.",
+          "learning_objectives": [
+            "Lay out 4KB slotted pages with PageID pointers for internal and leaf nodes",
+            "Manage dirty pages and eviction with an LRU/Clock buffer pool manager",
+            "Implement B+Tree insertion splits, deletion borrows/merges, and sequential leaf-chain scans"
+          ],
+          "deliverable": "Build a persistent page-backed B+Tree in Go surviving reopen/reloads and matching a sorted reference map across thousands of inserts, deletes, and range scans."
+        },
+        {
+          "id": "05-05",
+          "slug": "volcano-query-execution-engine",
+          "title": "Volcano Query Execution Engine",
+          "track": "05-storage-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["05-04"],
+          "readme_path": null,
+          "summary": "Build a pull-based Volcano iterator execution engine supporting scans, predicates, projections, hash joins, and external sort-merge.",
+          "learning_objectives": [
+            "Compose relational operators via uniform Open/Next/Close iterator pipelines",
+            "Implement streaming hash join, sort-merge join, and grouped aggregation operators",
+            "Apply predicate pushdown and projection pruning in a rule-based logical optimizer"
+          ],
+          "deliverable": "Implement a Volcano relational query engine in Go executing multi-operator SQL-like plans with joins, filters, aggregations, and top-k sorts."
+        },
+        {
+          "id": "05-06",
+          "slug": "transactions-acid-mvcc",
+          "title": "Transactions, ACID & Snapshot Isolation (MVCC)",
+          "track": "05-storage-systems",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 120,
+          "prerequisites": ["05-03", "05-04"],
+          "readme_path": null,
+          "summary": "Implement Multi-Version Concurrency Control with timestamp-ordered version chains, Snapshot Isolation, and Serializable SSI conflict detection.",
+          "learning_objectives": [
+            "Evaluate MVCC visibility rules across active, committed, and aborted transaction timestamps",
+            "Prevent dirty reads, non-repeatable reads, and write-write conflicts via first-committer-wins",
+            "Detect write-skew anomalies using rw-antidependency tracking for Serializable Snapshot Isolation"
+          ],
+          "deliverable": "Build an MVCC transactional store in Go supporting Snapshot Isolation and Serializable mode, verified against write-skew and lost-update tests."
+        },
+        {
+          "id": "05-07",
+          "slug": "sql-mastery-query-optimization",
+          "title": "SQL Mastery, Composite Indexes & Query Plan Optimization",
+          "track": "05-storage-systems",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["05-04"],
+          "readme_path": null,
+          "summary": "Analyze query selectivity, composite B-Tree index column order, covering indexes, and cost-based join ordering using a realistic query planner.",
+          "learning_objectives": [
+            "Apply leftmost-prefix and equality-before-range rules when designing composite indexes",
+            "Estimate index vs. sequential scan costs using histograms and predicate selectivity",
+            "Eliminate N+1 queries and keyset-paginate efficiently without OFFSET scans"
+          ],
+          "deliverable": "Build a cost-based index-selection & EXPLAIN analyzer in Go (and SQLite-backed benchmark) that chooses optimal plans and verifies latency targets."
+        }
+      ]
+    },
+    {
+      "id": "06-distributed-systems",
+      "number": "06",
+      "name": "Distributed Systems",
+      "language": "go",
+      "description": "Resilient RPCs, logical/vector clocks, consistent hashing, quorums, Raft consensus, and 2PC.",
+      "units": [
+        {
+          "id": "06-01",
+          "slug": "resilient-rpcs-idempotency",
+          "title": "Failure Modes, Retries, Circuit Breakers & Idempotency",
+          "track": "06-distributed-systems",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["04-01"],
+          "readme_path": null,
+          "summary": "Tame partial failures with bounded exponential-backoff jitter, circuit breakers, retry budgets, and server-side idempotency keys.",
+          "learning_objectives": [
+            "Avoid retry storms using full-jitter exponential backoff and client retry budgets",
+            "Implement closed/open/half-open circuit breakers based on sliding error-rate windows",
+            "Guarantee at-most-once side effects under duplicate RPC delivery via idempotency keys"
+          ],
+          "deliverable": "Build a resilient RPC client/server middleware in Go with jittered retries, circuit breaking, and atomic idempotency deduplication."
+        },
+        {
+          "id": "06-02",
+          "slug": "logical-vector-clocks",
+          "title": "Logical Clocks, Causality & Vector Clocks",
+          "track": "06-distributed-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/06-distributed-systems/02-logical-vector-clocks/README.md",
+          "summary": "Build Lamport timestamps, vector clocks, and a Dynamo-style causal key-value store that detects and reconciles concurrent sibling writes.",
+          "learning_objectives": [
+            "Order happened-before events without synchronized wall clocks using Lamport timestamps",
+            "Distinguish causal precedence from true concurrency using vector clocks",
+            "Preserve and reconcile conflicting sibling values in a Dynamo-style causal KV store"
+          ],
+          "deliverable": "Implement LamportClock, VectorClock, and CausalKVStore detecting concurrent writes and resolving siblings cleanly."
+        },
+        {
+          "id": "06-03",
+          "slug": "consistent-hashing",
+          "title": "Partitioning & Consistent Hashing",
+          "track": "06-distributed-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/06-distributed-systems/03-consistent-hashing/README.md",
+          "summary": "Build a consistent hash ring with virtual nodes, minimal key churn on topology changes, and distinct-node replication lists.",
+          "learning_objectives": [
+            "Minimize key movement during node additions and removals using consistent hash rings",
+            "Balance shard skew across heterogeneous nodes using virtual nodes",
+            "Compute replication preference lists spanning distinct physical nodes"
+          ],
+          "deliverable": "Implement a ConsistentHashRing in Go with virtual nodes, bounded key churn, and distinct-node N-replica selection."
+        },
+        {
+          "id": "06-04",
+          "slug": "replication-quorums",
+          "title": "Replication: Leader-Follower & Dynamo Quorums",
+          "track": "06-distributed-systems",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["06-02", "06-03"],
+          "readme_path": null,
+          "summary": "Implement tunable W + R > N Dynamo quorums with sloppy quorums, hinted handoff, read repair, and anti-entropy Merkle sync.",
+          "learning_objectives": [
+            "Reason about strict vs. sloppy quorum overlap (R + W > N) under node failures and partitions",
+            "Converge stale replicas asynchronously via read repair and hinted handoff",
+            "Reconcile divergent key ranges efficiently using Merkle-tree anti-entropy exchange"
+          ],
+          "deliverable": "Build a simulated multi-node Dynamo KV cluster in Go supporting tunable R/W/N quorums, read repair, hinted handoff, and stale-read prevention."
+        },
+        {
+          "id": "06-05",
+          "slug": "raft-consensus",
+          "title": "Consensus: Raft Leader Election & Log Replication",
+          "track": "06-distributed-systems",
+          "level": "L4",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 120,
+          "prerequisites": ["05-01", "06-02", "06-03"],
+          "readme_path": "curriculum/06-distributed-systems/05-raft-consensus/README.md",
+          "summary": "Implement a deterministic Raft consensus state machine with leader election, log conflict repair, and the Figure 8 safety invariant.",
+          "learning_objectives": [
+            "Implement Raft randomized leader election, term monotonicity, and vote-granting safety",
+            "Replicate log entries and repair divergent follower logs via NextIndex/MatchIndex backtracking",
+            "Enforce Raft's Figure 8 commit rule so uncommitted entries from prior terms are never falsely committed"
+          ],
+          "deliverable": "Implement a deterministic Raft node state machine passing partition, split-vote, crash-recovery, and Figure 8 safety tests."
+        },
+        {
+          "id": "06-06",
+          "slug": "distributed-transactions-2pc-outbox",
+          "title": "Distributed Transactions (2PC) & Outbox Pattern",
+          "track": "06-distributed-systems",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["06-05", "05-01"],
+          "readme_path": null,
+          "summary": "Implement a WAL-backed Two-Phase Commit coordinator/participant protocol alongside the transactional Outbox + Saga compensation pattern.",
+          "learning_objectives": [
+            "Persist prepare/commit/abort decisions in coordinator and participant WALs to survive crashes",
+            "Understand 2PC blocking windows when the coordinator fails mid-decision",
+            "Decouple cross-service side effects reliably using transactional outbox relays and compensating Sagas"
+          ],
+          "deliverable": "Implement both a crash-recoverable 2PC coordinator/participant and an Outbox/Saga orchestrator in Go verified under mid-commit crashes."
+        }
+      ]
+    },
+    {
+      "id": "07-cloud-sre",
+      "number": "07",
+      "name": "Cloud Deployments, Containers & SRE",
+      "language": "go",
+      "description": "Containers from scratch, Kubernetes control loops, declarative IaC, observability, and chaos engineering.",
+      "units": [
+        {
+          "id": "07-01",
+          "slug": "containers-from-scratch",
+          "title": "Containers from Scratch & Multi-Stage Dockerfiles",
+          "track": "07-cloud-sre",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["04-02"],
+          "readme_path": null,
+          "summary": "Demystify Linux namespaces, cgroups, union filesystems, and OCI image layers by building a mini container-layer unpacker and isolation runner.",
+          "learning_objectives": [
+            "Explain how PID, mount, network, and user namespaces isolate processes without VMs",
+            "Apply overlay/whiteout semantics to assemble a rootfs from stacked OCI image tarballs",
+            "Enforce CPU, memory, and PID limits and design minimal non-root multi-stage container specs"
+          ],
+          "deliverable": "Build an OCI layer-merge/whiteout image builder and cgroup/namespace process runner (with portable Linux/cross-platform unit tests) in Go."
+        },
+        {
+          "id": "07-02",
+          "slug": "kubernetes-control-loops",
+          "title": "Kubernetes Control Loops & Production Manifests",
+          "track": "07-cloud-sre",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["07-01"],
+          "readme_path": null,
+          "summary": "Implement level-triggered reconciliation loops with workqueues, owner references, readiness gates, and Pod Disruption Budgets.",
+          "learning_objectives": [
+            "Contrast level-triggered reconciliation against fragile edge-triggered state updates",
+            "Implement ReplicaSet and Deployment rollout/rollback controllers over an in-memory API store",
+            "Enforce liveness/readiness probes, resource requests/limits, and PodDisruptionBudget invariants"
+          ],
+          "deliverable": "Build a Kubernetes-style controller manager in Go with a deduplicating rate-limited workqueue, Deployment rolling updates, and PDB-safe drains."
+        },
+        {
+          "id": "07-03",
+          "slug": "declarative-iac-canary-rollouts",
+          "title": "Declarative IaC Diff/Apply & Canary Rollouts",
+          "track": "07-cloud-sre",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["07-02", "01-04"],
+          "readme_path": null,
+          "summary": "Build a Terraform-style state-graph planner/applier with drift detection and an automated progressive canary controller.",
+          "learning_objectives": [
+            "Compute create/update/replace/destroy dependency DAGs between desired config and live state",
+            "Detect out-of-band infrastructure drift and lock state safely during concurrent applies",
+            "Automate progressive traffic shifting (5% -> 25% -> 100%) with SLO-based auto-rollback"
+          ],
+          "deliverable": "Implement a declarative IaC diff/apply engine and automated SLO-gated canary rollout controller in Go."
+        },
+        {
+          "id": "07-04",
+          "slug": "observability-metrics-logs-tracing",
+          "title": "Observability: Metrics, Structured Logs & Tracing",
+          "track": "07-cloud-sre",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["04-02"],
+          "readme_path": null,
+          "summary": "Implement counters, HDR/bucket histograms, W3C TraceContext distributed tracing, and multi-window SLO burn-rate alerts.",
+          "learning_objectives": [
+            "Compute accurate p50/p95/p99 quantiles from mergeable log-linear or HDR histograms",
+            "Propagate W3C traceparent headers across RPC boundaries and assemble span DAGs",
+            "Define error budgets and multi-burn-rate SLO alerts that minimize false pages"
+          ],
+          "deliverable": "Build an instrumentation & trace-collector library in Go emitting Prometheus-style metrics, span trees, and SLO burn-rate alerts."
+        },
+        {
+          "id": "07-05",
+          "slug": "chaos-engineering-cascading-recovery",
+          "title": "Chaos Engineering & Cascading Failure Recovery",
+          "track": "07-cloud-sre",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["07-04", "06-01"],
+          "readme_path": null,
+          "summary": "Design blast-radius-bounded chaos experiments and defend distributed services against metastable retry storms and gray failures.",
+          "learning_objectives": [
+            "Identify and break metastable failure feedback loops caused by retries and cold caches",
+            "Combine adaptive concurrency limits, load shedding, and bulkhead isolation",
+            "Execute steady-state hypothesis verification under injected latency, packet loss, and dependency blackouts"
+          ],
+          "deliverable": "Build a simulated microservice topology and chaos harness in Go, then tune bulkheads and adaptive load shedding to prevent cascading collapse."
+        }
+      ]
+    },
+    {
+      "id": "08-cryptography-security",
+      "number": "08",
+      "name": "Cryptography & Security",
+      "language": "python",
+      "description": "KDFs, HMAC, AEAD, Diffie-Hellman, TLS 1.3/PKI, Zanzibar AuthZ, web/systems defense, and threat modeling.",
+      "units": [
+        {
+          "id": "08-01",
+          "slug": "hashing-hmac-kdf",
+          "title": "Hashing, HMAC, Constant-Time & Password KDFs",
+          "track": "08-cryptography-security",
+          "level": "L1",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": [],
+          "readme_path": "curriculum/08-cryptography-security/01-hashing-hmac-kdf/README.md",
+          "summary": "Implement constant-time comparison, RFC 2104 HMAC-SHA256 from raw SHA-256, salted PBKDF2 password hashing, and signed expiring tokens.",
+          "learning_objectives": [
+            "Prevent byte-by-byte timing side channels with constant-time equality comparison",
+            "Construct RFC 2104 HMAC-SHA256 from raw SHA-256 and see why H(key || msg) is vulnerable to length extension",
+            "Derive salted password verifiers with PBKDF2 and sign/verify expiring API tokens"
+          ],
+          "deliverable": "Implement constant_time_equal, hmac_sha256, password KDF hashing/verification, and expiring HMAC tokens in Python."
+        },
+        {
+          "id": "08-02",
+          "slug": "symmetric-aead",
+          "title": "Symmetric Encryption, Padding Oracles & AEAD",
+          "track": "08-cryptography-security",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": ["08-01"],
+          "readme_path": "curriculum/08-cryptography-security/02-symmetric-aead/README.md",
+          "summary": "Implement PKCS#7, CBC mode, a working padding-oracle decryption attack, RFC 8439 ChaCha20, and Encrypt-then-MAC AEAD.",
+          "learning_objectives": [
+            "Understand why unauthenticated encryption (ECB/CBC) fails against tampering and padding oracles",
+            "Execute a working PKCS#7 padding-oracle decryption attack against CBC ciphertext",
+            "Build RFC 8439 ChaCha20 and Encrypt-then-MAC AEAD with associated data (AAD)"
+          ],
+          "deliverable": "Implement PKCS#7, CBC mode, a working padding-oracle attacker, ChaCha20 stream cipher, and Encrypt-then-MAC AEAD."
+        },
+        {
+          "id": "08-03",
+          "slug": "public-key-merkle",
+          "title": "Public-Key Crypto, Diffie-Hellman & Merkle Proofs",
+          "track": "08-cryptography-security",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["08-01"],
+          "readme_path": "curriculum/08-cryptography-security/03-public-key-merkle/README.md",
+          "summary": "Implement safe-prime Diffie-Hellman key exchange, deterministic Schnorr signatures (the algebra behind Ed25519), and domain-separated Merkle proofs.",
+          "learning_objectives": [
+            "Perform Diffie-Hellman key agreement with subgroup validation and HKDF session key derivation",
+            "Implement deterministic Schnorr signing/verification and observe nonce-reuse private-key recovery",
+            "Construct and verify domain-separated Merkle inclusion proofs resistant to second-preimage attacks"
+          ],
+          "deliverable": "Implement Diffie-Hellman key exchange, Schnorr signatures, nonce-reuse key extraction demo, and Merkle proof generation/verification."
+        },
+        {
+          "id": "08-04",
+          "slug": "tls13-pki-x509",
+          "title": "TLS 1.3 Handshake, PKI & X.509 Certificate Chains",
+          "track": "08-cryptography-security",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["08-02", "08-03"],
+          "readme_path": null,
+          "summary": "Implement a TLS 1.3 key-schedule & 1-RTT handshake state machine paired with X.509-style certificate chain and hostname verification.",
+          "learning_objectives": [
+            "Walk the TLS 1.3 HKDF-Extract/Expand key schedule from handshake secrets to traffic keys",
+            "Bind transcript hashes and ServerFinished MACs to prevent downgrade and MitM attacks",
+            "Verify CA certificate chains, key-usage constraints, validity windows, and SAN wildcard matching"
+          ],
+          "deliverable": "Build a simulated TLS 1.3 client/server handshake + PKI chain verifier catching expired, mismatched-SAN, and untrusted intermediate certs."
+        },
+        {
+          "id": "08-05",
+          "slug": "authn-authz-oauth2-zanzibar",
+          "title": "AuthN/AuthZ at Scale: OAuth2, JWT Pitfalls & Mini Zanzibar (ReBAC)",
+          "track": "08-cryptography-security",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["08-01", "08-03"],
+          "readme_path": null,
+          "summary": "Eliminate JWT algorithm-confusion bugs, implement OAuth2 PKCE token flows, and build a Google Zanzibar-style ReBAC authorization engine.",
+          "learning_objectives": [
+            "Enforce explicit allowed-algorithm pinning, audience/issuer checks, and PKCE code-challenge binding",
+            "Model relationship tuples (object#relation@subject) and userset rewrite rules (union, tuple-to-userset)",
+            "Prevent Zookie new-enemy stale-permission reads using bounded snapshot tokens"
+          ],
+          "deliverable": "Implement a hardened JWT/PKCE verifier and a Mini Zanzibar graph authorization evaluator supporting nested groups and cycle termination."
+        },
+        {
+          "id": "08-06",
+          "slug": "web-systems-exploitation-defense",
+          "title": "Web & Systems Exploitation/Defense (SQLi, SSRF, XSS, Timing Attacks)",
+          "track": "08-cryptography-security",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["08-01"],
+          "readme_path": null,
+          "summary": "Reproduce and remediate classic web and systems vulnerabilities—SQL injection, SSRF metadata bypasses, context-aware XSS, and path traversal.",
+          "learning_objectives": [
+            "Eliminate SQL injection completely via parameterized queries and strict identifier allowlists",
+            "Defend outbound fetchers against SSRF IP-encoding tricks, DNS rebinding, and redirect hops",
+            "Apply context-aware HTML/attribute escaping, CSRF synchronizer tokens, and canonical path containment"
+          ],
+          "deliverable": "Exploit four deliberately vulnerable Python service handlers in tests, then harden each handler so exploit suites fail and valid traffic passes."
+        },
+        {
+          "id": "08-07",
+          "slug": "threat-modeling-sandboxing-supply-chain",
+          "title": "Threat Modeling (STRIDE), Sandboxing & Supply Chain Security",
+          "track": "08-cryptography-security",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["08-03"],
+          "readme_path": null,
+          "summary": "Build capability-based execution sandboxes, signed SBOM/SLSA provenance verifiers, and automated STRIDE policy checkers.",
+          "learning_objectives": [
+            "Enforce least-privilege capability tokens for filesystem, network, and subprocess access",
+            "Verify dependency lockfile digests and signed build-provenance attestations against tampering",
+            "Map architecture data-flow edges systematically to STRIDE threats and verifiable mitigations"
+          ],
+          "deliverable": "Implement a supply-chain attestation & lockfile verifier plus a capability-enforcing plugin sandbox runner in Python."
+        },
+        {
+          "id": "08-08",
+          "slug": "privacy-engineering-dp",
+          "title": "Privacy Engineering: PII Redaction & Differential Privacy (ε-DP)",
+          "track": "08-cryptography-security",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["08-01"],
+          "readme_path": null,
+          "summary": "Protect sensitive datasets via deterministic PII tokenization, k-anonymity checks, and ε-differentially private Laplace/Gaussian mechanisms.",
+          "learning_objectives": [
+            "Detect and redact structured PII safely across nested logs without re-identification leaks",
+            "Calibrate Laplace noise to L1 sensitivity and track cumulative privacy-budget composition",
+            "Verify k-anonymity and l-diversity properties on released aggregate tables"
+          ],
+          "deliverable": "Build a PII redaction pipeline and an ε-DP query engine with privacy-budget accounting and empirical differential-privacy tests."
+        }
+      ]
+    },
+    {
+      "id": "09-ai-systems",
+      "number": "09",
+      "name": "AI & ML Systems from First Principles",
+      "language": "python",
+      "description": "Autograd from scratch, BPE tokenization, Transformers, training loops, KV-cache inference, and evals.",
+      "units": [
+        {
+          "id": "09-01",
+          "slug": "autograd-from-scratch",
+          "title": "Autograd Engine from Scratch",
+          "track": "09-ai-systems",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/09-ai-systems/01-autograd-from-scratch/README.md",
+          "summary": "Build a reverse-mode automatic differentiation engine (micrograd-style) and train an MLP from first principles.",
+          "learning_objectives": [
+            "Construct a dynamic computational graph tracking parents and local backward closures",
+            "Execute reverse-mode differentiation in topological order while accumulating gradients",
+            "Train a multi-layer perceptron from scratch and verify analytic gradients numerically"
+          ],
+          "deliverable": "Implement scalar Value autograd, Neuron/Layer/MLP modules, and gradient-descent training verified against finite differences."
+        },
+        {
+          "id": "09-02",
+          "slug": "bpe-tokenizer",
+          "title": "Byte-Pair Encoding (BPE) Tokenizer from Scratch",
+          "track": "09-ai-systems",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/09-ai-systems/02-bpe-tokenizer/README.md",
+          "summary": "Build a GPT-style byte-level BPE tokenizer (train, encode, decode) with deterministic merge ranking and lossless UTF-8 round-tripping.",
+          "learning_objectives": [
+            "Understand byte-level subword tokenization and why it avoids out-of-vocabulary tokens",
+            "Train deterministic BPE merge tables ranked by adjacent pair frequency",
+            "Encode and decode arbitrary UTF-8 strings losslessly with special-token support"
+          ],
+          "deliverable": "Implement a ByteLevelBPE tokenizer supporting train, encode, decode, and special tokens with lossless UTF-8 round-trips."
+        },
+        {
+          "id": "09-03",
+          "slug": "transformer-block",
+          "title": "Multi-Head Causal Self-Attention & Transformer Block",
+          "track": "09-ai-systems",
+          "level": "L3",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": ["09-01", "09-02", "14-01"],
+          "readme_path": "curriculum/09-ai-systems/03-transformer-block/README.md",
+          "summary": "Build scaled dot-product attention, multi-head causal self-attention, LayerNorm, GELU FFN, and a GPT-style Pre-LN Transformer block in pure Python.",
+          "learning_objectives": [
+            "Implement scaled dot-product attention with upper-triangular causal masking",
+            "Split and recombine Q/K/V projections across multiple attention heads",
+            "Assemble a Pre-LN Transformer block with LayerNorm, residual connections, and GELU FFN"
+          ],
+          "deliverable": "Implement CausalSelfAttention, LayerNorm, FeedForward, and TransformerBlock in pure Python passing causality and shape/gradient checks."
+        },
+        {
+          "id": "09-04",
+          "slug": "training-loops-adamw-tiny-lm",
+          "title": "Training Loops, AdamW & Tiny Language Model",
+          "track": "09-ai-systems",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["09-03"],
+          "readme_path": null,
+          "summary": "Assemble an end-to-end GPT training loop with cross-entropy loss, gradient clipping, cosine warmup schedules, and decoupled AdamW.",
+          "learning_objectives": [
+            "Compute numerically stable cross-entropy loss and backward gradients over token logits",
+            "Implement decoupled weight decay (AdamW) with bias-corrected first/second moments and grad norm clipping",
+            "Train a tiny Transformer language model to overfit and generalize on structured text sequences"
+          ],
+          "deliverable": "Build a pure-Python tensor/matrix training loop with AdamW, cosine LR decay, checkpoint save/load, and verified loss convergence."
+        },
+        {
+          "id": "09-05",
+          "slug": "llm-inference-kv-cache-quantization",
+          "title": "LLM Inference: KV Cache, Sampling & INT8 Quantization",
+          "track": "09-ai-systems",
+          "level": "L4",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["09-03", "14-01"],
+          "readme_path": null,
+          "summary": "Accelerate autoregressive decoding from O(T^2) to O(T) per step with a KV cache, top-k/top-p sampling, and symmetric INT8 weight quantization.",
+          "learning_objectives": [
+            "Eliminate redundant K/V recomputation during autoregressive decoding via incremental KV caching",
+            "Implement temperature scaling, top-k, and nucleus (top-p) token sampling deterministically",
+            "Quantize linear layer weights to INT8 with per-channel scales and bound dequantization error"
+          ],
+          "deliverable": "Implement KV-cached incremental decoding (matching uncached logits exactly), top-k/top-p samplers, and INT8 quantized matmul."
+        },
+        {
+          "id": "09-06",
+          "slug": "deterministic-evals-rag-agents",
+          "title": "Deterministic Evals, RAG & Sandboxed Tool-Calling Agents",
+          "track": "09-ai-systems",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-06", "09-02"],
+          "readme_path": null,
+          "summary": "Build a hybrid BM25+vector RAG retriever, a schema-validated tool-calling loop, and a reproducible precision/recall/faithfulness eval harness.",
+          "learning_objectives": [
+            "Fuse sparse BM25 and dense cosine rankings via Reciprocal Rank Fusion (RRF)",
+            "Drive a bounded-step tool-calling loop with strict JSON schema validation and retries",
+            "Measure retrieval Recall@k, MRR, and exact/citation-grounded answer metrics in CI evals"
+          ],
+          "deliverable": "Implement a hybrid RAG pipeline, bounded tool-calling agent executor, and automated eval suite reporting Recall@k, MRR, and pass rates."
+        },
+        {
+          "id": "09-07",
+          "slug": "ai-safety-prompt-injection-sandboxing",
+          "title": "AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions",
+          "track": "09-ai-systems",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["09-06", "08-07"],
+          "readme_path": null,
+          "summary": "Protect tool-using agents against indirect prompt injection using taint tracking, privilege separation, and human-approval policy gates.",
+          "learning_objectives": [
+            "Distinguish trusted system/user instructions from untrusted retrieved-content data channels",
+            "Track data-origin taint to block exfiltration or state-mutating tool calls triggered by untrusted text",
+            "Enforce per-tool capability scopes, parameter allowlists, and confirmation gates"
+          ],
+          "deliverable": "Build an agent policy firewall and taint-aware tool router that blocks a suite of indirect prompt-injection and exfiltration attacks."
+        }
+      ]
+    },
+    {
+      "id": "10-compilers",
+      "number": "10",
+      "name": "Compilers, Interpreters & Developer Tooling",
+      "language": "rust",
+      "description": "Lexing, recursive-descent parsing, ASTs, bytecode compilation, and stack-based virtual machines.",
+      "units": [
+        {
+          "id": "10-01",
+          "slug": "lexing-pratt-parsing-ast",
+          "title": "Lexing, Recursive-Descent Parsing & ASTs",
+          "track": "10-compilers",
+          "level": "L2",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["03-01"],
+          "readme_path": null,
+          "summary": "Build a span-tracking lexer and Pratt/recursive-descent parser that constructs typed ASTs with clean syntax-error recovery.",
+          "learning_objectives": [
+            "Tokenize source text with accurate line/column spans and multi-error recovery",
+            "Parse operator precedence and associativity cleanly using Pratt (top-down operator precedence) parsing",
+            "Represent statements, expressions, functions, and closures in an idiomatic Rust AST"
+          ],
+          "deliverable": "Implement a lexer, Pratt parser, and AST pretty-printer/tree-walk evaluator in Rust with source-span error diagnostics."
+        },
+        {
+          "id": "10-02",
+          "slug": "bytecode-compiler-stack-vm",
+          "title": "Bytecode Compiler & Stack-Based Virtual Machine",
+          "track": "10-compilers",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["10-01"],
+          "readme_path": null,
+          "summary": "Compile ASTs into compact chunked bytecode and execute them on a stack-based VM with call frames, closures, and upvalues.",
+          "learning_objectives": [
+            "Design a compact bytecode ISA with constant pools, jump patching, and local-slot addressing",
+            "Implement call frames, return addresses, and lexical closures with closed-over upvalues",
+            "Eliminate stack corruption and catch runtime type errors with stack traces"
+          ],
+          "deliverable": "Build a bytecode compiler and stack VM in Rust supporting recursion, higher-order closures, control flow, and disassembly output."
+        },
+        {
+          "id": "10-03",
+          "slug": "type-checking-scope-inference",
+          "title": "Static Type Checking, Scope Resolution & Type Inference",
+          "track": "10-compilers",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["10-01"],
+          "readme_path": null,
+          "summary": "Implement lexical scope resolution, bidirectional type checking, and Hindley-Milner unification with occurs-check diagnostics.",
+          "learning_objectives": [
+            "Resolve variable shadowing, dead code, and lexical capture depths prior to execution",
+            "Implement unification with substitution maps and occurs-check infinite-type prevention",
+            "Infer polymorphic let-bound function types and emit human-readable type-mismatch spans"
+          ],
+          "deliverable": "Build a static resolver and Hindley-Milner type checker in Rust catching arity, scope, and parametric type errors at compile time."
+        },
+        {
+          "id": "10-04",
+          "slug": "ssa-ir-optimization-passes",
+          "title": "Intermediate Representation (SSA) & Core Optimization Passes",
+          "track": "10-compilers",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["10-02", "10-03", "01-04"],
+          "readme_path": null,
+          "summary": "Lower ASTs to a control-flow graph in Static Single Assignment (SSA) form and run constant folding, copy propagation, and dead-code elimination.",
+          "learning_objectives": [
+            "Construct basic blocks, control-flow graphs, and dominator frontiers with phi nodes",
+            "Implement Sparse Conditional Constant Propagation (or constant folding) and dead-code elimination",
+            "Verify semantic equivalence before and after optimization passes on an IR interpreter"
+          ],
+          "deliverable": "Build an SSA CFG IR builder, optimizer pipeline (constant folding, CSE/copy-prop, DCE), and IR interpreter in Rust."
+        },
+        {
+          "id": "10-05",
+          "slug": "formatter-linter-lsp",
+          "title": "Developer Tooling: Formatter, Linter & Incremental LSP Server",
+          "track": "10-compilers",
+          "level": "L4",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["10-01", "10-03"],
+          "readme_path": null,
+          "summary": "Build a Wadler-style prettiest-printer formatter, AST lint rules with autofixes, and a JSON-RPC Language Server supporting diagnostics and go-to-definition.",
+          "learning_objectives": [
+            "Implement a line-width-aware Wadler pretty-printer that preserves comments and idempotency",
+            "Write AST pattern lint checks that produce non-overlapping source-span autofix edits",
+            "Implement an incremental LSP JSON-RPC handler for didOpen/didChange, diagnostics, hover, and goto-definition"
+          ],
+          "deliverable": "Build an idempotent formatter, autofix linter, and stdio JSON-RPC LSP server in Rust tested end-to-end against simulated editor sessions."
+        }
+      ]
+    },
+    {
+      "id": "11-data-streaming",
+      "number": "11",
+      "name": "Data Engineering, Columnar Storage & Streaming",
+      "language": "go",
+      "description": "Columnar formats (Parquet/Arrow), compression, partitioned event logs (Kafka), and event-time windowing.",
+      "units": [
+        {
+          "id": "11-01",
+          "slug": "columnar-file-format-mini-parquet",
+          "title": "Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown)",
+          "track": "11-data-streaming",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["05-01"],
+          "readme_path": null,
+          "summary": "Design a row-group columnar file format with dictionary encoding, RLE, null bitmaps, and min/max zone-map predicate pushdown.",
+          "learning_objectives": [
+            "Contrast row-oriented vs. columnar memory layouts and compute column projection savings",
+            "Encode columns compactly with bit-packed null bitmaps, RLE, and dictionary tables",
+            "Skip entire row groups during scans using footer min/max statistics (zone maps)"
+          ],
+          "deliverable": "Implement a Mini Parquet writer/reader in Go supporting multiple column types, RLE/dictionary encoding, column projection, and row-group skipping."
+        },
+        {
+          "id": "11-02",
+          "slug": "partitioned-event-log-mini-kafka",
+          "title": "Partitioned Event Log & Consumer Groups (Mini Kafka)",
+          "track": "11-data-streaming",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["05-01", "06-03"],
+          "readme_path": null,
+          "summary": "Build a segmented append-only partitioned log broker with offset indexes, consumer groups, partition rebalancing, and committed offsets.",
+          "learning_objectives": [
+            "Store append-only topic partitions as log segments paired with sparse offset indexes",
+            "Route keyed events deterministically across partitions while preserving per-key order",
+            "Coordinate consumer-group partition assignment, heartbeats, and at-least-once offset commits"
+          ],
+          "deliverable": "Implement a persistent partitioned event log and consumer-group coordinator in Go handling member joins, leaves, and crash recovery."
+        },
+        {
+          "id": "11-03",
+          "slug": "stream-processing-windowing-watermarks",
+          "title": "Stream Processing: Event-Time Windowing & Watermarks",
+          "track": "11-data-streaming",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["11-02"],
+          "readme_path": null,
+          "summary": "Process out-of-order event streams accurately using tumbling/sliding/session windows, heuristic watermarks, and allowed-lateness triggers.",
+          "learning_objectives": [
+            "Distinguish event time from processing time under skewed, out-of-order arrivals",
+            "Advance watermarks across multiple input partitions and trigger window emissions deterministically",
+            "Handle late-arriving events via allowed-lateness updates vs. side-output dead-lettering"
+          ],
+          "deliverable": "Build an event-time stream aggregation engine in Go supporting tumbling, sliding, and session windows with configurable watermarks and lateness."
+        },
+        {
+          "id": "11-04",
+          "slug": "vectorized-analytical-execution",
+          "title": "Vectorized Analytical Execution & Columnar Aggregations",
+          "track": "11-data-streaming",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["11-01", "05-05"],
+          "readme_path": null,
+          "summary": "Replace tuple-at-a-time Volcano calls with cache-friendly columnar record batches, selection vectors, and vectorized hash aggregations.",
+          "learning_objectives": [
+            "Process fixed-size columnar batches (e.g., 1,024 rows) using selection vectors instead of copying filtered rows",
+            "Execute tight typed loops for filter evaluation and null-aware arithmetic",
+            "Build a vectorized group-by hash aggregator minimizing interface boxing and allocations"
+          ],
+          "deliverable": "Implement a batch-vectorized analytical execution engine in Go over Mini Parquet batches with measurable speedup over row-at-a-time evaluation."
+        },
+        {
+          "id": "11-05",
+          "slug": "checkpointing-state-cdc",
+          "title": "Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC)",
+          "track": "11-data-streaming",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["11-03", "05-02"],
+          "readme_path": null,
+          "summary": "Implement Chandy-Lamport barrier checkpointing for exactly-once stateful stream operators alongside an ordered CDC WAL tailer.",
+          "learning_objectives": [
+            "Inject and align checkpoint barriers across operator inputs to capture consistent global snapshots",
+            "Restore operator state and source offsets atomically after mid-stream worker crashes",
+            "Stream ordered insert/update/delete events from a storage WAL into downstream materialized views"
+          ],
+          "deliverable": "Build a barrier-checkpointed stateful stream pipeline + CDC WAL consumer in Go achieving exact output parity across injected crash-restarts."
+        }
+      ]
+    },
+    {
+      "id": "12-hardware-gpu",
+      "number": "12",
+      "name": "Hardware Sympathy, Lock-Free Concurrency & GPUs",
+      "language": "rust",
+      "description": "Lock-free ring buffers, false sharing, SIMD, zero-copy I/O, and GPU roofline/memory hierarchy models.",
+      "units": [
+        {
+          "id": "12-01",
+          "slug": "lockfree-spsc-false-sharing",
+          "title": "Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks",
+          "track": "12-hardware-gpu",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-04"],
+          "readme_path": null,
+          "summary": "Implement a cache-line-padded lock-free SPSC ring buffer with Acquire/Release atomics and measure false-sharing vs. padded throughput.",
+          "learning_objectives": [
+            "Eliminate cache-line ping-pong (MESI invalidation) using 64-byte `#[repr(align(64))]` padding",
+            "Pair AtomicUsize Acquire/Release orderings properly on head/tail indices without SeqCst overhead",
+            "Cache local read/write index shadows to further cut cross-core coherence traffic"
+          ],
+          "deliverable": "Implement a lock-free SPSC ring buffer and multi-threaded false-sharing microbenchmark in Rust demonstrating throughput scaling."
+        },
+        {
+          "id": "12-02",
+          "slug": "zero-copy-io-mmap-parsers",
+          "title": "Zero-Copy I/O, `mmap` & Streaming Binary Parsers",
+          "track": "12-hardware-gpu",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-01", "03-04"],
+          "readme_path": null,
+          "summary": "Bypass user-space buffer copies using memory-mapped I/O abstractions, vectored I/O, and lifetime-borrowed zero-copy parsers.",
+          "learning_objectives": [
+            "Explain page-cache residency, page faults, and when `mmap` helps vs. hurts I/O workloads",
+            "Design lifetime-borrowed Rust parser views (`&'a [u8]`) that perform zero heap allocations",
+            "Batch syscalls cleanly with vectored write/read buffers and ring-buffer framing"
+          ],
+          "deliverable": "Build a zero-copy binary log/packet parser and vectored I/O scanner in Rust verified for zero heap allocations on the hot parse path."
+        },
+        {
+          "id": "12-03",
+          "slug": "gpu-architecture-roofline-model",
+          "title": "GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels",
+          "track": "12-hardware-gpu",
+          "level": "L4",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["03-04", "12-01"],
+          "readme_path": null,
+          "summary": "Model GPU warps, SIMT divergence, shared-memory tiling, and roofline arithmetic intensity—then build an analytical kernel simulator and tiled CPU/SIMT matmul.",
+          "learning_objectives": [
+            "Compute operational intensity (FLOP/byte) and locate kernels on the hardware Roofline model",
+            "Model warp execution, branch divergence penalties, coalesced global loads, and shared-memory bank conflicts",
+            "Transform a memory-bound naive kernel into a compute-bound tiled kernel via shared-memory blocking and fusion"
+          ],
+          "deliverable": "Implement a warp/memory-hierarchy simulator (reporting coalescing efficiency, bank conflicts, and roofline bound) plus a tiled vs. fused kernel benchmark in Rust."
+        },
+        {
+          "id": "12-04",
+          "slug": "data-oriented-design-simd",
+          "title": "Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization",
+          "track": "12-hardware-gpu",
+          "level": "L3",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["03-04"],
+          "readme_path": null,
+          "summary": "Restructure Array-of-Structs into Struct-of-Arrays layouts and write portable SIMD/auto-vectorizable kernels for scanning and dot products.",
+          "learning_objectives": [
+            "Quantify cache-line waste in Array-of-Structs (AoS) hot loops and eliminate it with Struct-of-Arrays (SoA)",
+            "Structure loops without aliasing or loop-carried dependencies so LLVM/SIMD lanes vectorize cleanly",
+            "Handle tail elements, alignment, and reduction trees in SIMD dot-product and filter kernels"
+          ],
+          "deliverable": "Refactor an AoS particle/record simulation into SoA with vectorized kernels in Rust and benchmark cache-efficiency improvements."
+        },
+        {
+          "id": "12-05",
+          "slug": "memory-ordering-lockfree-mpmc",
+          "title": "Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues",
+          "track": "12-hardware-gpu",
+          "level": "L4",
+          "language": "rust",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["12-01"],
+          "readme_path": null,
+          "summary": "Reason formally about Relaxed/Acquire/Release/SeqCst memory orderings and build a bounded lock-free Vyukov MPMC queue with per-slot sequence numbers.",
+          "learning_objectives": [
+            "Distinguish atomicity from happens-before visibility under Relaxed, Acquire/Release, and SeqCst",
+            "Prevent ABA hazards and lost wakeups using monotonic per-slot sequence stamps",
+            "Stress-test concurrent lock-free invariants under high contention and randomized thread interleavings"
+          ],
+          "deliverable": "Implement a bounded lock-free MPMC queue (Vyukov sequence-slot design) in Rust passing multi-producer/multi-consumer conservation tests."
+        }
+      ]
+    },
+    {
+      "id": "13-simulation-verification",
+      "number": "13",
+      "name": "Deterministic Simulation, Verification & Reliability",
+      "language": "go",
+      "description": "Deterministic simulation testing (DST), tail-latency mitigation (hedged requests), and zero-downtime migrations.",
+      "units": [
+        {
+          "id": "13-01",
+          "slug": "deterministic-simulation-testing",
+          "title": "Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock)",
+          "track": "13-simulation-verification",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["06-02", "06-05"],
+          "readme_path": null,
+          "summary": "Build a single-process deterministic discrete-event simulator with virtual clocks, seeded PRNGs, packet drops/partitions, and crash-restart injection.",
+          "learning_objectives": [
+            "Abstract wall clocks, PRNGs, disk I/O, and network transport behind deterministic interfaces",
+            "Simulate years of cluster failures (partitions, clock skew, asymmetric drops, restarts) in seconds",
+            "Reproduce rare concurrency bugs 100% deterministically from a single 64-bit seed"
+          ],
+          "deliverable": "Implement a discrete-event DST harness in Go and use it to discover and verify fixes for planted consensus/replication safety bugs."
+        },
+        {
+          "id": "13-02",
+          "slug": "tail-at-scale",
+          "title": "The Tail at Scale: Hedged Requests & Load Shedding",
+          "track": "13-simulation-verification",
+          "level": "L3",
+          "language": "go",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": ["06-03"],
+          "readme_path": "curriculum/13-simulation-verification/02-tail-at-scale/README.md",
+          "summary": "Tame fan-out tail latency with bounded-budget hedged requests, concurrency load shedding, and partial fan-out results.",
+          "learning_objectives": [
+            "Understand why tail latency amplifies across parallel fan-out requests",
+            "Bound retry amplification with hedged-request token budgets and delay thresholds",
+            "Protect server stability under overload using concurrency-based load shedding and partial results"
+          ],
+          "deliverable": "Implement HedgedClient, LoadShedder, and ScatterGather in Go keeping p99 latency low without retry storms."
+        },
+        {
+          "id": "13-03",
+          "slug": "zero-downtime-schema-migrations",
+          "title": "Zero-Downtime Schema Migrations (Expand-and-Contract & Dual-Write Verification)",
+          "track": "13-simulation-verification",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["05-07"],
+          "readme_path": null,
+          "summary": "Execute backward-compatible expand-and-contract database migrations with throttled backfills, dual writes, and shadow-read verification.",
+          "learning_objectives": [
+            "Sequence expand, dual-write, backfill, read-cutover, and contract phases without lock contention or downtime",
+            "Implement resumable, rate-limited background backfills that preserve idempotency under concurrent writes",
+            "Verify parity between legacy and new representations via shadow-read diffing before cutover"
+          ],
+          "deliverable": "Build a multi-phase migration orchestrator and dual-write/backfill verifier in Go surviving mixed-version readers/writers with zero data loss."
+        },
+        {
+          "id": "13-04",
+          "slug": "model-checking-mini-tlaplus",
+          "title": "Model Checking, State-Space Exploration & Invariant Checking (Mini TLA+)",
+          "track": "13-simulation-verification",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["06-02", "01-04"],
+          "readme_path": null,
+          "summary": "Build a tiny explicit-state model checker in Go that explores all interleavings of protocol state machines and outputs minimal counterexample traces.",
+          "learning_objectives": [
+            "Model distributed protocols as nondeterministic state-transition systems with safety invariants",
+            "Deduplicate canonical state hashes during BFS state-space exploration to avoid revisiting states",
+            "Extract shortest counterexample action traces when an invariant or deadlock condition is violated"
+          ],
+          "deliverable": "Implement an explicit-state model checker in Go and use it to find and fix a subtle lock/two-phase protocol flaw via counterexample trace."
+        },
+        {
+          "id": "13-05",
+          "slug": "linearizability-jepsen-harnesses",
+          "title": "Linearizability Checking & Jepsen-Style Fault Harnesses",
+          "track": "13-simulation-verification",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["13-01", "06-05"],
+          "readme_path": null,
+          "summary": "Verify strict serializability/linearizability of concurrent operation histories using Wing & Gong / Porcupine-style interval graph search.",
+          "learning_objectives": [
+            "Record concurrent invocation/response operation histories with real-time precedence edges",
+            "Implement a backtracking/bitset linearizability checker against a sequential specification",
+            "Contrast linearizable vs. stale-read/non-linearizable execution histories under nemesis faults"
+          ],
+          "deliverable": "Build a Porcupine-style linearizability verifier in Go that certifies valid concurrent register/KV histories and rejects stale-read anomalies."
+        }
+      ]
+    },
+    {
+      "id": "14-numerical-quant",
+      "number": "14",
+      "name": "Numerical Computing, Probability & Quantitative Engineering",
+      "language": "python",
+      "description": "IEEE-754 numerical stability, queuing theory (Little's Law), Monte Carlo, and rigorous A/B testing.",
+      "units": [
+        {
+          "id": "14-01",
+          "slug": "floating-point-stability",
+          "title": "Floating-Point Survival Guide: Log-Sum-Exp & Softmax Stability",
+          "track": "14-numerical-quant",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": ["01-02"],
+          "readme_path": "curriculum/14-numerical-quant/01-floating-point-stability/README.md",
+          "summary": "Master IEEE-754 binary64 layout, Kahan compensated summation, Welford's online variance, and numerically stable Log-Sum-Exp / Softmax.",
+          "learning_objectives": [
+            "Inspect IEEE-754 binary64 sign, exponent, and mantissa representations directly",
+            "Eliminate catastrophic cancellation and accumulation drift using Kahan summation and Welford's algorithm",
+            "Prevent overflow/underflow in Log-Sum-Exp and Softmax using max-shift stabilization"
+          ],
+          "deliverable": "Implement IEEE-754 bit inspection, Kahan summation, Welford online stats, stable log_sum_exp, and softmax in Python."
+        },
+        {
+          "id": "14-02",
+          "slug": "queuing-theory-littles-law",
+          "title": "Queuing Theory & Little's Law Simulator (M/M/1 & M/M/k)",
+          "track": "14-numerical-quant",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["14-01"],
+          "readme_path": null,
+          "summary": "Verify Little's Law (L = λW), Erlang-C pooling gains, and knee-of-the-curve saturation via discrete-event M/M/1 and M/M/k simulations.",
+          "learning_objectives": [
+            "Predict mean queue depth and latency spikes as utilization ρ approaches 1",
+            "Compare k separate M/M/1 queues vs. one pooled M/M/k queue using Erlang-C formulas",
+            "Model finite-capacity M/M/1/K drop behavior and verify simulated metrics against analytical closed forms"
+          ],
+          "deliverable": "Implement analytical M/M/1, M/M/k (Erlang-C), and M/M/1/K solvers paired with a discrete-event queue simulator in Python."
+        },
+        {
+          "id": "14-03",
+          "slug": "ab-testing-experimentation",
+          "title": "Experimentation & A/B Testing Evaluator (Power, Peeking & p-Values)",
+          "track": "14-numerical-quant",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["14-01"],
+          "readme_path": null,
+          "summary": "Design statistically sound A/B tests: sample-size power analysis, Welch's t-test, CUPED variance reduction, and sequential testing without peeking bias.",
+          "learning_objectives": [
+            "Compute minimum sample sizes from baseline variance, MDE, alpha, and statistical power",
+            "Demonstrate alpha inflation from naive peeking and fix it via alpha-spending / sequential bounds",
+            "Reduce metric variance using CUPED pre-experiment covariates and detect Sample Ratio Mismatch (SRM)"
+          ],
+          "deliverable": "Build an A/B experimentation engine in Python supporting power sizing, SRM chi-square checks, Welch's t-test, CUPED, and sequential boundaries."
+        },
+        {
+          "id": "14-04",
+          "slug": "monte-carlo-variance-reduction",
+          "title": "Monte Carlo Simulation, Variance Reduction & Tail-Risk Estimation",
+          "track": "14-numerical-quant",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["14-01"],
+          "readme_path": null,
+          "summary": "Accelerate Monte Carlo convergence using antithetic variates, control variates, and importance sampling for rare tail events and risk metrics.",
+          "learning_objectives": [
+            "Measure 1/sqrt(N) standard error decay and construct bootstrap confidence intervals",
+            "Cut estimator variance dramatically using antithetic variates, control variates, and stratified sampling",
+            "Estimate rare-event probabilities, Value-at-Risk (VaR), and Expected Shortfall (CVaR) accurately"
+          ],
+          "deliverable": "Implement a Monte Carlo simulation & variance-reduction toolkit in Python proving empirical variance drops over naive sampling."
+        },
+        {
+          "id": "14-05",
+          "slug": "numerical-linalg-optimization",
+          "title": "Numerical Linear Algebra & Optimization (LU/Cholesky, SVD & Gradient Methods)",
+          "track": "14-numerical-quant",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["14-01"],
+          "readme_path": null,
+          "summary": "Implement partial-pivoted LU, Cholesky decomposition, power/Jacobi SVD, and L-BFGS/conjugate gradient solvers from scratch in pure Python.",
+          "learning_objectives": [
+            "Solve ill-conditioned linear systems accurately with partial-pivoted LU and Cholesky factorization",
+            "Compute condition numbers and low-rank approximations via iterative SVD / QR",
+            "Compare convergence speed of SGD, momentum, Conjugate Gradient, and L-BFGS on convex objectives"
+          ],
+          "deliverable": "Build pure-Python LU, Cholesky, QR/SVD, and Conjugate Gradient solvers passing residual and conditioning tests."
+        }
+      ]
+    },
+    {
+      "id": "15-frontend-crdts",
+      "number": "15",
+      "name": "Browser Internals, Reactive UI & Local-First CRDTs",
+      "language": "python",
+      "description": "CRDTs from scratch, reactive dependency graphs, and browser rendering pipeline internals.",
+      "units": [
+        {
+          "id": "15-01",
+          "slug": "crdts-from-scratch",
+          "title": "CRDTs from Scratch (G-Counter, LWW-Element-Set & Collaborative State)",
+          "track": "15-frontend-crdts",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["06-02"],
+          "readme_path": null,
+          "summary": "Build convergent state-based CRDTs (G-Counter, PN-Counter, LWW-Element-Set, OR-Set) satisfying commutativity, associativity, and idempotency.",
+          "learning_objectives": [
+            "Verify join-semilattice laws (associative, commutative, idempotent merge) across arbitrary network reorderings",
+            "Compare LWW-Element-Set vs. Observed-Remove Set (OR-Set) semantics under concurrent add/remove",
+            "Synchronize replicas incrementally via delta-state CRDTs"
+          ],
+          "deliverable": "Implement GCounter, PNCounter, LWWElementSet, and ORSet in Python verified under random partition/reorder/duplicate delivery."
+        },
+        {
+          "id": "15-02",
+          "slug": "fine-grained-reactive-graph",
+          "title": "Fine-Grained Reactive Graph (Signals & Dependency Tracking)",
+          "track": "15-frontend-crdts",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-04"],
+          "readme_path": null,
+          "summary": "Build a glitch-free Signal/Computed/Effect reactive runtime with automatic dependency tracking, batching, and topological propagation.",
+          "learning_objectives": [
+            "Capture dynamic signal reads automatically using a runtime tracking stack",
+            "Prevent diamond-dependency glitches by scheduling topological/push-pull dirty propagation",
+            "Clean up stale subscriptions dynamically when conditional branches change"
+          ],
+          "deliverable": "Implement Signal, Computed, Effect, and batch() in Python passing glitch-freedom, dynamic-branch, and minimal-recomputation tests."
+        },
+        {
+          "id": "15-03",
+          "slug": "browser-rendering-pipeline",
+          "title": "Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling",
+          "track": "15-frontend-crdts",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["15-02"],
+          "readme_path": null,
+          "summary": "Implement a simplified CSS box-model layout engine, dirty-subtree invalidation, paint display-list builder, and 16.6ms frame-budget profiler.",
+          "learning_objectives": [
+            "Trace the DOM -> Style -> Layout -> Paint -> Composite pipeline and identify what triggers reflow vs. repaint",
+            "Compute block/inline/flex box geometry recursively from constraints and box-model padding/margins",
+            "Detect layout thrashing (interleaved style writes and geometry reads) in a frame profiler"
+          ],
+          "deliverable": "Build a box-layout engine, display-list emitter, and layout-thrashing detector in Python with incremental dirty-subtree invalidation."
+        },
+        {
+          "id": "15-04",
+          "slug": "html-css-dom-selector-engine",
+          "title": "HTML/CSS Parser, DOM Tree & Selector Matching Engine",
+          "track": "15-frontend-crdts",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["01-03"],
+          "readme_path": null,
+          "summary": "Parse HTML and CSS stylesheets from scratch, build a DOM node tree, and resolve CSS specificity and cascade rules right-to-left.",
+          "learning_objectives": [
+            "Tokenize and parse nested HTML elements, attributes, and self-closing tags into a DOM tree",
+            "Parse CSS rulesets and complex combinator selectors (descendant, child, class, id, attribute)",
+            "Evaluate selector matching right-to-left and compute specificity tuples (a, b, c) for cascade resolution"
+          ],
+          "deliverable": "Implement an HTML/CSS parser, querySelectorAll matcher, and computed-style cascade resolver in Python."
+        },
+        {
+          "id": "15-05",
+          "slug": "local-first-sync-sequence-crdt",
+          "title": "Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA)",
+          "track": "15-frontend-crdts",
+          "level": "L4",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["15-01", "06-02"],
+          "readme_path": null,
+          "summary": "Build a collaborative text/list CRDT (RGA/Logoot) paired with an offline mutation queue, Lamport-ordered causal sync, and compaction.",
+          "learning_objectives": [
+            "Eliminate concurrent-typing interleaving anomalies using unique Lamport/site-ID character anchors (RGA)",
+            "Reconcile local optimistic mutations against delayed server acknowledgments without UI jumps",
+            "Compact tombstones safely across peers once causal stability horizons advance"
+          ],
+          "deliverable": "Implement an RGA collaborative text CRDT and local-first offline sync client/server in Python converging identically across concurrent multi-user edits."
+        }
+      ]
+    },
+    {
+      "id": "16-system-design-capstones",
+      "number": "16",
+      "name": "Large-Scale System Design, APIs & Capstones",
+      "language": "go",
+      "description": "Wire-protocol evolution, RFC/design trade-offs, and multi-component distributed capstone systems.",
+      "units": [
+        {
+          "id": "16-01",
+          "slug": "wire-protocol-schema-evolution",
+          "title": "Wire-Protocol & Schema Evolution (Backward/Forward Compatibility)",
+          "track": "16-system-design-capstones",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["04-01"],
+          "readme_path": null,
+          "summary": "Build a Protobuf-style TLV binary wire encoder/decoder and schema-compatibility checker enforcing safe forward/backward evolution.",
+          "learning_objectives": [
+            "Encode tagged fields (field_number + wire_type) so unknown fields are safely skipped or preserved",
+            "Distinguish backward, forward, and full schema compatibility across rolling deployments",
+            "Validate schema diffs automatically against breaking changes (reused field tags, incompatible wire types)"
+          ],
+          "deliverable": "Implement a TLV binary schema codec with unknown-field preservation and an automated compatibility linter in Go."
+        },
+        {
+          "id": "16-02",
+          "slug": "capstone-distributed-kv-store",
+          "title": "Capstone: Distributed Key-Value Store (WAL + LSM + Consistent Hashing + Raft)",
+          "track": "16-system-design-capstones",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 150,
+          "prerequisites": ["05-03", "06-03", "06-05"],
+          "readme_path": null,
+          "summary": "Integrate sharding, Raft replication groups, and persistent WAL/LSM storage into a fault-tolerant linearizable distributed KV cluster.",
+          "learning_objectives": [
+            "Map key ranges to Raft-replicated shard groups using consistent hashing / shard routers",
+            "Persist state-machine transitions durably and recover cleanly from snapshots and WAL replay",
+            "Ensure linearizable reads/writes across leader failovers and client retries"
+          ],
+          "deliverable": "Build a multi-shard, Raft-replicated persistent KV store in Go verified under leader crashes, network partitions, and concurrent client load."
+        },
+        {
+          "id": "16-03",
+          "slug": "capstone-distributed-search-engine",
+          "title": "Capstone: Mini Distributed Search Engine (Inverted Index + TF-IDF + Sharding)",
+          "track": "16-system-design-capstones",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 120,
+          "prerequisites": ["01-06", "06-03", "13-02"],
+          "readme_path": null,
+          "summary": "Build a scatter-gather distributed full-text search engine with partitioned inverted indexes, global IDF statistics, hedged fan-out, and top-k merge.",
+          "learning_objectives": [
+            "Partition documents across search shards and handle global vs. local IDF scoring consistency",
+            "Execute scatter-gather top-k queries with hedged shard requests and graceful partial results",
+            "Support near-real-time segment indexing and deletion bitsets without blocking readers"
+          ],
+          "deliverable": "Implement a coordinator and search shard nodes in Go serving ranked TF-IDF/BM25 queries under shard slowdowns and partial node failures."
+        },
+        {
+          "id": "16-04",
+          "slug": "distributed-job-scheduler-dag",
+          "title": "Distributed Job Scheduler & Workflow Orchestrator (Leases, DAGs & Dead-Letter Queues)",
+          "track": "16-system-design-capstones",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 105,
+          "prerequisites": ["01-04", "06-01"],
+          "readme_path": null,
+          "summary": "Build a fault-tolerant workflow orchestrator supporting DAG dependencies, worker leases with fencing tokens, retries, and dead-letter queues.",
+          "learning_objectives": [
+            "Schedule ready DAG tasks dynamically as upstream dependencies succeed",
+            "Protect against zombie workers using time-bounded leases, heartbeats, and monotonic fencing tokens",
+            "Route permanently failing jobs to dead-letter queues with backoff and replay support"
+          ],
+          "deliverable": "Implement a distributed DAG scheduler & worker runtime in Go verified against worker crashes, split-brain zombie leases, and cyclic job graphs."
+        },
+        {
+          "id": "16-05",
+          "slug": "capstone-api-gateway-control-plane",
+          "title": "Capstone: Multi-Tenant Rate-Limited API Gateway & Edge Control Plane",
+          "track": "16-system-design-capstones",
+          "level": "L4",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 120,
+          "prerequisites": ["04-04", "07-04", "06-01"],
+          "readme_path": null,
+          "summary": "Combine dynamic route hot-reload, JWT/HMAC auth, per-tenant quota enforcement, circuit breaking, and observability in a multi-tenant gateway.",
+          "learning_objectives": [
+            "Apply atomic RCU-style routing and policy config snapshots with zero dropped in-flight requests",
+            "Isolate noisy tenants using per-tenant token buckets, concurrency bulkheads, and priority shedding",
+            "Emit per-route latency histograms, structured access logs, and trace headers end-to-end"
+          ],
+          "deliverable": "Build a multi-tenant API gateway + control-plane config push server in Go passing zero-downtime config reload and noisy-neighbor isolation tests."
+        }
+      ]
+    },
+    {
+      "id": "17-compression-info-theory",
+      "number": "17",
+      "name": "Compression & Information Theory",
+      "language": "python",
+      "description": "Entropy, Huffman prefix codes, LZ77 sliding windows, and mini-LZ4/Deflate compression.",
+      "units": [
+        {
+          "id": "17-01",
+          "slug": "entropy-huffman-prefix-coding",
+          "title": "Entropy, Information Theory & Huffman Prefix Coding",
+          "track": "17-compression-info-theory",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": ["01-03"],
+          "readme_path": null,
+          "summary": "Connect Shannon entropy and Kraft's inequality to optimal prefix-free codes by building a canonical Huffman bit-level compressor.",
+          "learning_objectives": [
+            "Compute empirical Shannon entropy and cross-entropy lower bounds for arbitrary byte streams",
+            "Construct optimal prefix-free trees and serialize codebooks compactly as canonical bit-lengths",
+            "Pack and unpack variable-length bitstreams cleanly with exact EOF handling"
+          ],
+          "deliverable": "Implement Shannon entropy estimators, bit-stream reader/writer, and canonical Huffman compressor/decompressor achieving near-entropy bitrates."
+        },
+        {
+          "id": "17-02",
+          "slug": "lz77-sliding-window-mini-lz4",
+          "title": "LZ77 Sliding Window & Mini-LZ4 Compression",
+          "track": "17-compression-info-theory",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["17-01", "01-02"],
+          "readme_path": null,
+          "summary": "Exploit repeated substrings using hash-chain LZ77 match finding and encode fast token streams in an LZ4-inspired block format.",
+          "learning_objectives": [
+            "Accelerate longest-match search over a 32–64KB sliding window using 4-byte hash tables",
+            "Handle overlapping self-referential LZ77 match copies (offset < match_length) accurately",
+            "Serialize and decode literal-run + match-offset/length tokens in a fast mini-LZ4 block format"
+          ],
+          "deliverable": "Build an LZ77 hash-chain matcher and mini-LZ4 block encoder/decoder in Python verified on repetitive, random, and overlapping-match inputs."
+        },
+        {
+          "id": "17-03",
+          "slug": "arithmetic-coding-rans",
+          "title": "Arithmetic Coding & Asymmetric Numeral Systems (rANS)",
+          "track": "17-compression-info-theory",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["17-01"],
+          "readme_path": null,
+          "summary": "Break Huffman's 1-bit-per-symbol floor using integer range arithmetic coding and modern single-state rANS entropy coders.",
+          "learning_objectives": [
+            "Encode fractional symbol probabilities without rounding to whole bits using interval subdivision",
+            "Implement renormalization in finite-precision integer arithmetic coding and rANS",
+            "Compare compression ratios on highly skewed distributions where Huffman loses efficiency"
+          ],
+          "deliverable": "Implement an integer arithmetic coder and a 32-bit rANS encoder/decoder in Python beating Huffman on skewed sources."
+        },
+        {
+          "id": "17-04",
+          "slug": "bwt-mtf-block-sorting",
+          "title": "Burrows-Wheeler Transform (BWT), Move-to-Front & Block Sorting (Mini bzip2)",
+          "track": "17-compression-info-theory",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": ["17-01"],
+          "readme_path": null,
+          "summary": "Cluster identical contexts reversibly via the Burrows-Wheeler Transform, Move-to-Front coding, and zero-run-length + Huffman compression.",
+          "learning_objectives": [
+            "Compute forward BWT via suffix sorting and invert it in O(N) using the LF-mapping property",
+            "Convert local context clusters into skewed small-integer distributions with Move-to-Front",
+            "Chain BWT -> MTF -> RLE -> Huffman into a lossless block-sorting pipeline"
+          ],
+          "deliverable": "Implement forward/inverse BWT, MTF, and a complete Mini bzip2 block compressor/decompressor in Python."
+        },
+        {
+          "id": "17-05",
+          "slug": "columnar-delta-gorilla-codecs",
+          "title": "Specialized Columnar & Delta Codecs (Varint, ZigZag, Gorilla Float & Frame-of-Reference)",
+          "track": "17-compression-info-theory",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": ["17-01", "14-01"],
+          "readme_path": null,
+          "summary": "Implement integer and time-series codecs used in ClickHouse, Parquet, and Prometheus—Delta-of-Delta, Frame-of-Reference bit-packing, and Gorilla XOR floats.",
+          "learning_objectives": [
+            "Combine ZigZag + LEB128/Varint and Delta-of-Delta encoding for monotonic timestamps",
+            "Bit-pack bounded integer blocks compactly using Frame-of-Reference (FOR) bit widths",
+            "Compress IEEE-754 float time series losslessly via Gorilla XOR leading/trailing-zero windows"
+          ],
+          "deliverable": "Implement Varint/ZigZag, Delta-of-Delta, FOR bit-packing, and Gorilla float codecs in Python with lossless round-trip and ratio benchmarks."
+        }
+      ]
+    }
+  ]
+}

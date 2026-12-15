@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested | `[ ]` Planned
+Status legend: `[x]` Published & tested (17) | `[ ]` Planned (86) | **Total:** 103 units across 18 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [ ] `00-01` Clean Code, Modularity & API Design (L1)
@@ -24,6 +24,7 @@ Status legend: `[x]` Published & tested | `[ ]` Planned
 - [ ] `02-02` Branching, Rebasing, Bisect & History Recovery (L1)
 - [ ] `02-03` Code Review, CI Pipelines & Release Engineering (L2)
 - [ ] `02-04` Content-Addressed Incremental Build Runner — Mini Bazel / Make (L2)
+- [ ] `02-05` Packfiles, Delta Compression & Three-Way Merge Engine (L3)
 
 ## Track 03: Computer Systems, OS & Performance Engineering (`rust`)
 - [ ] `03-01` Bits, Memory, Pointers & Binary Serialization (L1)
@@ -38,6 +39,8 @@ Status legend: `[x]` Published & tested | `[ ]` Planned
 - [x] `04-02` [HTTP/1.1 Server from Raw Sockets](curriculum/04-networking/02-http-from-sockets/README.md) (L2)
 - [ ] `04-03` DNS Packet Parser & Resolver Client (L2)
 - [ ] `04-04` L7 Load Balancer & Token-Bucket Rate Limiter (L3)
+- [ ] `04-05` HTTP/2 Framing, Multiplexing & Flow Control (L3)
+- [ ] `04-06` Reliable Transport over UDP — Congestion Control & ARQ (L3)
 
 ## Track 05: Storage Systems & Databases (`go`)
 - [x] `05-01` [Crash-Safe Write-Ahead Log (WAL)](curriculum/05-storage-systems/01-write-ahead-log/README.md) (L2)
@@ -85,37 +88,55 @@ Status legend: `[x]` Published & tested | `[ ]` Planned
 ## Track 10: Compilers, Interpreters & Developer Tooling (`rust`)
 - [ ] `10-01` Lexing, Recursive-Descent Parsing & ASTs (L2)
 - [ ] `10-02` Bytecode Compiler & Stack-Based Virtual Machine (L3)
+- [ ] `10-03` Static Type Checking, Scope Resolution & Type Inference (L3)
+- [ ] `10-04` Intermediate Representation (SSA) & Core Optimization Passes (L3)
+- [ ] `10-05` Developer Tooling: Formatter, Linter & Incremental LSP Server (L4)
 
 ## Track 11: Data Engineering, Columnar Storage & Streaming (`go`)
 - [ ] `11-01` Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown) (L3)
 - [ ] `11-02` Partitioned Event Log & Consumer Groups (Mini Kafka) (L3)
 - [ ] `11-03` Stream Processing: Event-Time Windowing & Watermarks (L4)
+- [ ] `11-04` Vectorized Analytical Execution & Columnar Aggregations (L3)
+- [ ] `11-05` Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC) (L4)
 
 ## Track 12: Hardware Sympathy, Lock-Free Concurrency & GPUs (`rust`)
 - [ ] `12-01` Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks (L3)
 - [ ] `12-02` Zero-Copy I/O, `mmap` & Streaming Binary Parsers (L3)
 - [ ] `12-03` GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels (L4)
+- [ ] `12-04` Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization (L3)
+- [ ] `12-05` Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues (L4)
 
 ## Track 13: Deterministic Simulation, Verification & Reliability (`go`)
 - [ ] `13-01` Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock) (L4)
 - [x] `13-02` [The Tail at Scale: Hedged Requests & Load Shedding](curriculum/13-simulation-verification/02-tail-at-scale/README.md) (L3)
 - [ ] `13-03` Zero-Downtime Schema Migrations (Expand-and-Contract & Dual-Write Verification) (L3)
+- [ ] `13-04` Model Checking, State-Space Exploration & Invariant Checking (Mini TLA+) (L3)
+- [ ] `13-05` Linearizability Checking & Jepsen-Style Fault Harnesses (L4)
 
 ## Track 14: Numerical Computing, Probability & Quantitative Engineering (`python`)
 - [x] `14-01` [Floating-Point Survival Guide: Log-Sum-Exp & Softmax Stability](curriculum/14-numerical-quant/01-floating-point-stability/README.md) (L2)
 - [ ] `14-02` Queuing Theory & Little's Law Simulator (M/M/1 & M/M/k) (L2)
 - [ ] `14-03` Experimentation & A/B Testing Evaluator (Power, Peeking & p-Values) (L2)
+- [ ] `14-04` Monte Carlo Simulation, Variance Reduction & Tail-Risk Estimation (L3)
+- [ ] `14-05` Numerical Linear Algebra & Optimization (LU/Cholesky, SVD & Gradient Methods) (L3)
 
 ## Track 15: Browser Internals, Reactive UI & Local-First CRDTs (`python`)
 - [ ] `15-01` CRDTs from Scratch (G-Counter, LWW-Element-Set & Collaborative State) (L3)
 - [ ] `15-02` Fine-Grained Reactive Graph (Signals & Dependency Tracking) (L2)
 - [ ] `15-03` Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling (L2)
+- [ ] `15-04` HTML/CSS Parser, DOM Tree & Selector Matching Engine (L2)
+- [ ] `15-05` Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA) (L4)
 
 ## Track 16: Large-Scale System Design, APIs & Capstones (`go`)
 - [ ] `16-01` Wire-Protocol & Schema Evolution (Backward/Forward Compatibility) (L3)
 - [ ] `16-02` Capstone: Distributed Key-Value Store (WAL + LSM + Consistent Hashing + Raft) (L4)
 - [ ] `16-03` Capstone: Mini Distributed Search Engine (Inverted Index + TF-IDF + Sharding) (L4)
+- [ ] `16-04` Distributed Job Scheduler & Workflow Orchestrator (Leases, DAGs & Dead-Letter Queues) (L3)
+- [ ] `16-05` Capstone: Multi-Tenant Rate-Limited API Gateway & Edge Control Plane (L4)
 
 ## Track 17: Compression & Information Theory (`python`)
 - [ ] `17-01` Entropy, Information Theory & Huffman Prefix Coding (L2)
 - [ ] `17-02` LZ77 Sliding Window & Mini-LZ4 Compression (L3)
+- [ ] `17-03` Arithmetic Coding & Asymmetric Numeral Systems (rANS) (L3)
+- [ ] `17-04` Burrows-Wheeler Transform (BWT), Move-to-Front & Block Sorting (Mini bzip2) (L3)
+- [ ] `17-05` Specialized Columnar & Delta Codecs (Varint, ZigZag, Gorilla Float & Frame-of-Reference) (L3)

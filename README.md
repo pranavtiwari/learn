@@ -39,13 +39,15 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 
 ---
 
-## Three Ways to Follow This Repo
+## Four Ways to Follow This Repo
 
 1. **Sequential Path** → [PATH_SEQUENTIAL.md](PATH_SEQUENTIAL.md)  
    Follow a curated end-to-end order from foundations to distributed systems and AI from scratch.
 2. **By Difficulty Level** → [PATH_BY_LEVEL.md](PATH_BY_LEVEL.md)  
    Jump straight into **L1 (Foundations)**, **L2 (Builder)**, **L3 (Systems Engineer)**, or **L4 (Staff / Principal)**.
-3. **By Topic Track** → [`tracks/`](tracks/)  
+3. **Paper Reading Sequence Track** → [PATH_PAPERS.md](PATH_PAPERS.md)  
+   Read 30 landmark computer science & AI papers in a progressive 6-phase sequence paired with hands-on exercises.
+4. **By Topic Track** → [`tracks/`](tracks/)  
    Dive deep into a single discipline:
 
 | Track | Topic | Primary Language | Roadmap |
@@ -79,8 +81,8 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
   Measure throughput, latency, and allocations on your implementations (`./learn bench 01-02`, `./learn bench 06-03`).
 - **Quick-Reference Field Guides** → [`guides/`](guides/)  
   [Jeff Dean's Latency Numbers](guides/latency-numbers.md), [Debugging Playbook](guides/debugging-playbook.md), and [Crypto Decision Table](guides/crypto-decision-table.md).
-- **Annotated Classic Papers** → [`papers/`](papers/)  
-  1-page engineer's distillations of landmark papers (*The Tail at Scale*, *Raft*, *Attention Is All You Need*) paired with hands-on lessons.
+- **Annotated Classic Papers (30 Papers)** → [PATH_PAPERS.md](PATH_PAPERS.md) / [`papers/`](papers/)  
+  1-page engineer's distillations of 30 landmark systems, security, storage, and AI papers paired with hands-on lessons.
 - **RFC & Design Critique Drills** → [`rfcs/`](rfcs/)  
   Spot production flaws in realistic design docs before writing code.
 
