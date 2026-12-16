@@ -1,0 +1,11 @@
+id: 10-03
+slug: type-checking-scope-inference
+title: "Static Type Checking, Scope Resolution & Type Inference"
+track: 10-compilers
+level: L3
+order: 121
+language: rust
+estimated_minutes: 90
+prerequisites: [10-01]
+tags: [rust, type-inference, hindley-milner, scope-resolution, unification]
+summary: "Implement lexical scope resolution, bidirectional type checking, and Hindley-Milner unification with occurs-check diagnostics."

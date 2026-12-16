@@ -1,0 +1,11 @@
+id: 03-05
+slug: memory-allocators-gc
+title: "Memory Allocators & Garbage Collection"
+track: 03-systems-os
+level: L3
+order: 132
+language: rust
+estimated_minutes: 90
+prerequisites: [03-01]
+tags: [rust, allocator, free-list, coalescing, garbage-collection, tri-color]
+summary: "Implement both a manual arena/free-list slab allocator and a tri-color mark-sweep garbage collector over a simulated heap."

@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 118 units across 20 tracks
+Status legend: `[x]` Published & tested (102) | `[ ]` Planned (16) | **Total:** 118 units across 20 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -29,9 +29,9 @@ Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 1
 ## Track 03: Computer Systems, OS & Performance Engineering (`rust`)
 - [x] `03-01` [Bits, Memory, Pointers & Binary Serialization](curriculum/03-systems-os/01-bits-memory-binary-serialization/README.md) (L1)
 - [x] `03-02` [Processes, Virtual Memory & Unix Shell from Scratch](curriculum/03-systems-os/02-unix-shell-from-scratch/README.md) (L2)
-- [ ] `03-03` Event Loops, Non-Blocking I/O & Async Runtimes (L3)
-- [ ] `03-04` CPU Caches, Profiling & 10x Performance Optimization (L3)
-- [ ] `03-05` Memory Allocators & Garbage Collection (L3)
+- [x] `03-03` [Event Loops, Non-Blocking I/O & Async Runtimes](curriculum/03-systems-os/03-event-loops-async-runtimes/README.md) (L3)
+- [x] `03-04` [CPU Caches, Profiling & 10x Performance Optimization](curriculum/03-systems-os/04-cpu-caches-profiling-optimization/README.md) (L3)
+- [x] `03-05` [Memory Allocators & Garbage Collection](curriculum/03-systems-os/05-memory-allocators-gc/README.md) (L3)
 - [x] `03-06` [Linux & Production Forensics — FD Leaks, Thread Dumps & Flamegraphs](curriculum/03-systems-os/06-linux-production-forensics/README.md) (L2)
 
 ## Track 04: Networking & Web Internals (`go`)
@@ -66,7 +66,7 @@ Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 1
 - [x] `07-02` [Kubernetes Control Loops & Production Manifests](curriculum/07-cloud-sre/02-kubernetes-control-loops/README.md) (L2)
 - [x] `07-03` [Declarative IaC Diff/Apply & Canary Rollouts](curriculum/07-cloud-sre/03-declarative-iac-canary-rollouts/README.md) (L3)
 - [x] `07-04` [Observability: Metrics, Structured Logs & Tracing](curriculum/07-cloud-sre/04-observability-metrics-logs-tracing/README.md) (L3)
-- [ ] `07-05` Chaos Engineering & Cascading Failure Recovery (L4)
+- [x] `07-05` [Chaos Engineering & Cascading Failure Recovery](curriculum/07-cloud-sre/05-chaos-engineering-cascading-recovery/README.md) (L4)
 
 ## Track 08: Cryptography & Security (`python`)
 - [x] `08-01` [Hashing, HMAC, Constant-Time & Password KDFs](curriculum/08-cryptography-security/01-hashing-hmac-kdf/README.md) (L1)
@@ -83,22 +83,22 @@ Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 1
 - [x] `09-02` [Byte-Pair Encoding (BPE) Tokenizer from Scratch](curriculum/09-ai-systems/02-bpe-tokenizer/README.md) (L2)
 - [x] `09-03` [Multi-Head Causal Self-Attention & Transformer Block](curriculum/09-ai-systems/03-transformer-block/README.md) (L3)
 - [x] `09-04` [Training Loops, AdamW & Tiny Language Model](curriculum/09-ai-systems/04-training-loops-adamw-tiny-lm/README.md) (L3)
-- [ ] `09-05` LLM Inference: KV Cache, Sampling & INT8 Quantization (L4)
+- [x] `09-05` [LLM Inference: KV Cache, Sampling & INT8 Quantization](curriculum/09-ai-systems/05-llm-inference-kv-cache-quantization/README.md) (L4)
 - [x] `09-06` [Deterministic Evals, RAG & Sandboxed Tool-Calling Agents](curriculum/09-ai-systems/06-deterministic-evals-rag-agents/README.md) (L3)
 - [x] `09-07` [AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions](curriculum/09-ai-systems/07-ai-safety-prompt-injection-sandboxing/README.md) (L3)
 
 ## Track 10: Compilers, Interpreters & Developer Tooling (`rust`)
 - [x] `10-01` [Lexing, Recursive-Descent Parsing & ASTs](curriculum/10-compilers/01-lexing-pratt-parsing-ast/README.md) (L2)
-- [ ] `10-02` Bytecode Compiler & Stack-Based Virtual Machine (L3)
-- [ ] `10-03` Static Type Checking, Scope Resolution & Type Inference (L3)
-- [ ] `10-04` Intermediate Representation (SSA) & Core Optimization Passes (L3)
+- [x] `10-02` [Bytecode Compiler & Stack-Based Virtual Machine](curriculum/10-compilers/02-bytecode-compiler-stack-vm/README.md) (L3)
+- [x] `10-03` [Static Type Checking, Scope Resolution & Type Inference](curriculum/10-compilers/03-type-checking-scope-inference/README.md) (L3)
+- [x] `10-04` [Intermediate Representation (SSA) & Core Optimization Passes](curriculum/10-compilers/04-ssa-ir-optimization-passes/README.md) (L3)
 - [ ] `10-05` Developer Tooling: Formatter, Linter & Incremental LSP Server (L4)
 
 ## Track 11: Data Engineering, Columnar Storage & Streaming (`go`)
-- [ ] `11-01` Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown) (L3)
-- [ ] `11-02` Partitioned Event Log & Consumer Groups (Mini Kafka) (L3)
+- [x] `11-01` [Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown)](curriculum/11-data-streaming/01-columnar-file-format-mini-parquet/README.md) (L3)
+- [x] `11-02` [Partitioned Event Log & Consumer Groups (Mini Kafka)](curriculum/11-data-streaming/02-partitioned-event-log-mini-kafka/README.md) (L3)
 - [ ] `11-03` Stream Processing: Event-Time Windowing & Watermarks (L4)
-- [ ] `11-04` Vectorized Analytical Execution & Columnar Aggregations (L3)
+- [x] `11-04` [Vectorized Analytical Execution & Columnar Aggregations](curriculum/11-data-streaming/04-vectorized-analytical-execution/README.md) (L3)
 - [ ] `11-05` Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC) (L4)
 
 ## Track 12: Hardware Sympathy, Lock-Free Concurrency & GPUs (`rust`)
@@ -127,10 +127,10 @@ Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 1
 - [x] `15-02` [Fine-Grained Reactive Graph (Signals & Dependency Tracking)](curriculum/15-frontend-crdts/02-fine-grained-reactive-graph/README.md) (L2)
 - [x] `15-03` [Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling](curriculum/15-frontend-crdts/03-browser-rendering-pipeline/README.md) (L2)
 - [x] `15-04` [HTML/CSS Parser, DOM Tree & Selector Matching Engine](curriculum/15-frontend-crdts/04-html-css-dom-selector-engine/README.md) (L2)
-- [ ] `15-05` Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA) (L4)
+- [x] `15-05` [Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA)](curriculum/15-frontend-crdts/05-local-first-sync-sequence-crdt/README.md) (L4)
 
 ## Track 16: Large-Scale System Design, APIs & Capstones (`go`)
-- [ ] `16-01` Wire-Protocol & Schema Evolution (Backward/Forward Compatibility) (L3)
+- [x] `16-01` [Wire-Protocol & Schema Evolution (Backward/Forward Compatibility)](curriculum/16-system-design-capstones/01-wire-protocol-schema-evolution/README.md) (L3)
 - [x] `16-02` [Capstone: Distributed Key-Value Store (WAL + LSM + Consistent Hashing + Raft)](curriculum/16-system-design-capstones/02-capstone-distributed-kv-store/README.md) (L4)
 - [x] `16-03` [Capstone: Mini Distributed Search Engine (Inverted Index + TF-IDF + Sharding)](curriculum/16-system-design-capstones/03-capstone-distributed-search-engine/README.md) (L4)
 - [x] `16-04` [Distributed Job Scheduler & Workflow Orchestrator (Leases, DAGs & Dead-Letter Queues)](curriculum/16-system-design-capstones/04-distributed-job-scheduler-dag/README.md) (L3)
@@ -144,13 +144,13 @@ Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 1
 - [x] `17-05` [Specialized Columnar & Delta Codecs (Varint, ZigZag, Gorilla Float & Frame-of-Reference)](curriculum/17-compression-info-theory/05-columnar-delta-gorilla-codecs/README.md) (L3)
 
 ## Track 18: Production Observability, APM & Ops Tooling (`python`)
-- [ ] `18-01` Metrics, Histograms & PromQL / NRQL Queries (Prometheus & New Relic) (L1)
-- [ ] `18-02` Grafana Dashboards (RED/USE) & Multi-Window SLO Burn-Rate Alerting (L2)
-- [ ] `18-03` Distributed Tracing & APM (OpenTelemetry, Jaeger, Tempo & New Relic) (L2)
-- [ ] `18-04` Structured Logging & Log Pipelines (Grafana Loki, ELK & New Relic Logs) (L2)
-- [ ] `18-05` Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog) (L2)
+- [x] `18-01` [Metrics, Histograms & PromQL / NRQL Queries (Prometheus & New Relic)](curriculum/18-production-observability/01-metrics-promql-nrql/README.md) (L1)
+- [x] `18-02` [Grafana Dashboards (RED/USE) & Multi-Window SLO Burn-Rate Alerting](curriculum/18-production-observability/02-dashboards-slo-burn-rate-alerting/README.md) (L2)
+- [x] `18-03` [Distributed Tracing & APM (OpenTelemetry, Jaeger, Tempo & New Relic)](curriculum/18-production-observability/03-distributed-tracing-opentelemetry-apm/README.md) (L2)
+- [x] `18-04` [Structured Logging & Log Pipelines (Grafana Loki, ELK & New Relic Logs)](curriculum/18-production-observability/04-structured-logging-loki-pipelines/README.md) (L2)
+- [x] `18-05` [Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog)](curriculum/18-production-observability/05-error-tracking-fingerprinting-releases/README.md) (L2)
 - [x] `18-06` [Continuous Profiling & Differential Flamegraphs (Pyroscope & Parca)](curriculum/18-production-observability/06-continuous-profiling-flamegraph-diffs/README.md) (L3)
-- [ ] `18-07` Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig) (L2)
+- [x] `18-07` [Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig)](curriculum/18-production-observability/07-feature-flags-dynamic-config-rollouts/README.md) (L2)
 
 ## Track 19: User Experience, HCI & Developer Experience (`python`)
 - [ ] `19-01` Latency Thresholds & Perceived Performance (100ms / 1s / 10s) (L2)

@@ -1,0 +1,11 @@
+id: 10-04
+slug: ssa-ir-optimization-passes
+title: "Intermediate Representation (SSA) & Core Optimization Passes"
+track: 10-compilers
+level: L3
+order: 122
+language: rust
+estimated_minutes: 105
+prerequisites: [10-02, 10-03, 01-04]
+tags: [rust, ssa, ir, optimization, constant-folding, dce]
+summary: "Lower ASTs to a control-flow graph in Static Single Assignment (SSA) form and run constant folding, copy propagation, and dead-code elimination."

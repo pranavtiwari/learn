@@ -1,0 +1,11 @@
+id: 11-01
+slug: columnar-file-format-mini-parquet
+title: "Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown)"
+track: 11-data-streaming
+level: L3
+order: 100
+language: go
+estimated_minutes: 90
+prerequisites: [05-01]
+tags: [storage, columnar, parquet, dictionary-encoding, rle, zone-maps, pushdown]
+summary: "Design a row-group columnar file format with dictionary encoding, RLE, null bitmaps, and min/max zone-map predicate pushdown."

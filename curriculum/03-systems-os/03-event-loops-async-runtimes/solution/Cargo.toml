@@ -1,0 +1,8 @@
+[package]
+name = "event_runtime"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "event_runtime"
+path = "src/lib.rs"

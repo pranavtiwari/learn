@@ -1,0 +1,11 @@
+id: 18-02
+slug: dashboards-slo-burn-rate-alerting
+title: "Grafana Dashboards (RED/USE) & Multi-Window SLO Burn-Rate Alerting"
+track: 18-production-observability
+level: L2
+order: 111
+language: python
+estimated_minutes: 75
+prerequisites: [18-01]
+tags: [observability, dashboards, red-use, slo, burn-rate, alerting]
+summary: "Design RED/USE observability dashboards and implement Google SRE multi-window SLO error-budget burn-rate alerting with grouping and flapping suppression."

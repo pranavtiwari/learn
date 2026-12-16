@@ -1,0 +1,11 @@
+id: 18-04
+slug: structured-logging-loki-pipelines
+title: "Structured Logging & Log Pipelines (Grafana Loki, ELK & New Relic Logs)"
+track: 18-production-observability
+level: L2
+order: 113
+language: python
+estimated_minutes: 60
+prerequisites: [00-03, 18-01]
+tags: [observability, logging, loki, structured-logging, redaction]
+summary: "Build a structured JSON log ingestion pipeline with trace_id correlation, automated PII/secret redaction, and Loki-style label-indexed querying."

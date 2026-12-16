@@ -1,0 +1,11 @@
+id: 07-05
+slug: chaos-engineering-cascading-recovery
+title: "Chaos Engineering & Cascading Failure Recovery"
+track: 07-cloud-sre
+level: L4
+order: 140
+language: go
+estimated_minutes: 90
+prerequisites: [07-04, 06-01]
+tags: [cloud, sre, chaos-engineering, cascading-failure, metastable-failures, load-shedding]
+summary: "Design blast-radius-bounded chaos experiments and defend distributed services against metastable retry storms and gray failures."

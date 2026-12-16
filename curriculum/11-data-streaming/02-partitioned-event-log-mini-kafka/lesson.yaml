@@ -1,0 +1,11 @@
+id: 11-02
+slug: partitioned-event-log-mini-kafka
+title: "Partitioned Event Log & Consumer Groups (Mini Kafka)"
+track: 11-data-streaming
+level: L3
+language: go
+order: 101
+estimated_minutes: 90
+prerequisites: [05-01, 06-03]
+tags: [streaming, kafka, event-log, consumer-groups, partitioning, segments]
+summary: "Build a segmented append-only partitioned log broker with offset indexes, consumer groups, partition rebalancing, and committed offsets."

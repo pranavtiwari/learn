@@ -1,0 +1,10 @@
+# Hints for 10-02: Bytecode Compiler & Stack-Based Virtual Machine
+
+## Level 1 — Chunks, Stack Slots, and Patchable Jumps
+Every function compiles into its own `Chunk`; slot 0 is the callee, params are slots 1..=arity, then locals in declaration order — that fixed layout is what `GetLocal(slot)` indexes from `frame.slots_base`. Model the VM stack as `Vec<Rc<RefCell<Value>>>` cells: `GetLocal` pushes a *clone into a fresh cell*, `SetLocal` writes through the existing cell, and that one choice makes captured locals alias correctly for free. Forward jumps store an offset from the *next* instruction: emit `0`, save the index, and patch to `code.len() - (idx + 1)` when the target is known; `JumpIfFalse` peeks — the branch, not the jump, pops the condition.
+
+## Level 2 — Frames, Returns, and if/while/and-or Shapes
+`Call(n)`: callee cell sits at `stack.len() - 1 - n`; check arity, cap frames at 64, push a frame with that `slots_base`. `Return`: pop the result, pop the frame, truncate the stack to `slots_base`, push the result back (falling off a body emits `Nil; Return`). `while`: record `loop_start`, emit cond + `JumpIfFalse(exit)` + `Pop`, body, `Loop(len - loop_start + 1)`, patch exit, then one final `Pop` for the false condition left on the stack. `&&`: `JumpIfFalse(end)` then `Pop` then right side; `||` mirrors it with `JumpIfTrue`. `>=`/`<=`/`!=` are `Greater`/`Less`/`Equal` followed by `Not`.
+
+## Level 3 — Upvalues, Recursive Locals, and Error Traces
+Keep compiler contexts in a `Vec<Ctx>` stack (one per enclosing function). Resolve local → walk outward: a hit in ctx k-1 becomes an `is_local` upvalue of ctx k, a hit further out becomes an `is_local=false` forward — dedup identical descriptors. For a local recursive `fn`, mark the local initialized *before* compiling the body, and in the VM push the new closure's cell *first*, then capture: a local descriptor pointing at `stack.len()` before the push is the closure itself. Share cells, not values — two closures capturing one `let` must see each other's `SetUpvalue` writes. On any VM error, snapshot frame names (innermost first) into `last_stack_trace` before unwinding the `execute` loop.

@@ -1,0 +1,11 @@
+id: 03-03
+slug: event-loops-async-runtimes
+title: "Event Loops, Non-Blocking I/O & Async Runtimes"
+track: 03-systems-os
+level: L3
+order: 130
+language: rust
+estimated_minutes: 90
+prerequisites: [03-02]
+tags: [rust, async, reactor, timer-wheel, non-blocking-io, executor]
+summary: "Build a single-threaded reactor and cooperative Future executor from scratch on top of non-blocking OS I/O."

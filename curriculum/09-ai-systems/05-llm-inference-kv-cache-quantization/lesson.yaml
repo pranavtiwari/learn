@@ -1,0 +1,11 @@
+id: 09-05
+slug: llm-inference-kv-cache-quantization
+title: "LLM Inference: KV Cache, Sampling & INT8 Quantization"
+track: 09-ai-systems
+level: L4
+order: 141
+language: python
+estimated_minutes: 105
+prerequisites: [09-03, 14-01]
+tags: [ai, llm, inference, kv-cache, quantization, int8, sampling]
+summary: "Accelerate autoregressive decoding from O(T^2) to O(T) per step with a KV cache, top-k/top-p sampling, and symmetric INT8 weight quantization."

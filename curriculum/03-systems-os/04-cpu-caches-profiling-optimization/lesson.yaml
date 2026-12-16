@@ -1,0 +1,11 @@
+id: 03-04
+slug: cpu-caches-profiling-optimization
+title: "CPU Caches, Profiling & 10x Performance Optimization"
+track: 03-systems-os
+level: L3
+order: 131
+language: rust
+estimated_minutes: 90
+prerequisites: [03-01, 01-01]
+tags: [rust, cpu-caches, profiling, branchless, arena, blocking]
+summary: "Eliminate cache misses, branch mispredictions, and heap allocations to achieve order-of-magnitude speedups on data kernels."

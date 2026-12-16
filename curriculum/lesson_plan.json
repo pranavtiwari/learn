@@ -458,12 +458,12 @@
           "track": "03-systems-os",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/03-systems-os/03-event-loops-async-runtimes/README.md",
           "summary": "Build a single-threaded reactor and cooperative Future executor from scratch on top of non-blocking OS I/O.",
           "learning_objectives": [
             "Understand edge-triggered vs. level-triggered readiness polling (kqueue/epoll/poll)",
@@ -479,13 +479,13 @@
           "track": "03-systems-os",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-01",
             "01-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/03-systems-os/04-cpu-caches-profiling-optimization/README.md",
           "summary": "Eliminate cache misses, branch mispredictions, and heap allocations to achieve order-of-magnitude speedups on data kernels.",
           "learning_objectives": [
             "Analyze L1/L2/L3 cache line utilization, spatial locality, and prefetching",
@@ -501,12 +501,12 @@
           "track": "03-systems-os",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/03-systems-os/05-memory-allocators-gc/README.md",
           "summary": "Implement both a manual arena/free-list slab allocator and a tri-color mark-sweep garbage collector over a simulated heap.",
           "learning_objectives": [
             "Manage segregated size classes, block headers, boundary tags, and free-block coalescing",
@@ -1111,13 +1111,13 @@
           "track": "07-cloud-sre",
           "level": "L4",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "07-04",
             "06-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/07-cloud-sre/05-chaos-engineering-cascading-recovery/README.md",
           "summary": "Design blast-radius-bounded chaos experiments and defend distributed services against metastable retry storms and gray failures.",
           "learning_objectives": [
             "Identify and break metastable failure feedback loops caused by retries and cold caches",
@@ -1405,13 +1405,13 @@
           "track": "09-ai-systems",
           "level": "L4",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "09-03",
             "14-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/09-ai-systems/05-llm-inference-kv-cache-quantization/README.md",
           "summary": "Accelerate autoregressive decoding from O(T^2) to O(T) per step with a KV cache, top-k/top-p sampling, and symmetric INT8 weight quantization.",
           "learning_objectives": [
             "Eliminate redundant K/V recomputation during autoregressive decoding via incremental KV caching",
@@ -1501,12 +1501,12 @@
           "track": "10-compilers",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "10-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/10-compilers/02-bytecode-compiler-stack-vm/README.md",
           "summary": "Compile ASTs into compact chunked bytecode and execute them on a stack-based VM with call frames, closures, and upvalues.",
           "learning_objectives": [
             "Design a compact bytecode ISA with constant pools, jump patching, and local-slot addressing",
@@ -1522,12 +1522,12 @@
           "track": "10-compilers",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "10-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/10-compilers/03-type-checking-scope-inference/README.md",
           "summary": "Implement lexical scope resolution, bidirectional type checking, and Hindley-Milner unification with occurs-check diagnostics.",
           "learning_objectives": [
             "Resolve variable shadowing, dead code, and lexical capture depths prior to execution",
@@ -1543,14 +1543,14 @@
           "track": "10-compilers",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "10-02",
             "10-03",
             "01-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/10-compilers/04-ssa-ir-optimization-passes/README.md",
           "summary": "Lower ASTs to a control-flow graph in Static Single Assignment (SSA) form and run constant folding, copy propagation, and dead-code elimination.",
           "learning_objectives": [
             "Construct basic blocks, control-flow graphs, and dominator frontiers with phi nodes",
@@ -1597,12 +1597,12 @@
           "track": "11-data-streaming",
           "level": "L3",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "05-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/11-data-streaming/01-columnar-file-format-mini-parquet/README.md",
           "summary": "Design a row-group columnar file format with dictionary encoding, RLE, null bitmaps, and min/max zone-map predicate pushdown.",
           "learning_objectives": [
             "Contrast row-oriented vs. columnar memory layouts and compute column projection savings",
@@ -1618,13 +1618,13 @@
           "track": "11-data-streaming",
           "level": "L3",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "05-01",
             "06-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/11-data-streaming/02-partitioned-event-log-mini-kafka/README.md",
           "summary": "Build a segmented append-only partitioned log broker with offset indexes, consumer groups, partition rebalancing, and committed offsets.",
           "learning_objectives": [
             "Store append-only topic partitions as log segments paired with sparse offset indexes",
@@ -1661,13 +1661,13 @@
           "track": "11-data-streaming",
           "level": "L3",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "11-01",
             "05-05"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/11-data-streaming/04-vectorized-analytical-execution/README.md",
           "summary": "Replace tuple-at-a-time Volcano calls with cache-friendly columnar record batches, selection vectors, and vectorized hash aggregations.",
           "learning_objectives": [
             "Process fixed-size columnar batches (e.g., 1,024 rows) using selection vectors instead of copying filtered rows",
@@ -2145,13 +2145,13 @@
           "track": "15-frontend-crdts",
           "level": "L4",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "15-01",
             "06-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/15-frontend-crdts/05-local-first-sync-sequence-crdt/README.md",
           "summary": "Build a collaborative text/list CRDT (RGA/Logoot) paired with an offline mutation queue, Lamport-ordered causal sync, and compaction.",
           "learning_objectives": [
             "Eliminate concurrent-typing interleaving anomalies using unique Lamport/site-ID character anchors (RGA)",
@@ -2176,12 +2176,12 @@
           "track": "16-system-design-capstones",
           "level": "L3",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "04-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/16-system-design-capstones/01-wire-protocol-schema-evolution/README.md",
           "summary": "Build a Protobuf-style TLV binary wire encoder/decoder and schema-compatibility checker enforcing safe forward/backward evolution.",
           "learning_objectives": [
             "Encode tagged fields (field_number + wire_type) so unknown fields are safely skipped or preserved",
@@ -2413,12 +2413,12 @@
           "track": "18-production-observability",
           "level": "L1",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "01-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/01-metrics-promql-nrql/README.md",
           "summary": "Build a time-series metrics registry (Counter, Gauge, Histogram) with a PromQL/NRQL-style query evaluator and guard against high-cardinality label explosions.",
           "learning_objectives": [
             "Model Counter, Gauge, and cumulative Bucket Histogram series in Prometheus exposition format",
@@ -2434,12 +2434,12 @@
           "track": "18-production-observability",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "18-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/02-dashboards-slo-burn-rate-alerting/README.md",
           "summary": "Design RED/USE observability dashboards and implement Google SRE multi-window SLO error-budget burn-rate alerting with grouping and flapping suppression.",
           "learning_objectives": [
             "Translate service and infrastructure health into RED (Rate, Errors, Duration) and USE (Utilization, Saturation, Errors) panels",
@@ -2455,13 +2455,13 @@
           "track": "18-production-observability",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "18-01",
             "00-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/03-distributed-tracing-opentelemetry-apm/README.md",
           "summary": "Implement W3C traceparent context propagation, parent-child span trees, critical-path latency attribution, and tail-based error/slow-trace sampling.",
           "learning_objectives": [
             "Parse and inject W3C Trace Context (traceparent) headers across concurrent RPC boundaries",
@@ -2477,13 +2477,13 @@
           "track": "18-production-observability",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "00-03",
             "18-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/04-structured-logging-loki-pipelines/README.md",
           "summary": "Build a structured JSON log ingestion pipeline with trace_id correlation, automated PII/secret redaction, and Loki-style label-indexed querying.",
           "learning_objectives": [
             "Index low-cardinality stream labels separately from compressed log chunks (Grafana Loki model vs. full inverted index)",
@@ -2499,12 +2499,12 @@
           "track": "18-production-observability",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "18-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/05-error-tracking-fingerprinting-releases/README.md",
           "summary": "Implement Sentry-style stack-trace normalization and issue fingerprinting, spike/regression detection, and crash-free session release health scoring.",
           "learning_objectives": [
             "Normalize volatile addresses, line-number offsets, and dynamic IDs in stack traces to group duplicate errors cleanly",
@@ -2542,13 +2542,13 @@
           "track": "18-production-observability",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "01-02",
             "18-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/18-production-observability/07-feature-flags-dynamic-config-rollouts/README.md",
           "summary": "Build a deterministic feature-flag evaluation engine with consistent hashing percentage rollouts, attribute targeting rules, and instant kill switches.",
           "learning_objectives": [
             "Use salted consistent hashing over (flag_key, user_id) so percentage rollouts stay sticky without cross-flag correlation",

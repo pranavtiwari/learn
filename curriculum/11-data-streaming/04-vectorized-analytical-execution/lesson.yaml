@@ -1,0 +1,11 @@
+id: 11-04
+slug: vectorized-analytical-execution
+title: "Vectorized Analytical Execution & Columnar Aggregations"
+track: 11-data-streaming
+level: L3
+language: go
+order: 103
+estimated_minutes: 90
+prerequisites: [11-01, 05-05]
+tags: [vectorized-execution, columnar, selection-vector, aggregation, streaming]
+summary: "Replace tuple-at-a-time Volcano calls with cache-friendly columnar record batches, selection vectors, and vectorized hash aggregations."

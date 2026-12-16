@@ -1,0 +1,11 @@
+id: 18-05
+slug: error-tracking-fingerprinting-releases
+title: "Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog)"
+track: 18-production-observability
+level: L2
+order: 114
+language: python
+estimated_minutes: 60
+prerequisites: [18-04]
+tags: [observability, error-tracking, sentry, fingerprinting, release-health]
+summary: "Implement Sentry-style stack-trace normalization and issue fingerprinting, spike/regression detection, and crash-free session release health scoring."

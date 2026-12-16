@@ -1,0 +1,11 @@
+id: 16-01
+slug: wire-protocol-schema-evolution
+title: "Wire-Protocol & Schema Evolution (Backward/Forward Compatibility)"
+track: 16-system-design-capstones
+level: L3
+language: go
+order: 102
+estimated_minutes: 75
+prerequisites: [04-01]
+tags: [wire-protocol, protobuf, schema-evolution, compatibility, serialization]
+summary: "Build a Protobuf-style TLV binary wire encoder/decoder and schema-compatibility checker enforcing safe forward/backward evolution."

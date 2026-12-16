@@ -1,0 +1,11 @@
+id: 18-03
+slug: distributed-tracing-opentelemetry-apm
+title: "Distributed Tracing & APM (OpenTelemetry, Jaeger, Tempo & New Relic)"
+track: 18-production-observability
+level: L2
+order: 112
+language: python
+estimated_minutes: 75
+prerequisites: [18-01, 00-03]
+tags: [observability, tracing, opentelemetry, w3c-trace-context, sampling]
+summary: "Implement W3C traceparent context propagation, parent-child span trees, critical-path latency attribution, and tail-based error/slow-trace sampling."

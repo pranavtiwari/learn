@@ -1,0 +1,11 @@
+id: 15-05
+slug: local-first-sync-sequence-crdt
+title: "Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA)"
+track: 15-frontend-crdts
+level: L4
+order: 142
+language: python
+estimated_minutes: 105
+prerequisites: [15-01, 06-02]
+tags: [crdt, rga, local-first, offline-sync, lamport, causal-consistency, collaboration]
+summary: "Build a collaborative text/list CRDT (RGA/Logoot) paired with an offline mutation queue, Lamport-ordered causal sync, and compaction."

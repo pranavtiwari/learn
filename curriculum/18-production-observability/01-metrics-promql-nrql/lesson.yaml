@@ -1,0 +1,11 @@
+id: 18-01
+slug: metrics-promql-nrql
+title: "Metrics, Histograms & PromQL / NRQL Queries (Prometheus & New Relic)"
+track: 18-production-observability
+level: L1
+order: 110
+language: python
+estimated_minutes: 60
+prerequisites: [01-02]
+tags: [observability, metrics, prometheus, promql, histograms, cardinality]
+summary: "Build a time-series metrics registry (Counter, Gauge, Histogram) with a PromQL/NRQL-style query evaluator and guard against high-cardinality label explosions."

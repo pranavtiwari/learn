@@ -1,0 +1,11 @@
+id: 10-02
+slug: bytecode-compiler-stack-vm
+title: "Bytecode Compiler & Stack-Based Virtual Machine"
+track: 10-compilers
+level: L3
+order: 120
+language: rust
+estimated_minutes: 105
+prerequisites: [10-01]
+tags: [rust, bytecode, compiler, stack-vm, closures, upvalues]
+summary: "Compile ASTs into compact chunked bytecode and execute them on a stack-based VM with call frames, closures, and upvalues."

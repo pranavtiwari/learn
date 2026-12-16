@@ -1,0 +1,11 @@
+id: 18-07
+slug: feature-flags-dynamic-config-rollouts
+title: "Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig)"
+track: 18-production-observability
+level: L2
+order: 116
+language: python
+estimated_minutes: 60
+prerequisites: [01-02, 18-02]
+tags: [observability, feature-flags, rollouts, kill-switch, experimentation]
+summary: "Build a deterministic feature-flag evaluation engine with consistent hashing percentage rollouts, attribute targeting rules, and instant kill switches."
