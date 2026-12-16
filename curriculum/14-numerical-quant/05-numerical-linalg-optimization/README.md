@@ -8,16 +8,17 @@
 
 ## 1. Why This Matters
 
-- Solving $Ax=b$ is the inner loop of physics simulators, Kalman filters, portfolio optimization, and ML training (Newton steps, least-squares regression).
-- Naive elimination without pivoting divides by a zero/tiny pivot and explodes; **partial pivoting** (always eliminate with the largest-magnitude entry in the column) keeps growth factors bounded.
-- For symmetric positive definite (SPD) systems — covariances, Hessians of convex quadratics — **Cholesky** is twice as fast as LU and needs no pivoting: $A = LL^T$.
-- Least squares $\min_x \|Ax-b\|$ for tall $A$ is solved stably by **QR** ($A=QR$, then $Rx=Q^Tb$), never by forming the normal equations $A^TA$ (which squares the condition number).
-- Singular values / condition numbers tell you whether your model's answer is trustworthy or noise amplified by $10^{12}$.
-- First-order optimizers (gradient descent, momentum, CG, L-BFGS) trade cheap iterations for slow convergence on ill-conditioned bowls — but they scale to millions of variables where direct factorizations cannot.
+Solving $Ax = b$, fitting least-squares regressions, extracting principal singular components, and minimizing smooth objectives form the computational inner loop of physics simulators, Kalman filters, quantitative portfolio optimizers, and machine learning training. Yet naive textbook recipes break badly in finite-precision `float64`: Gaussian elimination without pivoting divides by zero on `[[0, 1], [1, 0]]` and amplifies rounding error exponentially on small pivots; forming normal equations $A^T A x = A^T b$ squares the condition number and erases half your accurate digits; and unscaled gradient descent zig-zags endlessly across narrow valleys.
+
+Numerical linear algebra trades brute-force algebra for **pivot discipline**, **orthogonality**, and **structural exploitation**. **LU with partial pivoting** bounds element growth for general square systems; **Cholesky** ($A = LL^T$) cuts work in half with zero pivoting when $A$ is symmetric positive definite (SPD); **Modified Gram–Schmidt QR** solves overdetermined least squares orthogonally; and **singular values / condition numbers** quantify whether your solution is trustworthy or amplified noise.
+
+When dimensions outgrow $O(n^3)$ direct factorizations, iterative **first-order and quasi-Newton optimizers** (Gradient Descent, Heavy-Ball Momentum, Conjugate Gradient, L-BFGS) navigate curvature using only function/gradient evaluations and Armijo line search. Implementing the full stack in pure Python turns library calls (`numpy.linalg`, `scipy.optimize`) into transparent machinery.
 
 ---
 
 ## 2. Core Mental Model
+
+### 2.1 Direct Solvers: LU with Partial Pivoting & Cholesky
 
 ```text
  LU with partial pivoting (PA = LU)      QR via modified Gram-Schmidt (A = QR)
@@ -25,32 +26,48 @@
  │ U  U  U   <- upper        │  solve:   │  Q       │   │ R      (upper)   │
  │ L  U  U      L unit lower │  Ly=Pb    │ (tall,   │ = │                  │
  │ L  L  U      combined in  │  Ux=y     │  ortho.  │   │                  │
- │ L  L  L      one matrix   │           │  cols)   │   │  task: remove    │
- └───────────────────────────┘           └──────────┘   │  proj. on q_i    │
- piv[i] = original row now at i                        │  from each col   │
- Pb = [b[piv[i]]]  ->  forward sub. -> back sub.       └──────────────────┘
+ │ L  L  L      one matrix   │           │  cols)   │   │  subtract proj.  │
+ └───────────────────────────┘           └──────────┘   │  on q_i in-place │
+ piv[i] = original row now at i                         └──────────────────┘
+ Pb = [b[piv[i]]]  ->  forward sub. -> back sub.
 ```
 
-- **LU:** Combined storage — multipliers below the diagonal, $U$ on/above. At step $k$ swap in the row with max $|a_{ik}|$, $i\ge k$; pivot $<10^{-12}$ ⇒ `SingularMatrixError`.
-- **Cholesky:** $L_{jj}=\sqrt{a_{jj}-\sum_{t<j}L_{jt}^2}$ (pivot $\le0$ ⇒ `NotSPDError`), $L_{ij}=(a_{ij}-\sum_{t<j}L_{it}L_{jt})/L_{jj}$. Only lower triangle filled; asymmetry $>10^{-9}$ ⇒ `ValueError`.
-- **QR (modified Gram–Schmidt):** orthogonalize *as you go* — for each column subtract its projection on each existing $q_i$ immediately and renormalize. $m<n$ ⇒ `ValueError`; a zero residual column ⇒ `SingularMatrixError`. Least squares: $x=R^{-1}Q^Tb$ by back-substitution.
-- **Jacobi eigensolver:** cyclic rotations $J_{pq}$ zero one off-diagonal pair at a time, preserving symmetry; accumulate eigenvectors in $V$. Stop when the off-diagonal Frobenius norm $<10^{-12}$ (≤100 sweeps). Return eigenvalues **descending**, eigenvectors as **columns** of $V$: $A\approx V\,\mathrm{diag}(\lambda)\,V^T$.
-- **SVD via Gram matrix ($AA^T$ or $A^TA$):** form the smaller Gram matrix ($AA^T$ if $m\le n$, else $A^TA$) so `singular_values` returns $\min(m,n)$ singular values $\sigma_i=\sqrt{\lambda_i}$. For `svd_low_rank`, $u_i$ = eigenvectors of $AA^T$, $v_i=A^Tu_i/\sigma_i$, rank-$k$: $\sum_{i<k}\sigma_i u_iv_i^T$. ⚠️ Forming a Gram matrix **squares the condition number** — fine for this lesson's small well-conditioned tests, dangerous in production (use Golub–Kahan bidiagonalization). Clamp $k$ to $\min(m,n)$; $k<1$ ⇒ `ValueError`.
-- **Power iteration:** $x\leftarrow Ax/\|Ax\|$ from normalized `[1, 2, ..., n]` (avoids orthogonal traps on constant-row-sum matrices); Rayleigh quotient $\lambda=x^TAx$; stop when $\|Ax-\lambda x\|<\mathrm{tol}$. Sign-normalize so the largest-|component| is positive.
-- **Condition number:** $\kappa=\sigma_{\max}/\sigma_{\min}$ (`inf` if $\sigma_{\min}\le 10^{-12}\sigma_{\max}$). Roughly: you lose $\approx\log_{10}\kappa$ accurate digits.
+- **LU (`lu_decompose` / `lu_solve`):** Packs unit-lower $L$ below the diagonal and $U$ on/above it in one matrix. At column $k$, swap in row $p \ge k$ maximizing $|LU_{pk}|$ (updating both matrix rows and `piv`). If the best pivot is `< 1e-12`, raise `SingularMatrixError`. Swapping keeps multipliers $|L_{ik}| \le 1$, preventing catastrophic rounding growth. Solve $PA = LU$ via `Pb = [b[piv[i]]]`, forward substitution ($Ly = Pb$, unit diagonal), and back substitution ($Ux = y$).
+- **Cholesky (`cholesky` / `solve_spd`):** When $A$ is symmetric ($|a_{ij} - a_{ji}| \le 10^{-9}$) and positive definite, $A = L L^T$ costs $\sim \frac{1}{3}n^3$ flops (half of LU) and needs no pivoting:
+  $$L_{jj} = \sqrt{A_{jj} - \sum_{t<j} L_{jt}^2}, \qquad L_{ij} = \frac{A_{ij} - \sum_{t<j} L_{it} L_{jt}}{L_{jj}} \quad (i > j)$$
+  A non-positive diagonal pivot ($\le 0$) raises `NotSPDError`; entries above the diagonal remain `0.0`.
 
-### Optimizers (all take `f(x) -> (value, gradient)`, return `OptResult`, validate `max_iter >= 1`)
+### 2.2 QR Decomposition (Modified Gram–Schmidt) & Least Squares
 
-| Method | Per-iter cost | Step rule | Notes |
+For tall matrices ($m \ge n$), **Modified Gram–Schmidt** orthogonalizes column $j$ against each earlier unit vector $q_i$ *immediately in-place* (`R[i][j] = dot(q_i, v_j); v_j -= R[i][j] * q_i`) rather than against the un-updated original column (Classical Gram–Schmidt loses orthogonality rapidly when columns are nearly collinear). A zero residual norm signals linearly dependent columns (`SingularMatrixError`).
+
+Once $A = QR$, least squares $\min_x \|Ax - b\|_2$ reduces cleanly to $Rx = Q^T b$ solved by back-substitution. Never form $A^T A x = A^T b$: squaring $A$ squares the condition number $\kappa(A^T A) = \kappa(A)^2$, wiping out twice as many floating-point digits on ill-conditioned regressions.
+
+### 2.3 Symmetric Eigenvalues (Jacobi), SVD & Conditioning
+
+- **Cyclic Jacobi eigensolver (`jacobi_eigen_symmetric`):** Eliminates off-diagonal pairs $(p, q)$ iteratively via orthogonal Givens rotations $(c, s)$ with $\tau = (a_{qq} - a_{pp})/(2a_{pq})$ and $t = \operatorname{sign}(\tau)/(|\tau| + \sqrt{1+\tau^2})$, preserving symmetry while driving the off-diagonal Frobenius norm below `1e-12` (≤ 100 sweeps). Accumulates eigenvectors as columns of $V$ and sorts eigenvalues descending so $A \approx V \operatorname{diag}(\lambda) V^T$.
+- **SVD via Gram matrix & Condition Number:** Form the smaller Gram matrix ($AA^T$ if $m \le n$, else $A^T A$) and run Jacobi to obtain $\sigma_i = \sqrt{\max(0, \lambda_i)}$ (`singular_values`). For `svd_low_rank(A, k)`, extract $u_i$ from $AA^T$, compute $v_i = A^T u_i / \sigma_i$ (skipping $\sigma_i \le 10^{-12}$), and sum $\sum_{i<k} \sigma_i u_i v_i^T$. *Trade-off:* Gram matrices square $\kappa(A)$—acceptable for small, well-conditioned exercises here, whereas production LAPACK uses Golub–Kahan bidiagonalization. **Condition number** $\kappa(A) = \sigma_{\max} / \sigma_{\min}$ (`inf` if $\sigma_{\min} \le 10^{-12}\sigma_{\max}$) estimates precision loss: expect to lose $\approx \log_{10} \kappa$ decimal digits.
+- **Power iteration (`power_iteration`):** Starts deterministically from normalized `[1, 2, ..., n]` (avoiding orthogonal cancellation on symmetric constant-row-sum matrices like `ones`), iterates $y = Ax$, Rayleigh quotient $\lambda = x^T y$, and stops when $\|y - \lambda x\|_2 < \text{tol}$. Flip the output sign if the largest-magnitude component is negative.
+
+### 2.4 First-Order & Quasi-Newton Optimization
+
+All four optimizers accept `f(x) -> (value, gradient)` and return `OptResult(x, f_value, grad_norm, iterations, converged)`:
+
+| Method | Per-Iter Cost | Step / Update Rule | Behavior on Curved Valleys |
 |---|---|---|---|
-| Gradient descent | $O(1)$ grad | fixed `lr` | Converges linearly; tortoise on ill-conditioned bowls |
-| Momentum (heavy-ball) | $O(1)$ grad | $v=\mu v+g,\ x-=lr\,v$ | Accelerates along valleys, oscillates across them |
-| Conjugate gradient | $O(1)$ grad | Armijo backtracking, Polak–Ribière+ $\beta$ | Finite termination (~$n$ steps) on quadratics with exact line search; restart to $-g$ if not descent |
-| L-BFGS | $O(mn)$ two-loop | Armijo backtracking | Limited-memory quasi-Newton; best default for smooth problems |
+| **Gradient Descent** | $O(n)$ | Fixed `lr`: $x \leftarrow x - \alpha g$ | Converges linearly; slow on ill-conditioned bowls |
+| **Momentum** | $O(n)$ | Heavy-ball: $v = \mu v + g,\ x \leftarrow x - \text{lr}\,v$ | Accelerates along valleys; can overshoot |
+| **Conjugate Gradient** | $O(n)$ | Polak–Ribière+ $\beta$, Armijo search | Rapid on quadratics/smooth functions; restarts to $-g$ if $g^T d \ge 0$ |
+| **L-BFGS** | $O(mn)$ | Two-loop Hessian inverse approx + Armijo | Quasi-Newton superlinear convergence; best general smooth default |
 
-Shared Armijo backtracking (`_backtracking`): accept the first $\alpha\in\{1,\tfrac12,\tfrac14,\dots\}$ (≤40 halvings) with $f(x+\alpha d)\le f(x)+10^{-4}\alpha\, g^Td$.
+`_backtracking(f, x, g, d, f0)` tests $\alpha \in \{1, \tfrac{1}{2}, \tfrac{1}{4}, \dots\}$ (up to 40 halvings) until the **Armijo sufficient decrease** condition holds: $f(x + \alpha d) \le f(x) + 10^{-4}\alpha (g^T d)$. In `lbfgs`, store $(s_k, y_k)$ curvature pairs only when $s_k^T y_k > 10^{-12}$ so the implicit Hessian stays positive definite.
 
-**Edge cases (all raise `ValueError` unless noted):** ragged/empty matrices, dimension mismatches, non-square where square is required, asymmetric input to Cholesky/Jacobi, $m<n$ for QR, $k<1$ for low-rank SVD, `max_iter<1` for optimizers. Singular pivot ⇒ `SingularMatrixError`; non-SPD pivot ⇒ `NotSPDError` (both subclass `ValueError`).
+### 2.5 Failure Modes & Edge Cases
+
+- **Shape & domain validation:** Every public matrix function must validate via `_validate_matrix` (raising `ValueError` on empty, ragged, mismatched, or non-square inputs). Check symmetry (`|a_ij - a_ji| > 1e-9`) *before* Cholesky or Jacobi loops.
+- **Hierarchy of exceptions:** `SingularMatrixError` and `NotSPDError` both subclass `ValueError`—raising them specifically on zero/tiny pivots, dependent QR columns, or non-SPD matrices preserves clean error handling.
+- **Pre-clamp validation in `svd_low_rank`:** Raise `ValueError` for `k < 1` *before* clamping `k` to `min(m, n)`.
+- **Optimizer stopping & step counting:** Validate `max_iter >= 1`. Check `grad_norm < tol` *before* taking step 1 so an already-optimal `x0` reports `iterations=0, converged=True`; otherwise count actual iterations taken.
 
 ---
 
@@ -61,14 +78,13 @@ Start your workspace:
 ./learn start 14-05
 ```
 
-Open `work/14-05/linalg.py` and implement (matrices are `list[list[float]]`, vectors `list[float]`, stdlib only):
+Open `work/14-05/linalg.py` (using `Matrix = list[list[float]]`, `Vector = list[float]`, stdlib only) and implement:
 
-1. Helpers: `transpose`, `matmul`, `matvec`, `identity(n)`, `norm`, `frob_norm`, `residual_max`, plus `_validate_matrix` (already provided — use it in every public function).
-2. `lu_decompose(A) -> (LU, piv)`, `lu_solve(LU, piv, b)`, `solve_linear(A, b)`.
-3. `cholesky(A)`, `solve_spd(A, b)`.
-4. `qr_decompose(A)`, `solve_least_squares(A, b)`.
-5. `jacobi_eigen_symmetric(A) -> (values_desc, V)`, `singular_values(A)`, `svd_low_rank(A, k)`, `power_iteration(A, n_iter=200, tol=1e-10)`, `condition_number(A)`.
-6. Optimizers with `OptResult(x, f_value, grad_norm, iterations, converged)`: `gradient_descent`, `momentum`, `conjugate_gradient`, `lbfgs`, sharing `_backtracking`.
+1. **Helpers & Errors:** `SingularMatrixError`, `NotSPDError`, `transpose`, `matmul`, `matvec`, `identity(n)`, `norm(x)`, `frob_norm(A)`, `residual_max(A, x, b)` (using the provided `_validate_matrix`).
+2. **LU & Cholesky:** `lu_decompose(A)`, `lu_solve(LU, piv, b)`, `solve_linear(A, b)`, `cholesky(A)`, `solve_spd(A, b)`.
+3. **QR & Least Squares:** `qr_decompose(A)` (modified Gram–Schmidt, $m \ge n$), `solve_least_squares(A, b)`.
+4. **Eigenvalues, SVD & Conditioning:** `jacobi_eigen_symmetric(A)`, `singular_values(A)`, `svd_low_rank(A, k)`, `power_iteration(A, n_iter=200, tol=1e-10)`, `condition_number(A)`.
+5. **Optimizers:** `OptResult`, `_backtracking(f, x, g, d, f0)`, `gradient_descent`, `momentum`, `conjugate_gradient`, `lbfgs`.
 
 Run the automated test suite:
 ```bash
@@ -79,6 +95,8 @@ Run the automated test suite:
 ---
 
 ## 4. Further Reading
-- Gene H. Golub & Charles F. Van Loan, *Matrix Computations* — the standard text for LU/QR/SVD stability analysis.
-- Jorge Nocedal & Stephen J. Wright, *Numerical Optimization* — CG, quasi-Newton, and L-BFGS theory and line searches.
-- Lloyd N. Trefethen & David Bau III, *Numerical Linear Algebra* — lucid first-principles treatment of pivoting, QR, and eigenproblems.
+
+- [Paper Distillation: What Every Computer Scientist Should Know About Floating-Point Arithmetic](../../../papers/floating-point-arithmetic.md) — rounding error foundations behind pivoting and conditioning.
+- Gene H. Golub & Charles F. Van Loan, *Matrix Computations* — the standard reference on LU pivoting, Cholesky, QR, and SVD stability.
+- Jorge Nocedal & Stephen J. Wright, *Numerical Optimization* — Armijo line search, nonlinear CG, and L-BFGS two-loop recursion.
+- Lloyd N. Trefethen & David Bau III, *Numerical Linear Algebra* — first-principles geometric treatment of conditioning, QR, and Jacobi methods.
