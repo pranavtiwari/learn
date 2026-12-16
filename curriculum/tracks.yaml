@@ -75,3 +75,7 @@ tracks:
     name: "Production Observability, APM & Ops Tooling"
     language: python
     description: "Prometheus/PromQL, Grafana RED/USE dashboards, SLO burn-rate alerting, OpenTelemetry APM (New Relic/Jaeger), Loki logs, Sentry error tracking, continuous profiling, and feature flags."
+  - id: 19-ux-hci
+    name: "User Experience, HCI & Developer Experience"
+    language: python
+    description: "Latency thresholds and perceived performance, Fitts/Hick interaction laws, complete UI state coverage, accessibility auditing, and developer-experience diagnostics."

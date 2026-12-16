@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (79) | `[ ]` Planned (31) | **Total:** 110 units across 19 tracks
+Status legend: `[x]` Published & tested (83) | `[ ]` Planned (35) | **Total:** 118 units across 20 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -41,6 +41,8 @@ Status legend: `[x]` Published & tested (79) | `[ ]` Planned (31) | **Total:** 1
 - [x] `04-04` [L7 Load Balancer & Token-Bucket Rate Limiter](curriculum/04-networking/04-l7-load-balancer-rate-limiter/README.md) (L3)
 - [x] `04-05` [HTTP/2 Framing, Multiplexing & Flow Control](curriculum/04-networking/05-http2-framing-multiplexing/README.md) (L3)
 - [x] `04-06` [Reliable Transport over UDP — Congestion Control & ARQ](curriculum/04-networking/06-reliable-transport-over-udp/README.md) (L3)
+- [ ] `04-07` Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams (L3)
+- [ ] `04-08` Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v) (L2)
 
 ## Track 05: Storage Systems & Databases (`go`)
 - [x] `05-01` [Crash-Safe Write-Ahead Log (WAL)](curriculum/05-storage-systems/01-write-ahead-log/README.md) (L2)
@@ -149,3 +151,11 @@ Status legend: `[x]` Published & tested (79) | `[ ]` Planned (31) | **Total:** 1
 - [ ] `18-05` Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog) (L2)
 - [x] `18-06` [Continuous Profiling & Differential Flamegraphs (Pyroscope & Parca)](curriculum/18-production-observability/06-continuous-profiling-flamegraph-diffs/README.md) (L3)
 - [ ] `18-07` Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig) (L2)
+
+## Track 19: User Experience, HCI & Developer Experience (`python`)
+- [ ] `19-01` Latency Thresholds & Perceived Performance (100ms / 1s / 10s) (L2)
+- [ ] `19-02` Interaction Laws: Fitts's Law, Hick's Law & Working Memory (L2)
+- [ ] `19-03` Complete UI State Coverage: Empty, Loading, Partial & Error States (L2)
+- [ ] `19-04` Accessibility Audit: Contrast, Keyboard Navigation & ARIA (L3)
+- [ ] `19-05` Developer Experience: Actionable Errors, CLI & API Diagnostics (L2)
+- [ ] `19-06` Usability Instrumentation: Funnels, Rage Clicks & Task Analytics (L3)

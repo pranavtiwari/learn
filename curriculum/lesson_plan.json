@@ -543,7 +543,7 @@
       "number": "04",
       "name": "Networking & Web Internals",
       "language": "go",
-      "description": "TCP framing, HTTP/1.1 from raw sockets, DNS packet parsing, load balancers, and rate limiters.",
+      "description": "TCP framing, HTTP/1.1 from raw sockets, DNS packet parsing, load balancers, rate limiters, real-time protocols (WebSocket/SSE/QUIC), and socket-limit network debugging.",
       "units": [
         {
           "id": "04-01",
@@ -668,6 +668,50 @@
             "Implement AIMD / slow-start congestion window control over a simulated lossy/reordering network"
           ],
           "deliverable": "Implement a reliable sliding-window transport protocol over an unreliable PacketConn achieving lossless ordered delivery under packet drop and reordering."
+        },
+        {
+          "id": "04-07",
+          "slug": "realtime-http3-quic-framing",
+          "title": "Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams",
+          "track": "04-networking",
+          "level": "L3",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 90,
+          "prerequisites": [
+            "04-02",
+            "04-05"
+          ],
+          "readme_path": null,
+          "summary": "Implement WebSocket (RFC 6455) handshake and framing plus Server-Sent Events over raw TCP, and model HTTP/3/QUIC stream multiplexing without TCP head-of-line blocking.",
+          "learning_objectives": [
+            "Perform the HTTP Upgrade handshake and encode/decode masked, fragmented WebSocket frames with ping/pong and close semantics",
+            "Implement a long-lived SSE stream codec with event IDs, retry fields, and heartbeat comments",
+            "Model QUIC-style independent streams over a single connection and show why one lost packet no longer blocks unrelated streams"
+          ],
+          "deliverable": "Build in Go a WebSocket/SSE codec over raw net.Listener and a deterministic QUIC-stream simulator verified under fragmentation, masking violations, and packet loss."
+        },
+        {
+          "id": "04-08",
+          "slug": "socket-limits-network-debugging",
+          "title": "Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v)",
+          "track": "04-networking",
+          "level": "L2",
+          "language": "go",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "04-01",
+            "04-03"
+          ],
+          "readme_path": null,
+          "summary": "Diagnose production network failures from terminal evidence: CIDR/subnet and NAT mapping, ephemeral-port and TIME_WAIT exhaustion, and parsing ss/dig/tcpdump/curl -v traces.",
+          "learning_objectives": [
+            "Compute subnet boundaries with CIDR arithmetic and explain private/public NAT port translation and MTU/fragmentation drops",
+            "Parse ss socket-state snapshots to detect TIME_WAIT/CLOSE_WAIT buildup and ephemeral-port exhaustion",
+            "Interpret dig, tcpdump, openssl s_client, and curl -v traces to localize DNS, TLS, routing, and reachability failures"
+          ],
+          "deliverable": "Build a network-forensics analyzer in Go that parses socket/DNS/packet/curl traces and reports the failing layer with the evidence line that proves it."
         }
       ]
     },
@@ -2512,6 +2556,142 @@
             "Integrate kill-switch overrides and evaluation-reason telemetry to decouple deploy from release"
           ],
           "deliverable": "Implement a deterministic feature-flag and progressive-rollout engine in Python verified for stickiness, uniform bucket distribution, and safe fallback on corrupt rules."
+        }
+      ]
+    },
+    {
+      "id": "19-ux-hci",
+      "number": "19",
+      "name": "User Experience, HCI & Developer Experience",
+      "language": "python",
+      "description": "Latency thresholds and perceived performance, Fitts/Hick interaction laws, complete UI state coverage, accessibility auditing, and developer-experience diagnostics.",
+      "units": [
+        {
+          "id": "19-01",
+          "slug": "latency-thresholds-perceived-performance",
+          "title": "Latency Thresholds & Perceived Performance (100ms / 1s / 10s)",
+          "track": "19-ux-hci",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "00-05",
+            "15-03"
+          ],
+          "readme_path": null,
+          "summary": "Apply Nielsen's response-time limits (100ms instantaneous, 1s flow, 10s attention) and perceived-performance techniques (skeletons, optimistic UI, progressive rendering) to a frame-budget profiler.",
+          "learning_objectives": [
+            "Classify interactions against the 0.1s/1s/10s thresholds and assign the feedback each band requires",
+            "Measure which perceived-performance technique (skeleton, optimistic update, prefetch) hides a given latency",
+            "Build a latency-budget checker that flags screens whose critical path exceeds its band budget"
+          ],
+          "deliverable": "Extend the Track 15 frame profiler with a perceived-performance evaluator that scores screens against response-time bands and recommends the cheapest effective technique."
+        },
+        {
+          "id": "19-02",
+          "slug": "fitts-hick-interaction-laws",
+          "title": "Interaction Laws: Fitts's Law, Hick's Law & Working Memory",
+          "track": "19-ux-hci",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [
+            "15-04"
+          ],
+          "readme_path": null,
+          "summary": "Quantify Fitts's law (target acquisition time), Hick's law (choice time), and working-memory limits over real DOM/layout geometry, and flag interfaces that violate them.",
+          "learning_objectives": [
+            "Compute Fitts index-of-difficulty and predicted move time from laid-out target geometry",
+            "Estimate Hick decision time from the number of visible choices and apply progressive disclosure",
+            "Detect interfaces that force recall over recognition (hidden syntax, unlabeled controls, >7\u00b12 chunks)"
+          ],
+          "deliverable": "Build an interaction-law analyzer over the Track 15 DOM/layout engine that reports per-target Fitts times, choice counts, and recognition-vs-recall violations."
+        },
+        {
+          "id": "19-03",
+          "slug": "ui-state-completeness",
+          "title": "Complete UI State Coverage: Empty, Loading, Partial & Error States",
+          "track": "19-ux-hci",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [
+            "15-02"
+          ],
+          "readme_path": null,
+          "summary": "Guarantee every data-driven screen handles empty, loading, partial, error, and populated states, with visible system status, double-submit guards, and undo over confirmations.",
+          "learning_objectives": [
+            "Model a screen's five required states as an explicit state machine over the reactive graph",
+            "Enforce visibility-of-status rules: in-flight disabling, deterministic progress, and preserved input on failure",
+            "Prefer reversible actions (undo) over modal confirmations except for irreversible operations"
+          ],
+          "deliverable": "Implement a UI-state completeness checker and reference screen controller in Python, verified against missing-state, double-submit, and lost-input scenarios."
+        },
+        {
+          "id": "19-04",
+          "slug": "accessibility-audit",
+          "title": "Accessibility Audit: Contrast, Keyboard Navigation & ARIA",
+          "track": "19-ux-hci",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "15-04"
+          ],
+          "readme_path": null,
+          "summary": "Audit a DOM/CSS tree for WCAG contrast, logical tab order and focus visibility, semantic-vs-ARIA correctness, and color-independence of status cues.",
+          "learning_objectives": [
+            "Compute WCAG contrast ratios for text/background pairs and enforce AA thresholds",
+            "Verify keyboard operability: tab order, visible focus rings, and Escape dismissal of overlays",
+            "Flag ARIA misuse (redundant roles, missing live regions/labels) and status conveyed by color alone"
+          ],
+          "deliverable": "Build an accessibility auditor over the Track 15 HTML/CSS/DOM engine emitting scored findings with the offending node, rule, and remediation."
+        },
+        {
+          "id": "19-05",
+          "slug": "dx-error-message-linter",
+          "title": "Developer Experience: Actionable Errors, CLI & API Diagnostics",
+          "track": "19-ux-hci",
+          "level": "L2",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 60,
+          "prerequisites": [
+            "00-03"
+          ],
+          "readme_path": null,
+          "summary": "Apply DX-as-HCI \u2014 least astonishment, consistent exit codes/HTTP semantics, and actionable diagnostics \u2014 to lint CLI and API error messages for what failed, why, and how to fix it.",
+          "learning_objectives": [
+            "Score error messages on the what/why/how-to-fix structure and locate the offending field",
+            "Check least-astonishment rules: naming consistency, predictable defaults, idempotent operations, standard exit codes",
+            "Rewrite opaque errors (bare codes, stack-trace-only failures) into actionable diagnostics"
+          ],
+          "deliverable": "Implement a DX linter in Python that audits CLI/API error catalogs and auto-suggests structured rewrites, verified against a corpus of good and bad messages."
+        },
+        {
+          "id": "19-06",
+          "slug": "usability-instrumentation",
+          "title": "Usability Instrumentation: Funnels, Rage Clicks & Task Analytics",
+          "track": "19-ux-hci",
+          "level": "L3",
+          "language": "python",
+          "status": "planned",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "14-03"
+          ],
+          "readme_path": null,
+          "summary": "Instrument real usage quantitatively \u2014 funnel drop-off, rage clicks, and task-completion time \u2014 with the statistical rigor of Track 14 experimentation to validate UX changes.",
+          "learning_objectives": [
+            "Build funnel and task-completion-time funnels from raw interaction event streams",
+            "Detect rage-click / struggle signals (repeated clicks, backtracking, dead elements) without false positives",
+            "A/B-evaluate a UX change with power analysis so 'feels faster' is backed by a measured effect"
+          ],
+          "deliverable": "Implement a usability-analytics evaluator in Python that turns event streams into funnel, struggle, and experiment reports with confidence intervals."
         }
       ]
     }

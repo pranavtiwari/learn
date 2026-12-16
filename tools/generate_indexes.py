@@ -37,6 +37,7 @@ TRACK_TITLES = {
     "16-system-design-capstones": ("Large-Scale System Design, APIs & Capstones", "go"),
     "17-compression-info-theory": ("Compression & Information Theory", "python"),
     "18-production-observability": ("Production Observability, APM & Ops Tooling", "python"),
+    "19-ux-hci": ("User Experience, HCI & Developer Experience", "python"),
 }
 
 
