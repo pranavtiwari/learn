@@ -1,0 +1,11 @@
+id: 20-02
+slug: tool-calling-editing-sandboxes
+title: "Tool Calling, Structured Editing & Safe Execution Sandboxes"
+track: 20-agentic-coding
+level: L2
+order: 191
+language: python
+estimated_minutes: 75
+prerequisites: [20-01, 02-01]
+tags: [agentic-coding, tool-calling, sandboxing, structured-edits, security, audit-log]
+summary: "Build strict typed tool-call schema validation, symlink-safe workspace confinement, atomic multi-target file patching, shell risk classification, and an auditable transcript log."

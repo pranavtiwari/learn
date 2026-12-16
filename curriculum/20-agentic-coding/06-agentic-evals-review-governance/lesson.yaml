@@ -1,0 +1,11 @@
+id: 20-06
+slug: agentic-evals-review-governance
+title: "Agentic Eval Harnesses, Code Review Automation & Cost/Quality Governance"
+track: 20-agentic-coding
+level: L4
+order: 195
+language: python
+estimated_minutes: 105
+prerequisites: [20-04, 20-05, 09-06]
+tags: [agentic-coding, evals, pass-at-k, code-review, routing, cost-governance]
+summary: "Build a multi-trial agent evaluation harness with pass@k and pass^k reliability metrics, a diff-scoped code-review auditor, and a budget-aware planner/executor model router."

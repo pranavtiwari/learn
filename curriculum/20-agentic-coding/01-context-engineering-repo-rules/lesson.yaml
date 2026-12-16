@@ -1,0 +1,11 @@
+id: 20-01
+slug: context-engineering-repo-rules
+title: "Agentic Coding Loop, Context Engineering & Repo Rules (AGENTS.md)"
+track: 20-agentic-coding
+level: L1
+order: 190
+language: python
+estimated_minutes: 60
+prerequisites: [00-01, 00-02]
+tags: [agentic-coding, context-engineering, agents-md, rules, prompt-spec, token-budget]
+summary: "Build hierarchical repo-rule merging, token-budgeted relevance-ranked context packing with line-range slicing, and a task-specification ambiguity auditor."

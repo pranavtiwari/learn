@@ -38,6 +38,7 @@ TRACK_TITLES = {
     "17-compression-info-theory": ("Compression & Information Theory", "python"),
     "18-production-observability": ("Production Observability, APM & Ops Tooling", "python"),
     "19-ux-hci": ("User Experience, HCI & Developer Experience", "python"),
+    "20-agentic-coding": ("Coding with AI Agents & Agentic Workflows", "python"),
 }
 
 

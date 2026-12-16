@@ -2,13 +2,13 @@
 
 > **Build from first principles. Master systems, scale, and craft.**
 
-This is a comprehensive tour of the entire curriculum: 20 modules (tracks), 118 lessons (units), and roughly 162 hours of reading-and-building. Each chapter explains why the domain matters in production, lays out the core mental models you will internalize, maps out every lesson in progression, and summarizes the working artifacts you will have built by the end. Follow the lesson links to inspect detailed theory sections, ASCII diagrams, failure analyses, starter contracts, and automated test suites.
+This is a comprehensive tour of the entire curriculum: 21 modules (tracks), 124 lessons (units), and roughly 170 hours of reading-and-building. Each chapter explains why the domain matters in production, lays out the core mental models you will internalize, maps out every lesson in progression, and summarizes the working artifacts you will have built by the end. Follow the lesson links to inspect detailed theory sections, ASCII diagrams, failure analyses, starter contracts, and automated test suites.
 
 ## How to use this book
 
 - **Read in order, or dip in.** Chapters progress from software craftsmanship and algorithms into OS internals, networking, storage, distributed systems, AI, numerical rigor, verification, and full-system capstones. [PATH_SEQUENTIAL.md](PATH_SEQUENTIAL.md) interleaves modules into one guided path; [PATH_BY_LEVEL.md](PATH_BY_LEVEL.md) regroups by tier (`L1` Foundations → `L4` Staff/Principal); [PATH_PAPERS.md](PATH_PAPERS.md) pairs 30 landmark papers with implementation labs.
 - **Levels:** `L1` = fundamentals · `L2` = builder · `L3` = systems engineer · `L4` = staff/principal.
-- **Status:** ✅ published & tested (118 lessons) · 🗓 planned (0) — all 20 tracks in `curriculum/lesson_plan.json` are implemented, documented, and verified by automated test suites.
+- **Status:** ✅ published & tested (124 lessons) · 🗓 planned (0) — all 21 tracks in `curriculum/lesson_plan.json` are implemented, documented, and verified by automated test suites.
 - **Each lesson:** ~60–150 minutes. Read the lesson README thoroughly, initialize your sandbox with `./learn start <id>`, implement the starter contract cleanly with zero external dependencies, verify against `./learn test <id>` and `./learn bench <id>`, and use `./learn hint <id> --level 1|2|3` only if blocked.
 - **Languages:** Python (craftsmanship, algorithms, security, AI, numerical methods, CRDTs, compression, observability), Go (networking, storage, distributed systems, SRE, simulation, capstones), and Rust (OS internals, compilers, hardware sympathy) — chosen per module to expose the right level of control.
 
@@ -34,6 +34,7 @@ This is a comprehensive tour of the entire curriculum: 20 modules (tracks), 118 
 18. [Module 17 — Compression & Information Theory](#ch17) (python)
 19. [Module 18 — Production Observability, APM & Ops Tooling](#ch18) (python)
 20. [Module 19 — User Experience, HCI & Developer Experience](#ch19) (python)
+21. [Module 20 — Coding with AI Agents & Agentic Workflows](#ch20) (python)
 
 ---
 
@@ -694,6 +695,39 @@ Together, these units turn "good UX/DX" from vague design critiques into repeata
 | `19-06` | [Usability Instrumentation: Funnels, Rage Clicks & Task Analytics](curriculum/19-ux-hci/06-usability-instrumentation/README.md) | L3 | 75m | ✅ | Process client interaction event streams into conversion funnels and completion-time distributions while accurately flagging rage clicks, dead-element clicks, and navigation backtracking. Pairs struggle metrics with `14-03` statistical power checks to validate UX changes quantitatively. |
 
 **You will build:** Analyzers and auditors for perceived-performance budgets, Fitts/Hick layout scoring, exhaustive UI state machines, WCAG/ARIA accessibility, actionable DX diagnostics, and usability-funnel analytics.
+
+<a id="ch20"></a>
+
+<div style="break-before: page;"></div>
+
+## Module 20 — Coding with AI Agents & Agentic Workflows
+
+**Python · 6 lessons (6 published, 0 planned) · ~8h15m total**
+
+Modern software engineering pairs human architectural judgment with autonomous AI coding agents that search codebases, propose plans, edit files, invoke CLI/MCP tools, and verify changes against test suites. Treating an agent like magic autocomplete—dumping vague prompts over half a repository without sandboxes, rules, or verification gates—produces brittle diffs, silent security hazards, hallucinated symbols, and endless token burn.
+
+This module extracts the enduring, tool-agnostic engineering principles behind effective AI-assisted development—applicable whether you drive **Antigravity**, Claude Code, Codex, Cursor, or custom harnesses. Using **Antigravity** as a concrete running example throughout (`AGENTS.md` / scoped rules, `edit_file` exact-target patching, Plan/Execute phase handbacks, `SKILL.md` progressive disclosure, lazy MCP loading, and worktree-isolated subagents), you build the core control-plane mechanisms yourself in clean, dependency-free Python: context engineering, sandboxing, Plan-Execute state machines, customization engines, multi-agent sharding, and statistical evaluation harnesses.
+
+Because every unit implements real harnesses and validators rather than shallow prompt templates, you finish able to design reliable agentic workflows for teams, catch subtle failure modes early, and govern cost and quality quantitatively.
+
+**You will learn to:**
+
+- Layer hierarchical repo rules (`AGENTS.md` + path-scoped rules), rank and slice code excerpts within strict token budgets, and audit task briefs for missing acceptance criteria.
+- Enforce strict typed tool schemas, symlink-safe workspace path confinement, atomic multi-target file patching, shell risk classification, and tamper-evident audit logs.
+- Structure work cleanly across read-only Plan exploration and verified Execution loops with deterministic edit-test gates, scope-drift detection, and thrashing handbacks.
+- Package reusable workflows via progressive-disclosure `SKILL.md` triggers, lazy-loaded MCP tool registries, and short-circuiting pre/post-tool guardrail hooks.
+- Coordinate parallel subagents safely across shared workspaces vs. isolated Git worktrees, merge line-range diffs without silent overwrites, and evaluate agents using `pass@k`, `pass^k`, PR diff audits, and model routing.
+
+| ID | Lesson | Level | Time | Status | What it covers |
+|---|---|---|---|---|---|
+| `20-01` | [Agentic Coding Loop, Context Engineering & Repo Rules (AGENTS.md)](curriculum/20-agentic-coding/01-context-engineering-repo-rules/README.md) | L1 | 60m | ✅ | Implement hierarchical instruction merging (`global < workspace < scoped` rules like `AGENTS.md` and glob-matched workspace rules) alongside relevance-ranked line-range context packing under strict token caps. Includes an ambiguity auditor ensuring prompts specify target paths, constraints, and verifiable acceptance checks. |
+| `20-02` | [Tool Calling, Structured Editing & Safe Execution Sandboxes](curriculum/20-agentic-coding/02-tool-calling-editing-sandboxes/README.md) | L2 | 75m | ✅ | Build strict typed tool-schema validation, `realpath`-verified workspace path confinement with secret-path blocks, and atomic exact-target multi-edit file patching matching Antigravity's `edit_file` semantics. Pairs a command risk classifier (`ALLOW`/`REQUIRE_APPROVAL`/`DENY`) with an append-only execution transcript. |
+| `20-03` | [Plan-Execute Workflows, Spec-Driven Loops & Automated Verification Gates](curriculum/20-agentic-coding/03-plan-execute-verification-loops/README.md) | L2 | 75m | ✅ | Construct a phase-gated Plan/Execute orchestrator enforcing read-only exploration before approved execution, explicit edit-test-lint verification gates, and scope-drift checks. Detects repeat-failure thrashing automatically and produces structured handback reports returning control to a planning phase. |
+| `20-04` | [Skills, MCP Tools & Reusable Agent Customizations](curriculum/20-agentic-coding/04-skills-mcp-customizations/README.md) | L3 | 90m | ✅ | Implement progressive-disclosure `SKILL.md` frontmatter discovery (`builtin < plugin < user < workspace`), lazy-loaded MCP tool schema registration that keeps idle context small, and ordered pre/post guardrail hooks supporting argument rewrites and blocking. Demonstrates how to extend agents modularly without blowing prompt budgets. |
+| `20-05` | [Multi-Agent Delegation, Git Worktrees & Parallel Task Sharding](curriculum/20-agentic-coding/05-multi-agent-worktrees-sharding/README.md) | L3 | 90m | ✅ | Schedule parallel subagent task DAGs verifying disjoint file ownership on shared checkouts vs. isolated Git worktrees/branches for overlapping writers. Allocates fresh worker briefs and token budgets cleanly, catches line-range patch conflicts, and gates landing behind independent reviewer sign-off. |
+| `20-06` | [Agentic Eval Harnesses, Code Review Automation & Cost/Quality Governance](curriculum/20-agentic-coding/06-agentic-evals-review-governance/README.md) | L4 | 105m | ✅ | Build a multi-trial evaluation engine computing unbiased `pass@k`, strict `pass^k` consistency, cost, and latency regressions alongside an automated diff reviewer flagging deleted tests, hallucinated imports, secret leaks, and scope drift. Combines metrics with a budget-aware planner/executor model router. |
+
+**You will build:** Six production-grounded agentic engineering systems—a hierarchical rule/context packer, a sandboxed atomic tool harness, a Plan-Execute verification controller, a Skills/MCP/hook engine, a worktree-aware multi-agent scheduler, and a `pass@k`/`pass^k` governance harness.
 
 ---
 

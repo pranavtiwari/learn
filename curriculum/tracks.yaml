@@ -79,3 +79,7 @@ tracks:
     name: "User Experience, HCI & Developer Experience"
     language: python
     description: "Latency thresholds and perceived performance, Fitts/Hick interaction laws, complete UI state coverage, accessibility auditing, and developer-experience diagnostics."
+  - id: 20-agentic-coding
+    name: "Coding with AI Agents & Agentic Workflows"
+    language: python
+    description: "Context engineering and repo rules (AGENTS.md), safe tool-calling sandboxes, Plan-Execute verification loops, progressive-disclosure skills and MCP, worktree-isolated multi-agent sharding, and agentic evals/governance."

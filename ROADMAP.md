@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (118) | `[ ]` Planned (0) | **Total:** 118 units across 20 tracks
+Status legend: `[x]` Published & tested (124) | `[ ]` Planned (0) | **Total:** 124 units across 21 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -159,3 +159,11 @@ Status legend: `[x]` Published & tested (118) | `[ ]` Planned (0) | **Total:** 1
 - [x] `19-04` [Accessibility Audit: Contrast, Keyboard Navigation & ARIA](curriculum/19-ux-hci/04-accessibility-audit/README.md) (L3)
 - [x] `19-05` [Developer Experience: Actionable Errors, CLI & API Diagnostics](curriculum/19-ux-hci/05-dx-error-message-linter/README.md) (L2)
 - [x] `19-06` [Usability Instrumentation: Funnels, Rage Clicks & Task Analytics](curriculum/19-ux-hci/06-usability-instrumentation/README.md) (L3)
+
+## Track 20: Coding with AI Agents & Agentic Workflows (`python`)
+- [x] `20-01` [Agentic Coding Loop, Context Engineering & Repo Rules (AGENTS.md)](curriculum/20-agentic-coding/01-context-engineering-repo-rules/README.md) (L1)
+- [x] `20-02` [Tool Calling, Structured Editing & Safe Execution Sandboxes](curriculum/20-agentic-coding/02-tool-calling-editing-sandboxes/README.md) (L2)
+- [x] `20-03` [Plan-Execute Workflows, Spec-Driven Loops & Automated Verification Gates](curriculum/20-agentic-coding/03-plan-execute-verification-loops/README.md) (L2)
+- [x] `20-04` [Skills, MCP Tools & Reusable Agent Customizations](curriculum/20-agentic-coding/04-skills-mcp-customizations/README.md) (L3)
+- [x] `20-05` [Multi-Agent Delegation, Git Worktrees & Parallel Task Sharding](curriculum/20-agentic-coding/05-multi-agent-worktrees-sharding/README.md) (L3)
+- [x] `20-06` [Agentic Eval Harnesses, Code Review Automation & Cost/Quality Governance](curriculum/20-agentic-coding/06-agentic-evals-review-governance/README.md) (L4)

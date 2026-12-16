@@ -1,0 +1,11 @@
+id: 20-05
+slug: multi-agent-worktrees-sharding
+title: "Multi-Agent Delegation, Git Worktrees & Parallel Task Sharding"
+track: 20-agentic-coding
+level: L3
+order: 194
+language: python
+estimated_minutes: 90
+prerequisites: [20-03, 02-02]
+tags: [agentic-coding, multi-agent, subagents, worktrees, dag, merge, code-review]
+summary: "Schedule parallel subagent task DAGs with write-ownership conflict detection, isolate overlapping writers in git worktrees, merge line-range patches safely, and enforce independent reviewer gates."

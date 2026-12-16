@@ -2694,6 +2694,148 @@
           "deliverable": "Implement a usability-analytics evaluator in Python that turns event streams into funnel, struggle, and experiment reports with confidence intervals."
         }
       ]
+    },
+    {
+      "id": "20-agentic-coding",
+      "number": "20",
+      "name": "Coding with AI Agents & Agentic Workflows",
+      "language": "python",
+      "description": "Context engineering and repo rules (AGENTS.md), safe tool-calling sandboxes, Plan-Execute verification loops, progressive-disclosure skills and MCP, worktree-isolated multi-agent sharding, and agentic evals/governance.",
+      "units": [
+        {
+          "id": "20-01",
+          "slug": "context-engineering-repo-rules",
+          "title": "Agentic Coding Loop, Context Engineering & Repo Rules (AGENTS.md)",
+          "track": "20-agentic-coding",
+          "level": "L1",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 60,
+          "prerequisites": [
+            "00-01",
+            "00-02"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/01-context-engineering-repo-rules/README.md",
+          "summary": "Build hierarchical repo-rule merging, token-budgeted relevance-ranked context packing with line-range slicing, and a task-specification ambiguity auditor.",
+          "learning_objectives": [
+            "Resolve hierarchical repo rules (AGENTS.md, glob-scoped rules, Antigravity rules) cleanly with deterministic precedence",
+            "Pack relevant file slices by token budget without blowing agent context windows",
+            "Audit task prompts for explicit target paths, constraints, and verifiable acceptance criteria"
+          ],
+          "deliverable": "Implement a rule loader/merger, token-budgeted context packer, and prompt ambiguity auditor in pure Python."
+        },
+        {
+          "id": "20-02",
+          "slug": "tool-calling-editing-sandboxes",
+          "title": "Tool Calling, Structured Editing & Safe Execution Sandboxes",
+          "track": "20-agentic-coding",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "20-01",
+            "02-01"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/02-tool-calling-editing-sandboxes/README.md",
+          "summary": "Build strict typed tool-call schema validation, symlink-safe workspace confinement, atomic multi-target file patching, shell risk classification, and an auditable transcript log.",
+          "learning_objectives": [
+            "Validate structured tool call schemas and confine paths strictly inside the workspace across symlinks",
+            "Apply atomic all-or-nothing multi-hunk file patches without partial-write corruption",
+            "Classify shell commands into ALLOW, REQUIRE_APPROVAL, and DENY tiers with append-only audit logs"
+          ],
+          "deliverable": "Implement a validated sandboxed tool harness supporting atomic exact-target file edits and shell safety checks in Python."
+        },
+        {
+          "id": "20-03",
+          "slug": "plan-execute-verification-loops",
+          "title": "Plan-Execute Workflows, Spec-Driven Loops & Automated Verification Gates",
+          "track": "20-agentic-coding",
+          "level": "L2",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 75,
+          "prerequisites": [
+            "20-01",
+            "00-02"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/03-plan-execute-verification-loops/README.md",
+          "summary": "Build a phase-gated Plan/Execute state machine, scope-drift and verification-gate enforcement, and thrashing detection with structured plan handback.",
+          "learning_objectives": [
+            "Enforce read-only exploration during planning before permitting workspace mutations during execution",
+            "Gate completion on automated test/lint verification and reject unapproved out-of-plan file edits",
+            "Detect repeated-failure thrashing loops and trigger structured plan handbacks automatically"
+          ],
+          "deliverable": "Implement a Plan-Execute state machine, scope-drift checker, and verification-loop controller with thrashing handback in Python."
+        },
+        {
+          "id": "20-04",
+          "slug": "skills-mcp-customizations",
+          "title": "Skills, MCP Tools & Reusable Agent Customizations",
+          "track": "20-agentic-coding",
+          "level": "L3",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": [
+            "20-02",
+            "20-03"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/04-skills-mcp-customizations/README.md",
+          "summary": "Build a progressive-disclosure SKILL.md parser with scope priority resolution, a lazy-loaded MCP tool registry, and an ordered pre/post guardrail hook pipeline.",
+          "learning_objectives": [
+            "Parse SKILL.md frontmatter metadata and activate full skill instructions lazily on trigger match",
+            "Index compact MCP tool catalogs and enforce lazy schema discovery and server allowlists before execution",
+            "Compose ordered pre/post-tool guardrail hooks supporting argument modification and short-circuit blocking"
+          ],
+          "deliverable": "Implement a progressive-disclosure SkillRegistry, lazy McpRegistry, and HookPipeline in pure Python."
+        },
+        {
+          "id": "20-05",
+          "slug": "multi-agent-worktrees-sharding",
+          "title": "Multi-Agent Delegation, Git Worktrees & Parallel Task Sharding",
+          "track": "20-agentic-coding",
+          "level": "L3",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 90,
+          "prerequisites": [
+            "20-03",
+            "02-02"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/05-multi-agent-worktrees-sharding/README.md",
+          "summary": "Schedule parallel subagent task DAGs with write-ownership conflict detection, isolate overlapping writers in git worktrees, merge line-range patches safely, and enforce independent reviewer gates.",
+          "learning_objectives": [
+            "Schedule task DAG waves and enforce disjoint write ownership or isolated git worktree/branch sandboxes",
+            "Construct self-contained worker briefs with bounded token budgets free of parent transcript bloat",
+            "Detect overlapping line-range patch conflicts cleanly and gate integration on independent reviewer approval"
+          ],
+          "deliverable": "Implement a multi-agent DAG wave scheduler, worktree patch merger, and ReviewerGate in pure Python."
+        },
+        {
+          "id": "20-06",
+          "slug": "agentic-evals-review-governance",
+          "title": "Agentic Eval Harnesses, Code Review Automation & Cost/Quality Governance",
+          "track": "20-agentic-coding",
+          "level": "L4",
+          "language": "python",
+          "status": "published",
+          "estimated_minutes": 105,
+          "prerequisites": [
+            "20-04",
+            "20-05",
+            "09-06"
+          ],
+          "readme_path": "curriculum/20-agentic-coding/06-agentic-evals-review-governance/README.md",
+          "summary": "Build a multi-trial agent evaluation harness with pass@k and pass^k reliability metrics, a diff-scoped code-review auditor, and a budget-aware planner/executor model router.",
+          "learning_objectives": [
+            "Compute pass@1, unbiased combinatorial pass@k, pass^k consistency, and cost/latency regression deltas",
+            "Audit agent-generated PR diffs for weakened tests, hallucinated imports, secret leaks, and scope violations",
+            "Route planning vs. execution tasks across light/standard/frontier model tiers under strict cost caps"
+          ],
+          "deliverable": "Implement an agent evaluation benchmark harness, automated PR diff auditor, and budget-aware model router in pure Python."
+        }
+      ]
     }
   ]
 }

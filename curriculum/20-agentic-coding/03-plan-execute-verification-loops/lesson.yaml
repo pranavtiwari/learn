@@ -1,0 +1,11 @@
+id: 20-03
+slug: plan-execute-verification-loops
+title: "Plan-Execute Workflows, Spec-Driven Loops & Automated Verification Gates"
+track: 20-agentic-coding
+level: L2
+order: 192
+language: python
+estimated_minutes: 75
+prerequisites: [20-01, 00-02]
+tags: [agentic-coding, plan-execute, verification-gate, spec-driven, thrashing, state-machine]
+summary: "Build a phase-gated Plan/Execute state machine, scope-drift and verification-gate enforcement, and thrashing detection with structured plan handback."

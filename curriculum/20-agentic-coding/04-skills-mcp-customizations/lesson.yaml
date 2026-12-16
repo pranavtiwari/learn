@@ -1,0 +1,11 @@
+id: 20-04
+slug: skills-mcp-customizations
+title: "Skills, MCP Tools & Reusable Agent Customizations"
+track: 20-agentic-coding
+level: L3
+order: 193
+language: python
+estimated_minutes: 90
+prerequisites: [20-02, 20-03]
+tags: [agentic-coding, skills, mcp, hooks, progressive-disclosure, customizations]
+summary: "Build a progressive-disclosure SKILL.md parser with scope priority resolution, a lazy-loaded MCP tool registry, and an ordered pre/post guardrail hook pipeline."

@@ -32,19 +32,20 @@ summary: "One-line summary shown in PATH_BY_LEVEL.md and `./learn info`."
 
 ## Verification Checklist Before Opening a PR
 
-1. Run `./learn sync-indexes` to regenerate `PATH_SEQUENTIAL.md`, `PATH_BY_LEVEL.md`, and `tracks/*.md`.
-2. Verify the reference solution passes 100% of tests:
+1. Audit the lesson `README.md` against Section 4 of [guides/lesson-authoring-guidelines.md](guides/lesson-authoring-guidelines.md) (self-contained first-principles depth, ASCII diagrams, worked trace, `### Failure Modes & Edge Cases`, and complete API/error contracts matching `tests/`).
+2. Run `./learn sync-indexes` to regenerate `PATH_SEQUENTIAL.md`, `PATH_BY_LEVEL.md`, and `tracks/*.md`.
+3. Verify the reference solution passes 100% of tests:
    ```bash
    ./learn test <lesson-id> --solution
    ```
-3. Verify the starter code fails cleanly (no syntax errors, clear `TODO` failures):
+4. Verify the starter code fails cleanly (no syntax errors, clear `TODO` failures):
    ```bash
    ./learn start <lesson-id> --force
    ./learn test <lesson-id>
    ```
-4. Update `curriculum/lesson_plan.json` (`"status": "published"` and `"readme_path"`), regenerate `ROADMAP.md`, and validate the plan:
+5. Update `curriculum/lesson_plan.json` (`"status": "published"` and `"readme_path"`), regenerate `ROADMAP.md`, and validate the plan:
    ```bash
    python3 tools/sync_github_backlog.py --sync-roadmap
    python3 tools/sync_github_backlog.py --dry-run
    ```
-5. Reference `Closes #<issue-number>` in your commit/PR if closing a backlog issue.
+6. Reference `Closes #<issue-number>` in your commit/PR if closing a backlog issue.

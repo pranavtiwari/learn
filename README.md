@@ -41,7 +41,7 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 
 ## The Book (One Page Per Module)
 
-**[📖 BOOK.md](BOOK.md)** — a book-style tour of all 20 modules: what each module teaches, what you'll be able to do, every lesson in order, and what you'll build. Start there for the big picture, then follow the lesson links.
+**[📖 BOOK.md](BOOK.md)** — a book-style tour of all 21 modules: what each module teaches, what you'll be able to do, every lesson in order, and what you'll build. Start there for the big picture, then follow the lesson links.
 
 ## Four Ways to Follow This Repo
 
@@ -76,6 +76,7 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 | `17` | Compression & Information Theory | Python | [tracks/17-compression-info-theory.md](tracks/17-compression-info-theory.md) |
 | `18` | Production Observability, APM & Ops Tooling | Python | [tracks/18-production-observability.md](tracks/18-production-observability.md) |
 | `19` | User Experience, HCI & Developer Experience | Python | [tracks/19-ux-hci.md](tracks/19-ux-hci.md) |
+| `20` | Coding with AI Agents & Agentic Workflows | Python | [tracks/20-agentic-coding.md](tracks/20-agentic-coding.md) |
 
 ---
 

@@ -19,8 +19,9 @@ This repository is a self-paced, first-principles software engineering curriculu
    - **Rust lessons:** Identical `Cargo.toml` + `src/` in `starter/` and `solution/`, integration tests in `tests/*.rs`. If adding the first Rust lesson, also add Rust setup to `.github/workflows/evaluate.yml`.
    - **`hints.md`:** Exactly three `## Level N — ...` headings and no other `##` headings (`./learn hint` splits on `(?m)^##\s+`).
 4. **Starter vs. solution discipline:** `starter/` must compile/import cleanly and fail tests cleanly with `TODO` errors (`NotImplementedError` / `errors.New` / `todo!()`). `solution/` must pass 100% of `tests/`.
-5. **Deterministic, hermetic tests:** Seed PRNGs, use temp dirs and `127.0.0.1:0`, avoid network calls, and test public API contracts + invariants.
-6. **Never commit workspace artifacts:** Keep `work/` and `.learn-progress.json` untracked.
+5. **Detailed, self-contained lesson `README.md`s:** Every lesson `README.md` must teach from first principles so a learner can pass 100% of `tests/` from `README.md` + `starter/` alone (never require reading `tests/` or `solution/`). Include: real-world motivation, complete formulas/wire formats with variable intuition, 1–2+ ASCII diagrams, a concrete worked step-by-step trace, complexity/trade-offs, a `### Failure Modes & Edge Cases` subsection, complete API/error contracts, and annotated further reading. Target **~120–180 lines (`L1`–`L2`)** or **~150–250+ lines (`L3`–`L4`)**; never ship thin `< 100`-line skeleton READMEs (match [06-05](curriculum/06-distributed-systems/05-raft-consensus/README.md) and [09-03](curriculum/09-ai-systems/03-transformer-block/README.md)).
+6. **Deterministic, hermetic tests:** Seed PRNGs, use temp dirs and `127.0.0.1:0`, avoid network calls, and test public API contracts + invariants.
+7. **Never commit workspace artifacts:** Keep `work/` and `.learn-progress.json` untracked.
 
 ## End-to-End Authoring Workflow
 

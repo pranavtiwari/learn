@@ -71,53 +71,95 @@ summary: "Build a sorted Log-Structured Merge-Tree engine with a skiplist memtab
 
 ---
 
-## 4. `README.md` Pedagogy & Structure Standard
+## 4. Lesson `README.md` Pedagogy, Depth & Self-Containment Standard
 
-Keep `README.md` concise (~60–120 lines), practical, and grounded in first principles—no filler. Follow the standard 4-section structure used by existing lessons:
+Every lesson `README.md` (`curriculum/<track-id>/<nn>-<slug>/README.md`) is the **primary first-principles textbook** for that unit—never a terse exercise prompt or outline.
 
-```markdown
+### The Self-Containment Rule (Golden Test)
+A learner must be able to understand the domain from first principles **and** pass 100% of `tests/` using **only** `README.md` and `starter/`—without ever reading `tests/` or `solution/`.
+- Every formula, binary/wire/on-disk layout, state-machine transition, tie-breaking rule, validation rule, and error/exception contract asserted by `tests/` **must** be explicitly documented in `README.md`.
+- If a test expects a specific behavior (e.g., big-endian `uint32` framing, truncating torn tails, `ValueError` on `eps < 0`, returning `(0, 0, false)` when not Leader), state it unambiguously in `README.md`.
+
+### Target Depth by Difficulty Tier
+- **`L1`–`L2` lessons:** typically **120–180 lines**
+- **`L3`–`L4` lessons:** typically **150–250+ lines**
+- **No skeleton READMEs:** Do **not** ship thin `< 100`-line READMEs, bullet-only summaries without intuition, undefined equations, or specs that defer details to `tests/` or `starter/`. Every paragraph must carry real technical substance (a mechanism, invariant, trade-off, or contract)—never generic fluff.
+
+### Reference Quality Benchmarks
+Match the depth, clarity, diagrams, edge-case rigor, and API precision of these flagship lessons:
+- [Lesson 06-05: Raft Consensus (`go`, L4)](../curriculum/06-distributed-systems/05-raft-consensus/README.md)
+- [Lesson 09-03: Multi-Head Causal Self-Attention & Transformer Block (`python`, L3)](../curriculum/09-ai-systems/03-transformer-block/README.md)
+
+### Mandatory Sections & Template
+
+````markdown
 # Lesson <ID>: <Title>
 
 **Track:** `<track-id>` | **Difficulty:** <L1 (Foundations) | L2 (Builder) | L3 (Systems Engineer) | L4 (Staff / Principal)> | **Language:** <Python | Go | Rust> | **Est. Time:** <N> min
 
-> Reference: *(optional)* Link relevant files in `../../../guides/` or `../../../papers/`.
+**Paired Paper:** *(if listed in `PATH_PAPERS.md`)* [*<Paper Title>*](../../../papers/<paper>.md) (<Authors, Venue Year>)
+> Reference: *(optional)* Link relevant field guides in `../../../guides/` (e.g., `latency-numbers.md`, `crypto-decision-table.md`).
 
 ---
 
 ## 1. Why This Matters
-- Connect the mechanism to real production systems (e.g., PostgreSQL, RocksDB, Raft, SwissTable, GPT).
-- Explain the core hardware, algorithmic, or failure-mode constraint motivating the design.
+Write 2–3 focused paragraphs grounded in reality:
+- Name real production systems that rely on this mechanism (e.g., `etcd`, RocksDB, PostgreSQL, SwissTable, GPT/vLLM).
+- Explain the underlying hardware, network, numerical, or security constraint (e.g., cache-line misses, torn writes, padding oracles, softmax overflow, tail amplification).
+- Show concretely how naive approaches fail in production and what invariants this lesson establishes.
 
 ---
 
 ## 2. Core Mental Model
-- Explain invariants, wire/on-disk formats, or state transitions clearly.
-- Include at least one clean ASCII diagram (`text` fenced block) for layouts, byte formats, or state shifts.
-- State edge cases and failure modes explicitly so the spec is unambiguous.
+
+Break the explanation into clear `###` subsections that build from first principles:
+
+### <Core Mechanism / Format / Mathematical Formulation>
+- Build the design step-by-step from primitives.
+- For equations (LaTeX), define **every** variable and explain the *intuition* behind each term (e.g., why scale by $1/\sqrt{d_k}$, why compare `LastLogTerm` before `LastLogIndex`).
+- For wire/on-disk formats, specify exact byte offsets, widths, endianness, checksum coverage, and sentinel values.
+- Include **1–2+ clean ASCII diagrams** (`text` fenced blocks) illustrating memory/packet layouts, state transitions, or dataflow pipelines.
+
+### Worked Example / Step-by-Step Trace
+- Walk through a concrete, small numerical, byte-level, or multi-step state trace showing initial state -> intermediate steps -> final output so the learner can verify understanding by hand before coding.
+
+### Complexity & Design Trade-offs
+- State time and space complexity clearly.
+- Contrast with alternative designs ("Why X over Y", e.g., Robin Hood probing vs. separate chaining, Pre-LN vs. Post-LN, backward-shift deletion vs. tombstones) and note when *not* to use this design.
+
+### Failure Modes & Edge Cases
+- Explicitly enumerate every subtle trap, boundary input, tie-breaker, overflow/underflow hazard, concurrency race, and invalid-input behavior verified by `tests/` (e.g., empty inputs, `None` values, wraparound, duplicate messages, slice aliasing, `eps == 0`).
 
 ---
 
 ## 3. Hands-On Exercise
 
 Start your workspace:
-\`\`\`bash
+```bash
 ./learn start <id>
-\`\`\`
+```
 
-Open `work/<id>/<entry_file>` and implement:
-1. Exact function/method/type signatures and behavioral contracts.
-2. Error conditions, edge cases, and concurrency/durability guarantees.
+Open `work/<id>/<entry_file>` (and state any provided starter helpers or constants so the learner knows what is already built). Implement:
+1. **`<Type / Function / Method Signature>`** — complete contract: parameter meanings, return value(s), invariants, mutability/concurrency rules, and exact error/exception behavior.
+2. *(Repeat for every public symbol tested by `tests/`.)*
 
-Run the automated test suite:
-\`\`\`bash
+Run the automated test suite *(and benchmarks if provided)*:
+```bash
 ./learn test <id>
-\`\`\`
+./learn bench <id>
+```
 
 ---
 
 ## 4. Further Reading
-- 2–4 primary sources (classic papers, RFCs, textbooks, or engineering talks; cross-link `../../../papers/*.md` when available).
-```
+- 3–5 curated references (link local `../../../papers/*.md` and `../../../guides/*.md` first, plus primary papers, RFCs, or authoritative chapters), each with a 1-line note explaining what the reader gains from it.
+````
+
+### Anti-Patterns to Avoid
+- **Thin or bullet-only `## 2. Core Mental Model`:** Listing buzzwords instead of deriving *how* and *why* the mechanism works.
+- **Unexplained formulas or magic constants:** Writing an equation or bitmask without explaining where every constant comes from and what breaks if it is wrong.
+- **Underspecified contracts:** Leaving tie-breakers, return shapes, error types, or edge-case behavior (`None`, empty input, wraparound) implicit so learners must guess from `tests/`.
+- **Missing worked trace:** Jumping straight from abstract theory to function signatures without a concrete example to trace by hand.
 
 ---
 
@@ -202,30 +244,33 @@ Tests in `tests/` are the grading contract for learners and CI:
 
 When completing a lesson for issue `#<N>` (`[<id>] <title>`):
 
-1. Update `curriculum/lesson_plan.json`:
+1. **Lesson `README.md` Self-Containment & Depth Audit:**
+   - Cross-check every test in `tests/` against `README.md`: confirm every formula, wire/on-disk format, tie-breaker, edge case, and error condition asserted in `tests/` is explicitly documented in `README.md`.
+   - Confirm `README.md` meets tier depth expectations (~120–180 lines for `L1`–`L2`, ~150–250+ lines for `L3`–`L4`), includes real-world motivation, 1–2+ ASCII diagrams, a worked step-by-step trace, complexity/trade-offs, a `### Failure Modes & Edge Cases` subsection, complete API/error contracts, and annotated further reading.
+2. Update `curriculum/lesson_plan.json`:
    - Set the unit's `"status"` to `"published"`.
    - Set `"readme_path"` to `"curriculum/<track-id>/<nn>-<slug>/README.md"`.
    - Ensure metadata (`slug`, `title`, `level`, `language`, `estimated_minutes`, `prerequisites`, `summary`) matches `lesson.yaml` exactly.
-2. Regenerate all navigation docs and validate the plan:
+3. Regenerate all navigation docs and validate the plan:
    ```bash
    ./learn sync-indexes
    python3 tools/sync_github_backlog.py --sync-roadmap
    python3 tools/sync_github_backlog.py --dry-run
    ```
-3. Verify progressive hints work at every level:
+4. Verify progressive hints work at every level:
    ```bash
    ./learn hint <id> --level 1
    ./learn hint <id> --level 2
    ./learn hint <id> --level 3
    ```
-4. Verify the reference solution passes 100% of tests (and benchmarks, if present):
+5. Verify the reference solution passes 100% of tests (and benchmarks, if present):
    ```bash
    ./learn test <id> --solution
    ./learn test --all --solution
    ```
-5. Verify the starter code compiles/imports cleanly and fails tests cleanly with `TODO` errors (no syntax errors):
+6. Verify the starter code compiles/imports cleanly and fails tests cleanly with `TODO` errors (no syntax errors):
    ```bash
    ./learn start <id> --force
    ./learn test <id>
    ```
-6. Ensure `work/` and `.learn-progress.json` are not staged (`git status`), and reference `Closes #<N>` in the commit/PR so the backlog issue closes automatically on merge.
+7. Ensure `work/` and `.learn-progress.json` are not staged (`git status`), and reference `Closes #<N>` in the commit/PR so the backlog issue closes automatically on merge.
