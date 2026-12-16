@@ -1,0 +1,11 @@
+id: 16-04
+slug: distributed-job-scheduler-dag
+title: "Distributed Job Scheduler & Workflow Orchestrator (Leases, DAGs & Dead-Letter Queues)"
+track: 16-system-design-capstones
+level: L3
+order: 32
+language: go
+estimated_minutes: 105
+prerequisites: [01-04, 06-01]
+tags: [scheduler, dag, workflows, leases, fencing-tokens, dlq, distributed-systems]
+summary: "Build a fault-tolerant workflow orchestrator supporting DAG dependencies, worker leases with fencing tokens, retries, and dead-letter queues."

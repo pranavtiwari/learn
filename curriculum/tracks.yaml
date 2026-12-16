@@ -71,3 +71,7 @@ tracks:
     name: "Compression & Information Theory"
     language: python
     description: "Entropy, Huffman prefix codes, LZ77 sliding windows, and mini-LZ4/Deflate compression."
+  - id: 18-production-observability
+    name: "Production Observability, APM & Ops Tooling"
+    language: python
+    description: "Prometheus/PromQL, Grafana RED/USE dashboards, SLO burn-rate alerting, OpenTelemetry APM (New Relic/Jaeger), Loki logs, Sentry error tracking, continuous profiling, and feature flags."

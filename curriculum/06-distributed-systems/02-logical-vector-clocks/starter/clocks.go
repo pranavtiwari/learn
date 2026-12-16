@@ -127,8 +127,9 @@ func NewCausalStore() *CausalStore {
 
 // Put writes value for key at nodeID using the caller's causal context (may be nil).
 // It advances the clock for nodeID, prunes existing siblings causally dominated
-// by (Before or Equal to) the new clock, retains concurrent/newer siblings, and
-// returns a copy of the newly created vector clock.
+// by (Before or Equal to) the new clock, preserves the antichain (ignoring the
+// write if an existing version is After the new clock), and returns a copy of
+// the newly created vector clock.
 func (s *CausalStore) Put(key, value, nodeID string, context *VectorClock) *VectorClock {
 	// TODO: implement
 	return NewVectorClock()

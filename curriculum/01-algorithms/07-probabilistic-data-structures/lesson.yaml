@@ -1,0 +1,11 @@
+id: 01-07
+slug: probabilistic-data-structures
+title: "Probabilistic Data Structures: Bloom Filter, CMS & HLL"
+track: 01-algorithms
+level: L3
+order: 20
+language: python
+estimated_minutes: 90
+prerequisites: [01-02]
+tags: [algorithms, probabilistic, bloom-filter, count-min-sketch, hyperloglog, streaming]
+summary: "Trade exactness for sub-linear memory with Bloom filters, Count-Min Sketch frequency estimators, and HyperLogLog cardinality counters."

@@ -23,6 +23,19 @@ Instead of spawning timers and network sockets inside the algorithm, each `Node`
 
 Outbound RPCs accumulate in an internal outbox retrieved via `DrainMessages()`.
 
+```text
+  election timeout             receives majority votes
+  ┌──────────────┐            ┌───────────────────────┐
+  ▼              │            ▼                       │
+Follower ──► Candidate ──► Leader ──► Propose/Tick() ──► AppendEntries(prevIdx, prevTerm, entries, leaderCommit)
+  ▲              │            │                              │
+  └──────────────┴────────────┘                              ▼
+       discovers higher term                  replicated to majority & Log[N].Term == CurrentTerm
+                                                             │
+                                                             ▼
+                                                       CommitIndex = N
+```
+
 ### Three Safety Pillars (Figure 2 & Figure 8)
 1. **Election Safety & Term Fencing:**
    - Any message with `msg.Term > CurrentTerm` immediately demotes the node to `Follower`, updates `CurrentTerm = msg.Term`, and clears `VotedFor = -1` and `LeaderID = -1`.

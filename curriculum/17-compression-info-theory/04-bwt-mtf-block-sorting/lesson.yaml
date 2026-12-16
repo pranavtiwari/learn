@@ -1,0 +1,11 @@
+id: 17-04
+slug: bwt-mtf-block-sorting
+title: "Burrows-Wheeler Transform (BWT), Move-to-Front & Block Sorting (Mini bzip2)"
+track: 17-compression-info-theory
+level: L3
+order: 32
+language: python
+estimated_minutes: 90
+prerequisites: [17-01]
+tags: [compression, bwt, mtf, bzip2, block-sorting, lf-mapping]
+summary: "Cluster identical contexts reversibly via the Burrows-Wheeler Transform, Move-to-Front coding, and zero-run-length + Huffman compression."

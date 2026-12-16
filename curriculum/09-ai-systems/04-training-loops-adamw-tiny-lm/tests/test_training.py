@@ -71,6 +71,8 @@ class TestCrossEntropy(unittest.TestCase):
         with self.assertRaises(ValueError):
             softmax_cross_entropy([[1.0, 2.0]], [-1])
         with self.assertRaises(ValueError):
+            softmax_cross_entropy([[1.0, 2.0]], [True])  # type: ignore[list-item]
+        with self.assertRaises(ValueError):
             softmax_cross_entropy([[1.0], [1.0, 2.0]], [0, 1])  # ragged
         with self.assertRaises(ValueError):
             softmax_cross_entropy([[]], [0])
@@ -104,6 +106,11 @@ class TestClipGradNorm(unittest.TestCase):
             clip_grad_norm([1.0], 0.0)
         with self.assertRaises(ValueError):
             clip_grad_norm([1.0], -1.0)
+
+    def test_large_grad_no_overflow(self):
+        clipped, norm = clip_grad_norm([1e200], 1.0)
+        self.assertEqual(norm, 1e200)
+        self.assertAlmostEqual(clipped[0], 1.0, places=12)
 
 
 class TestCosineSchedule(unittest.TestCase):
@@ -202,6 +209,32 @@ class TestAdamW(unittest.TestCase):
         with self.assertRaises(ValueError):
             opt.step([1.0], [0.1])  # state sized for 2
 
+    def test_empty_params_repeated_steps(self):
+        opt = AdamW()
+        opt.step([], [])
+        opt.step([], [])
+        self.assertEqual(opt.t, 2)
+        with self.assertRaises(ValueError):
+            opt.step([1.0], [0.1])  # state already initialized for 0 params
+
+    def test_invalid_load_state_dict(self):
+        opt = AdamW()
+        base = opt.state_dict()
+        for bad_patch in (
+            {"lr": -1.0},
+            {"betas": [0.9]},
+            {"betas": [1.0, 0.999]},
+            {"betas": [0.9, -0.1]},
+            {"eps": 0.0},
+            {"weight_decay": -0.01},
+            {"t": -1},
+            {"t": True},
+            {"m": [0.0], "v": []},
+        ):
+            bad = dict(base, **bad_patch)
+            with self.assertRaises(ValueError):
+                opt.load_state_dict(bad)
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             AdamW(lr=-0.1)
@@ -261,6 +294,8 @@ class TestTinyLM(unittest.TestCase):
             self.model.logits([0, 1, 2, 8])       # token out of range
         with self.assertRaises(ValueError):
             self.model.logits([0, 1, 2, -1])
+        with self.assertRaises(ValueError):
+            self.model.logits([0, 1, 2, True])  # type: ignore[list-item]
 
     def test_deterministic_init(self):
         a = TinyLM(8, d_model=4, context_len=4, seed=42)
@@ -276,6 +311,8 @@ class TestTinyLM(unittest.TestCase):
             self.model.loss_and_grads([[0, 1, 2, 3]], [])
         with self.assertRaises(ValueError):
             self.model.loss_and_grads([[0, 1, 2, 3]], [8])
+        with self.assertRaises(ValueError):
+            self.model.loss_and_grads([[0, 1, 2, 3]], [False])  # type: ignore[list-item]
 
     def test_loss_matches_softmax_cross_entropy_of_logits(self):
         contexts = [[0, 1, 2, 3], [4, 4, 5, 6]]
@@ -291,8 +328,8 @@ class TestTinyLM(unittest.TestCase):
         _, grads = self.model.loss_and_grads(contexts, targets)
         params = self.model.get_params()
         self.assertEqual(len(grads), len(params))
-        # Sample indices across all three blocks (E, W, b), incl. repeats.
-        indices = [0, 1, 5, 20, 31, 32, 40, 63, 64, 65, 71]
+        # Sample indices across all three blocks (E, W, b), incl. repeats (E[3] at 12..15).
+        indices = [0, 1, 5, 12, 13, 14, 15, 20, 31, 32, 40, 63, 64, 65, 71]
         eps = 1e-5
         for idx in indices:
             if idx >= len(params):
@@ -371,6 +408,27 @@ class TestTrainerAndOverfit(unittest.TestCase):
         self.assertEqual(len(history), 40)
         self.assertLess(history[-1], 0.5 * history[0])
         self.assertLess(history[-1], 0.2)
+
+    def test_uneven_batch_weighted_epoch_loss(self):
+        data = [([0, 1, 2, 3], 4), ([1, 2, 3, 4], 5), ([2, 3, 4, 5], 6), ([3, 4, 5, 6], 7), ([4, 5, 6, 7], 0)]
+        # Compute exact expected loss on the two batches (4 items + 1 item) using a reference trainer
+        m_ref = TinyLM(8, d_model=4, context_len=4, seed=2)
+        t_ref = Trainer(m_ref, AdamW(lr=0.05), CosineSchedule(0.05, 0.001, 1, 10))
+        import random as _random
+        shuffled = list(data)
+        _random.Random(99).shuffle(shuffled)
+        b1 = shuffled[:4]
+        b2 = shuffled[4:]
+        l1 = t_ref.train_step([c for c, _ in b1], [y for _, y in b1], step=0)
+        l2 = t_ref.train_step([c for c, _ in b2], [y for _, y in b2], step=1)
+        expected_weighted = (4 * l1 + 1 * l2) / 5.0
+        unweighted = (l1 + l2) / 2.0
+        self.assertNotAlmostEqual(expected_weighted, unweighted, places=6)
+
+        m = TinyLM(8, d_model=4, context_len=4, seed=2)
+        trainer = Trainer(m, AdamW(lr=0.05), CosineSchedule(0.05, 0.001, 1, 10))
+        history = trainer.train(data, epochs=1, batch_size=4, seed=99)
+        self.assertAlmostEqual(history[0], expected_weighted, places=12)
 
 
 class TestCheckpoint(unittest.TestCase):

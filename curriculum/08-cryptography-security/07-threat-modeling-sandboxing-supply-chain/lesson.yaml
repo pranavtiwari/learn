@@ -1,0 +1,11 @@
+id: 08-07
+slug: threat-modeling-sandboxing-supply-chain
+title: "Threat Modeling (STRIDE), Sandboxing & Supply Chain Security"
+track: 08-cryptography-security
+level: L3
+order: 10
+language: python
+estimated_minutes: 75
+prerequisites: [08-03]
+tags: [cryptography, security, stride, sandboxing, capabilities, supply-chain, slsa, provenance]
+summary: "Build capability-based execution sandboxes, signed SBOM/SLSA provenance verifiers, and automated STRIDE policy checkers."

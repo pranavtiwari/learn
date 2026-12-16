@@ -1,0 +1,11 @@
+id: 17-05
+slug: columnar-delta-gorilla-codecs
+title: "Specialized Columnar & Delta Codecs (Varint, ZigZag, Gorilla Float & Frame-of-Reference)"
+track: 17-compression-info-theory
+level: L3
+order: 33
+language: python
+estimated_minutes: 75
+prerequisites: [17-01, 14-01]
+tags: [compression, varint, zigzag, delta-encoding, gorilla, frame-of-reference, time-series]
+summary: "Implement integer and time-series codecs used in ClickHouse, Parquet, and Prometheus—Delta-of-Delta, Frame-of-Reference bit-packing, and Gorilla XOR floats."

@@ -1,0 +1,11 @@
+id: 08-08
+slug: privacy-engineering-dp
+title: "Privacy Engineering: PII Redaction & Differential Privacy (ε-DP)"
+track: 08-cryptography-security
+level: L3
+order: 10
+language: python
+estimated_minutes: 75
+prerequisites: [08-01]
+tags: [privacy, pii, redaction, k-anonymity, differential-privacy, laplace]
+summary: "Protect sensitive datasets via deterministic PII tokenization, k-anonymity checks, and ε-differentially private Laplace/Gaussian mechanisms."

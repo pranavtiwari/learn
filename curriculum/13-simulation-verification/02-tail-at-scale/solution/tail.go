@@ -81,10 +81,13 @@ func (b *HedgeBudget) RecordRequest() {
 func (b *HedgeBudget) TryAcquire() bool {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	if b.tokens < 1.0 {
+	if b.tokens+1e-12 < 1.0 {
 		return false
 	}
 	b.tokens -= 1.0
+	if b.tokens < 0 {
+		b.tokens = 0
+	}
 	return true
 }
 
@@ -272,9 +275,8 @@ func (c *HedgedClient) Do(ctx context.Context, fn BackendFunc) (string, error) {
 			}
 			lastErr = res.err
 			// Fast-failover: immediately try next replica if budget/hedges remain.
-			if tryLaunchHedge() {
-				resetTimer()
-			}
+			tryLaunchHedge()
+			resetTimer()
 		case <-timerCh:
 			timerCh = nil
 			if tryLaunchHedge() {

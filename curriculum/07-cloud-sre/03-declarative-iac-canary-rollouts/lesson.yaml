@@ -1,0 +1,11 @@
+id: 07-03
+slug: declarative-iac-canary-rollouts
+title: "Declarative IaC Diff/Apply & Canary Rollouts"
+track: 07-cloud-sre
+level: L3
+order: 28
+language: go
+estimated_minutes: 90
+prerequisites: [07-02, 01-04]
+tags: [cloud, sre, iac, terraform, canary, dag, state-locking]
+summary: "Build a Terraform-style state-graph planner/applier with drift detection and an automated progressive canary controller."

@@ -351,6 +351,26 @@ func TestExecuteWithOutboxCommitAndAbort(t *testing.T) {
 	}
 }
 
+func TestExecuteWithOutboxPreservesEventOnMidCommitFailure(t *testing.T) {
+	parts, _, b := twoParts()
+	b.FailNextCommit()
+	c := NewCoordinator()
+	o := NewOutbox()
+	ev := OutboxEvent{ID: "ev-mid", Topic: "orders", Payload: []byte(`{"id":2}`)}
+	err := c.ExecuteWithOutbox("tx-mid", parts, ops("k", "v"), o, ev)
+	if err == nil || errors.Is(err, ErrAborted) {
+		t.Fatalf("expected post-decision commit error, got %v", err)
+	}
+	// Commit decision is durable in the coordinator log, so outbox event must NOT be lost.
+	if o.Len() != 1 || len(o.Pending()) != 1 {
+		t.Fatalf("outbox Len/Pending = %d/%d, want 1/1 after commit decision", o.Len(), len(o.Pending()))
+	}
+	rep := Recover(c.LogCopy(), parts)
+	if rep.Actions != 1 || b.Status("tx-mid") != StateCommitted {
+		t.Fatalf("recovery failed to finish commit: rep=%+v status=%v", rep, b.Status("tx-mid"))
+	}
+}
+
 func TestSagaSuccessOrder(t *testing.T) {
 	var order []string
 	step := func(name string) SagaStep {
@@ -374,6 +394,7 @@ func TestSagaSuccessOrder(t *testing.T) {
 func TestSagaFailureCompensatesReverseAndCollectsErrors(t *testing.T) {
 	var order []string
 	compErr := errors.New("compensation boom")
+	stepErr := errors.New("step c failed")
 	steps := []SagaStep{
 		{Name: "a",
 			Action:     func() error { order = append(order, "do:a"); return nil },
@@ -382,12 +403,15 @@ func TestSagaFailureCompensatesReverseAndCollectsErrors(t *testing.T) {
 			Action:     func() error { order = append(order, "do:b"); return nil },
 			Compensate: func() error { order = append(order, "undo:b"); return nil }},
 		{Name: "c",
-			Action:     func() error { order = append(order, "do:c"); return errors.New("step c failed") },
+			Action:     func() error { order = append(order, "do:c"); return stepErr },
 			Compensate: func() error { order = append(order, "undo:c"); return nil }},
 	}
 	err := RunSaga(steps)
 	if err == nil {
 		t.Fatal("RunSaga: want SagaError")
+	}
+	if !errors.Is(err, stepErr) {
+		t.Fatalf("errors.Is(err, stepErr) = false (SagaError should implement Unwrap)")
 	}
 	var se *SagaError
 	if !errors.As(err, &se) {

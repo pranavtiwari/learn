@@ -1,0 +1,11 @@
+id: 05-04
+slug: disk-backed-bplustree
+title: "Disk-Backed B+Tree Index"
+track: 05-storage-systems
+level: L3
+order: 22
+language: go
+estimated_minutes: 120
+prerequisites: [05-01]
+tags: [storage, databases, bplustree, buffer-pool, pages, indexing]
+summary: "Implement a fixed-size slotted-page B+Tree with a buffer pool manager, node splits/merges, and sibling leaf range scans."

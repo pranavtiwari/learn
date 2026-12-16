@@ -1,0 +1,11 @@
+id: 15-01
+slug: crdts-from-scratch
+title: "CRDTs from Scratch (G-Counter, LWW-Element-Set & Collaborative State)"
+track: 15-frontend-crdts
+level: L3
+order: 33
+language: python
+estimated_minutes: 75
+prerequisites: [06-02]
+tags: [crdt, distributed-systems, eventual-consistency, semilattice, collaboration]
+summary: "Build convergent state-based CRDTs (G-Counter, PN-Counter, LWW-Element-Set, OR-Set) satisfying commutativity, associativity, and idempotency."

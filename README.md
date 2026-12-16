@@ -39,6 +39,10 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 
 ---
 
+## The Book (One Page Per Module)
+
+**[📖 BOOK.md](BOOK.md)** — a book-style tour of all 19 modules: what each module teaches, what you'll be able to do, every lesson in order, and what you'll build. Start there for the big picture, then follow the lesson links.
+
 ## Four Ways to Follow This Repo
 
 1. **Sequential Path** → [PATH_SEQUENTIAL.md](PATH_SEQUENTIAL.md)  
@@ -70,6 +74,7 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 | `15` | Browser Internals, Reactive UI & Local-First CRDTs | Python | [tracks/15-frontend-crdts.md](tracks/15-frontend-crdts.md) |
 | `16` | Large-Scale System Design, APIs & Capstones | Go | [tracks/16-system-design-capstones.md](tracks/16-system-design-capstones.md) |
 | `17` | Compression & Information Theory | Python | [tracks/17-compression-info-theory.md](tracks/17-compression-info-theory.md) |
+| `18` | Production Observability, APM & Ops Tooling | Python | [tracks/18-production-observability.md](tracks/18-production-observability.md) |
 
 ---
 
@@ -80,7 +85,7 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 - **Performance Benchmarks (`./learn bench`)**  
   Measure throughput, latency, and allocations on your implementations (`./learn bench 01-02`, `./learn bench 06-03`).
 - **Quick-Reference Field Guides** → [`guides/`](guides/)  
-  [Jeff Dean's Latency Numbers](guides/latency-numbers.md), [Debugging Playbook](guides/debugging-playbook.md), and [Crypto Decision Table](guides/crypto-decision-table.md).
+  [Jeff Dean's Latency Numbers](guides/latency-numbers.md), [Debugging Playbook](guides/debugging-playbook.md), [Crypto Decision Table](guides/crypto-decision-table.md), and [Observability Stack Guide](guides/observability-stack.md).
 - **Annotated Classic Papers (30 Papers)** → [PATH_PAPERS.md](PATH_PAPERS.md) / [`papers/`](papers/)  
   1-page engineer's distillations of 30 landmark systems, security, storage, and AI papers paired with hands-on lessons.
 - **RFC & Design Critique Drills** → [`rfcs/`](rfcs/)  

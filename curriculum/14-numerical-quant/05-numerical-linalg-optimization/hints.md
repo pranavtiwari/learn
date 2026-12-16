@@ -29,10 +29,10 @@ After `Q, R = qr_decompose(A)`, the least-squares solution is `x = R^-1 (Q^T b)`
 ## Level 3 — SVD from $AA^T$, Power Iteration & Optimizer Pitfalls
 
 ### SVD-derived quantities
-`singular_values`: eigendecompose the Gram matrix `A @ A^T` with your Jacobi solver, take `sqrt(max(0, λ))` (eigenvalues can be tiny negatives from rounding). `svd_low_rank`: the eigenvectors $u_i$ are columns of the Jacobi `V`; set $v_i = A^T u_i / \sigma_i$ (skip $\sigma_i \le 10^{-12}$) and accumulate $\sigma_i \cdot \mathrm{outer}(u_i, v_i)$; clamp `k` to `min(m, n)`, but reject `k < 1` *before* clamping.
+`singular_values`: eigendecompose the smaller Gram matrix (`A @ A^T` if `m <= n` else `A^T @ A`) with your Jacobi solver, take `sqrt(max(0, λ))` (eigenvalues can be tiny negatives from rounding). `svd_low_rank`: the eigenvectors $u_i$ are columns of the Jacobi `V` of `A @ A^T`; set $v_i = A^T u_i / \sigma_i$ (skip $\sigma_i \le 10^{-12}$) and accumulate $\sigma_i \cdot \mathrm{outer}(u_i, v_i)$; clamp `k` to `min(m, n)`, but reject `k < 1` *before* clamping.
 
 ### Power iteration
-Start `x = ones/sqrt(n)` (deterministic — no RNG). Each step: `y = A x`, `λ = x·y` (Rayleigh quotient, valid since `x` is unit), residual `||y − λx||`; if `< tol` stop, else `x = y/||y||`. Finally flip the sign of `x` if its largest-|component| entry is negative.
+Start `x` as normalized `[1, 2, ..., n]` (deterministic — no RNG, and avoids orthogonal traps on constant-row-sum matrices). Each step: `y = A x`, `λ = x·y` (Rayleigh quotient, valid since `x` is unit), residual `||y − λx||`; if `< tol` stop, else `x = y/||y||`. Finally flip the sign of `x` if its largest-|component| entry is negative.
 
 ### Optimizers
 Share one Armijo helper: try `α = 1, 0.5, 0.25, …` (≤40 halvings), accept when `f(x+αd) <= f(x) + 1e-4 * α * (g·d)`. Pitfalls:

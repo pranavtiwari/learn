@@ -80,6 +80,7 @@ class AdamW:
         self.m: list[float] = []
         self.v: list[float] = []
         self.t: int = 0
+        self._initialized: bool = False
 
     def step(
         self,

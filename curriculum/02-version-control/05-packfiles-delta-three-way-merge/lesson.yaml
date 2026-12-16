@@ -1,0 +1,11 @@
+id: 02-05
+slug: packfiles-delta-three-way-merge
+title: "Packfiles, Delta Compression & Three-Way Merge Engine"
+track: 02-version-control
+level: L3
+order: 34
+language: python
+estimated_minutes: 90
+prerequisites: [02-01, 01-05]
+tags: [git, packfile, delta-encoding, three-way-merge, idx-fanout, diff]
+summary: "Implement Git-style delta encoding, packfile indexing, and a conflict-annotating three-way merge engine."

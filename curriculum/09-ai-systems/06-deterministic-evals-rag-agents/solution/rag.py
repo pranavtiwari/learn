@@ -107,6 +107,8 @@ def embed_text(text: str, dim: int = 128) -> list[float]:
 
 def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
     """Cosine similarity; ``0.0`` when either vector has zero norm."""
+    if len(a) != len(b):
+        raise ValueError(f"vectors must have equal length, got {len(a)} and {len(b)}")
     dot = sum(x * y for x, y in zip(a, b))
     norm_a = math.sqrt(sum(x * x for x in a))
     norm_b = math.sqrt(sum(y * y for y in b))
@@ -119,6 +121,8 @@ class VectorIndex:
     """Exact cosine search over hashing embeddings."""
 
     def __init__(self, dim: int = 128) -> None:
+        if dim <= 0:
+            raise ValueError("dim must be positive")
         self.dim = dim
         self._vectors: dict[str, list[float]] = {}
 
@@ -159,8 +163,11 @@ def reciprocal_rank_fusion(
 
     ``score(doc) = sum over rankings of 1 / (k + rank)`` with 1-based
     ranks.  A document repeated within one ranking counts once, at its
-    first rank in that ranking.  Sorted by ``(-score, doc_id)``.
+    first rank in that ranking (compacting subsequent ranks).
+    Sorted by ``(-score, doc_id)``.  ``k < 0`` raises ``ValueError``.
     """
+    if k < 0:
+        raise ValueError("k must be non-negative")
     scores: dict[str, float] = {}
     for ranking in rankings:
         seen: set[str] = set()
@@ -182,8 +189,8 @@ class HybridRetriever:
 
     ``bm25`` / ``vector`` default to fresh empty indexes when ``None``;
     provided indexes are used as-is and exposed as ``.bm25`` /
-    ``.vector``.  ``add_document`` indexes into both (the BM25 index
-    checks for duplicates first, so a rejected add changes neither).
+    ``.vector``.  ``add_document`` validates against both indexes first
+    so a rejected add changes neither.
     """
 
     def __init__(
@@ -192,11 +199,15 @@ class HybridRetriever:
         vector: VectorIndex | None = None,
         rrf_k: int = 60,
     ) -> None:
+        if rrf_k < 0:
+            raise ValueError("rrf_k must be non-negative")
         self.bm25 = bm25 if bm25 is not None else BM25Index()
         self.vector = vector if vector is not None else VectorIndex()
         self.rrf_k = rrf_k
 
     def add_document(self, doc_id: str, text: str) -> None:
+        if doc_id in self.bm25._doc_len or doc_id in self.vector._vectors:
+            raise ValueError(f"duplicate doc_id: {doc_id!r}")
         self.bm25.add_document(doc_id, text)
         self.vector.add_document(doc_id, text)
 
@@ -205,9 +216,10 @@ class HybridRetriever:
         RRF and return the top ``k``.  ``k <= 0`` returns ``[]``."""
         if k <= 0:
             return []
-        big = 1_000_000
-        bm25_ranking = [doc for doc, _ in self.bm25.search(query, k=big)]
-        vector_ranking = [doc for doc, _ in self.vector.search(query, k=big)]
+        bm25_k = len(self.bm25._doc_len)
+        vec_k = len(self.vector._vectors)
+        bm25_ranking = [doc for doc, _ in self.bm25.search(query, k=bm25_k)] if bm25_k else []
+        vector_ranking = [doc for doc, _ in self.vector.search(query, k=vec_k)] if vec_k else []
         return reciprocal_rank_fusion(
             [bm25_ranking, vector_ranking], k=self.rrf_k
         )[:k]
@@ -267,18 +279,23 @@ def validate_tool_args(tool: Tool, args: Mapping) -> list[str]:
     for name in required:
         if name not in args:
             errors.append(f"missing required property: {name}")
-    for name in sorted(str(n) for n in args):
+    non_str_keys = [k for k in args if not isinstance(k, str)]
+    for k in sorted(non_str_keys, key=repr):
+        errors.append(f"non-string property key: {k!r}")
+    for name in sorted(k for k in args if isinstance(k, str)):
         if name not in properties:
             errors.append(f"unknown property: {name}")
     for name, spec in properties.items():
         if name not in args:
             continue
-        expected = (spec or {}).get("type", "string")
-        if not _type_ok(str(expected), args[name]):
-            errors.append(
-                f"property '{name}' must be of type {expected}, "
-                f"got {type(args[name]).__name__}"
-            )
+        spec_dict = spec or {}
+        if "type" in spec_dict and spec_dict["type"] is not None:
+            expected = spec_dict["type"]
+            if not _type_ok(str(expected), args[name]):
+                errors.append(
+                    f"property '{name}' must be of type {expected}, "
+                    f"got {type(args[name]).__name__}"
+                )
     return errors
 
 
@@ -318,6 +335,8 @@ class ToolExecutor:
     """
 
     def __init__(self, tools: dict[str, Tool], max_steps: int = 5) -> None:
+        if max_steps < 0:
+            raise ValueError("max_steps must be non-negative")
         self.tools: dict[str, Tool] = dict(tools)
         self.max_steps = max_steps
 
@@ -491,6 +510,8 @@ def run_eval(
     ``retrieved`` is the full ranking returned by ``search_fn``.
     An empty case list yields zeroed aggregates.
     """
+    if k <= 0:
+        raise ValueError("k must be positive")
     per_case: list[dict] = []
     recalls: list[float] = []
     rrs: list[float] = []
@@ -499,7 +520,7 @@ def run_eval(
         topk = retrieved[:k]
         recall = recall_at_k(topk, case.relevant, k)
         rr = _reciprocal_rank_any(topk, case.relevant)
-        passed = set(case.relevant).issubset(set(topk))
+        passed = bool(case.relevant) and set(case.relevant).issubset(set(topk))
         recalls.append(recall)
         rrs.append(rr)
         per_case.append(

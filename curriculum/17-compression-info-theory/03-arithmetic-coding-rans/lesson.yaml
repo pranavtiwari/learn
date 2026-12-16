@@ -1,0 +1,11 @@
+id: 17-03
+slug: arithmetic-coding-rans
+title: "Arithmetic Coding & Asymmetric Numeral Systems (rANS)"
+track: 17-compression-info-theory
+level: L3
+order: 31
+language: python
+estimated_minutes: 90
+prerequisites: [17-01]
+tags: [compression, arithmetic-coding, rans, entropy-coding, renormalization]
+summary: "Break Huffman's 1-bit-per-symbol floor using integer range arithmetic coding and modern single-state rANS entropy coders."

@@ -36,6 +36,7 @@ TRACK_TITLES = {
     "15-frontend-crdts": ("Browser Internals, Reactive UI & Local-First CRDTs", "python"),
     "16-system-design-capstones": ("Large-Scale System Design, APIs & Capstones", "go"),
     "17-compression-info-theory": ("Compression & Information Theory", "python"),
+    "18-production-observability": ("Production Observability, APM & Ops Tooling", "python"),
 }
 
 

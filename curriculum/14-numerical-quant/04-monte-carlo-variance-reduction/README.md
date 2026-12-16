@@ -49,14 +49,14 @@ Split $[0,1)$ into $S$ equal strata and draw a fixed number of samples inside ea
 
 ### Rare Events: Importance Sampling by Exponential Tilting
 
-For $P(X > t)$ with $t$ far in the tail, naive indicators are almost always 0. Instead sample from a *proposal* distribution concentrated where the event happens — here $N(\mu+\text{shift}, \sigma)$ with the default shift placing the proposal mean at the threshold — and reweight each sample by the likelihood ratio $w = \phi(x;\mu,\sigma)/\phi(x;\mu+\text{shift},\sigma)$, computed in log space as $\exp(\log\phi_{\text{orig}} - \log\phi_{\text{prop}})$. Tail hits then carry small weights instead of being one-in-a-thousand events. A proposal shifted too far produces a few enormous weights and the SE explodes — the relative SE (`se/value`) is your diagnostic.
+For $P(X > t)$ with $t$ far in the tail, naive indicators are almost always 0. Instead sample from a *proposal* distribution concentrated where the event happens — here $N(\mu+\text{shift}, \sigma)$ with the default shift $\max(0, t-\mu)$ placing the proposal mean at the threshold when $t > \mu$ without shifting downward when $t < \mu$ — and reweight each sample by the likelihood ratio $w = \phi(x;\mu,\sigma)/\phi(x;\mu+\text{shift},\sigma)$, computed in log space as $\exp(\log\phi_{\text{orig}} - \log\phi_{\text{prop}})$. Tail hits then carry small weights instead of being one-in-a-thousand events. A proposal shifted too far produces a few enormous weights and the SE explodes — the relative SE (`se/value`) is your diagnostic.
 
 ### Bootstrap CIs, VaR, and Expected Shortfall
 
 - **Bootstrap:** resample the observed data with replacement (`rng.choices`), recompute the statistic, and read off the $\alpha/2$ / $1-\alpha/2$ percentiles of the resampled statistics — a CI with no distributional assumptions.
 - **Percentile (this lesson):** linear interpolation at rank $q(n-1)$ in the sorted data (the numpy `linear` default).
 - **VaR (nearest-rank, this lesson's spec):** the empirical $\text{confidence}$-quantile defined as `sorted[ceil(confidence*n)-1]` (clamped). Deliberately *not* interpolated — on losses 1..100, VaR95 = 95 exactly.
-- **Expected Shortfall (CVaR):** mean of losses at or beyond VaR — 97.5 on the same data. ES sees *how bad* the tail is; VaR only says where it starts.
+- **Expected Shortfall (CVaR, simplified discrete `>= VaR` definition):** mean of all observed losses $\ge \text{VaR}$ — 97.5 on the same data. ES sees *how bad* the tail is; VaR only says where it starts. **Tie caveat:** because this simplified definition averages every observation at or above `VaR`, heavy ties right at `VaR` include all tied observations rather than splitting the boundary atom at exact probability $1 - \text{confidence}$ (unlike Rockafellar–Uryasev CVaR).
 
 **Edge cases:** $n < 1$ (or pairs/strata/boot counts $< 1$), empty data, $q \notin [0,1]$, confidence/alpha outside $(0,1)$, and $\sigma \le 0$ all raise `ValueError`. Single-sample estimates report `standard_error = 0.0`. A zero-variance control falls back to $\beta = 0$.
 
@@ -82,7 +82,7 @@ Open `work/14-04/montecarlo.py` and implement (all estimators take a `seed` and 
 9. `expected_shortfall(losses, confidence=0.95)` — mean of losses $\ge$ VaR.
 10. `normal_sf(x)` — $0.5\,\text{erfc}(x/\sqrt{2})$.
 11. `naive_tail_estimate(threshold, mu, sigma, n, seed=0)` — $P(X>t)$, $X\sim N(\mu,\sigma)$, via indicator payoffs through `naive_estimate`.
-12. `importance_sampling_tail(threshold, mu, sigma, n, seed=0, shift=None)` — proposal $N(\mu+\text{shift}, \sigma)$ (default shift $= t-\mu$); log-space likelihood-ratio weights; validate $\sigma > 0$, $n \ge 1$.
+12. `importance_sampling_tail(threshold, mu, sigma, n, seed=0, shift=None)` — proposal $N(\mu+\text{shift}, \sigma)$ (default shift $= \max(0, t-\mu)$); log-space likelihood-ratio weights; validate $\sigma > 0$, $n \ge 1$.
 
 Run the automated test suite:
 ```bash

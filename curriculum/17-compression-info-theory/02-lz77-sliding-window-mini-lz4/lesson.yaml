@@ -1,0 +1,11 @@
+id: 17-02
+slug: lz77-sliding-window-mini-lz4
+title: "LZ77 Sliding Window & Mini-LZ4 Compression"
+track: 17-compression-info-theory
+level: L3
+order: 30
+language: python
+estimated_minutes: 90
+prerequisites: [17-01, 01-02]
+tags: [compression, lz77, lz4, sliding-window, hash-chain, dictionary-coding]
+summary: "Exploit repeated substrings using hash-chain LZ77 match finding and encode fast token streams in an LZ4-inspired block format."

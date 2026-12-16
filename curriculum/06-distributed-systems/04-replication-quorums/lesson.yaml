@@ -1,0 +1,11 @@
+id: 06-04
+slug: replication-quorums
+title: "Replication: Leader-Follower & Dynamo Quorums"
+track: 06-distributed-systems
+level: L3
+order: 24
+language: go
+estimated_minutes: 90
+prerequisites: [06-02, 06-03]
+tags: [distributed-systems, replication, dynamo, quorums, read-repair, merkle-tree]
+summary: "Implement tunable W + R > N Dynamo quorums with sloppy quorums, hinted handoff, read repair, and anti-entropy Merkle sync."

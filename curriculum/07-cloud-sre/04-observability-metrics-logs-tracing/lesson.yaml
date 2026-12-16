@@ -1,0 +1,11 @@
+id: 07-04
+slug: observability-metrics-logs-tracing
+title: "Observability: Metrics, Structured Logs & Tracing"
+track: 07-cloud-sre
+level: L3
+order: 29
+language: go
+estimated_minutes: 75
+prerequisites: [04-02]
+tags: [cloud, sre, observability, prometheus, opentelemetry, histograms, slo]
+summary: "Implement counters, HDR/bucket histograms, W3C TraceContext distributed tracing, and multi-window SLO burn-rate alerts."

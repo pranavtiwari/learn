@@ -1,0 +1,11 @@
+id: 16-05
+slug: capstone-api-gateway-control-plane
+title: "Capstone: Multi-Tenant Rate-Limited API Gateway & Edge Control Plane"
+track: 16-system-design-capstones
+level: L4
+order: 38
+language: go
+estimated_minutes: 120
+prerequisites: [04-04, 07-04, 06-01]
+tags: [gateway, control-plane, multi-tenancy, rate-limiting, circuit-breaker, auth, observability, capstone]
+summary: "Combine dynamic route hot-reload, JWT/HMAC auth, per-tenant quota enforcement, circuit breaking, and observability in a multi-tenant gateway."

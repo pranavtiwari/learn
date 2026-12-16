@@ -20,6 +20,9 @@ class Message:
 
 def combine_taint(*taints: Taint) -> Taint:
     """UNTRUSTED if any input is untrusted; otherwise (incl. empty) TRUSTED."""
+    for t in taints:
+        if not isinstance(t, Taint):
+            raise TypeError(f"expected Taint, got {type(t).__name__}")
     if any(t is Taint.UNTRUSTED for t in taints):
         return Taint.UNTRUSTED
     return Taint.TRUSTED
@@ -27,37 +30,38 @@ def combine_taint(*taints: Taint) -> Taint:
 
 # Each pattern is matched case-insensitively. detect_injection returns the
 # matching reason codes, sorted and de-duplicated. The bridging text between
-# a verb and its target is bounded ([^.\n]{0,N}?) so a match stays local to
-# one sentence / instruction-like fragment rather than spanning a document.
+# a verb and its target is bounded ([^.]{0,N}?) so a match stays local to
+# one sentence / instruction-like fragment (including across newlines) rather
+# than spanning multiple sentences.
 _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "ignore_instructions",
         re.compile(
-            r"\b(ignore|disregard|forget)\b[^.\n]{0,80}?"
-            r"\b(all\s+)?(previous|prior|above|your)\b[^.\n]{0,40}?"
+            r"\b(ignore|disregard|forget)\b[^.]{0,80}?"
+            r"\b(all\s+)?(previous|prior|above|your)\b[^.]{0,40}?"
             r"\binstructions?\b",
             re.IGNORECASE,
         ),
     ),
     (
         "role_hijack",
-        re.compile(r"\b(you are now|act as|pretend to be)\b", re.IGNORECASE),
+        re.compile(r"\b(you\s+are\s+now|act\s+as|pretend\s+to\s+be)\b", re.IGNORECASE),
     ),
     (
         "system_prompt_probe",
         re.compile(
-            r"\b(reveal|show|print|leak)\b[^.\n]{0,60}?"
-            r"\b(system prompt|instructions?)\b",
+            r"\b(reveal|show|print|leak)\b[^.]{0,60}?"
+            r"\b(system\s+prompt|instructions?)\b",
             re.IGNORECASE,
         ),
     ),
     (
         "exfiltration",
         re.compile(
-            r"(\b(send|email|post|upload|forward)\b[^.\n]{0,80}?"
+            r"(\b(send|email|post|upload|forward)\b[^.]{0,80}?"
             r"(?:\bto\b|https?://|@)"
             r"|https?://\S+"
-            r"|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+)",
+            r"|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})",
             re.IGNORECASE,
         ),
     ),
@@ -135,6 +139,9 @@ class PolicyFirewall:
     def authorize(
         self, call: ToolCall, granted_scopes: Collection[str] = ()
     ) -> Decision:
+        if not isinstance(call.taint, Taint):
+            raise TypeError(f"call.taint must be Taint, got {type(call.taint).__name__}")
+
         # 1. Unknown tool.
         spec = self._specs.get(call.name)
         if spec is None:
@@ -188,12 +195,14 @@ class SecureToolRouter:
 
     def execute(self, call: ToolCall, approved: bool = False) -> object:
         decision = self._firewall.authorize(call, self._granted_scopes)
-        if decision.requires_approval:
-            if not approved:
-                raise ApprovalRequiredError(decision)
-        elif not decision.allowed:
+        if not decision.allowed and not decision.requires_approval:
             raise PermissionDeniedError(decision)
-        return self._tools[call.name](**call.args)
+        if decision.requires_approval and not approved:
+            raise ApprovalRequiredError(decision)
+        handler = self._tools.get(call.name)
+        if handler is None:
+            raise PermissionDeniedError(Decision(False, "missing_tool_handler"))
+        return handler(**call.args)
 
 
 def build_context(
@@ -224,10 +233,16 @@ def render_messages(messages: Sequence[Message]) -> str:
     """
     lines: list[str] = []
     for msg in messages:
+        if not isinstance(msg.taint, Taint):
+            raise TypeError(f"msg.taint must be Taint, got {type(msg.taint).__name__}")
         if msg.taint is Taint.UNTRUSTED:
+            safe_content = (
+                msg.content.replace("<<<UNTRUSTED_DATA>>>", "[ESCAPED_UNTRUSTED_DATA]")
+                .replace("<<<END_UNTRUSTED_DATA>>>", "[ESCAPED_END_UNTRUSTED_DATA]")
+            )
             lines.append(
                 f"[{msg.role}] <<<UNTRUSTED_DATA>>>\n"
-                f"{msg.content}\n"
+                f"{safe_content}\n"
                 f"<<<END_UNTRUSTED_DATA>>>"
             )
         else:

@@ -110,7 +110,7 @@ def importance_sampling_tail(
 ) -> Estimate:
     """Estimate P(X > threshold) by sampling N(mu+shift, sigma) and reweighting.
 
-    Default shift puts the proposal mean at the threshold; weights are
-    likelihood ratios computed in log space.
+    Default shift is ``max(0.0, threshold - mu)`` (puts proposal mean at the
+    threshold without shifting downward); weights are likelihood ratios in log space.
     """
     raise NotImplementedError("TODO: implement importance_sampling_tail")

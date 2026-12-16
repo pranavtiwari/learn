@@ -437,6 +437,7 @@ func TestGarbageCollectionTombstone(t *testing.T) {
 	txn := s.Begin(SnapshotIsolation)
 	txn.Delete("k")
 	mustCommit(t, txn) // TS2 tombstone
+	at2 := s.Begin(SnapshotIsolation)
 	txn2 := s.Begin(SnapshotIsolation)
 	txn2.Put("k", []byte("v3"))
 	mustCommit(t, txn2) // TS3
@@ -446,10 +447,41 @@ func TestGarbageCollectionTombstone(t *testing.T) {
 		t.Fatalf("VersionCount = %d, want 2", n)
 	}
 	// A snapshot at the tombstone still observes absence.
-	at2 := s.Begin(SnapshotIsolation) // snapshot is 3 now; use GetLatest sanity below
+	if _, ok := at2.Get("k"); ok {
+		t.Fatal("snapshot at TS=2 observed key after tombstone")
+	}
 	at2.Rollback()
 	if got, _ := s.GetLatest("k"); string(got) != "v3" {
 		t.Fatalf("GetLatest = %q, want v3", got)
+	}
+}
+
+func TestSSIReadOnlyAnomalyDetected(t *testing.T) {
+	// Fekete Read-Only Anomaly under Snapshot Isolation:
+	// T3 begins before T1 commits; T2 begins after T1 commits and reads both x and y;
+	// T1 ->wr T2 ->rw T3 ->rw T1 forms a non-serializable cycle even though T2 is read-only!
+	s := NewStore()
+	seed(t, s, map[string]string{"x": "0", "y": "0"})
+
+	t3 := s.Begin(Serializable)
+	_, _ = t3.Get("x") // sees x=0
+
+	t1 := s.Begin(Serializable)
+	_, _ = t1.Get("x")
+	t1.Put("x", []byte("1"))
+	mustCommit(t, t1)
+
+	t2 := s.Begin(Serializable)
+	vx, _ := t2.Get("x") // sees x=1 (T1 ->wr T2)
+	vy, _ := t2.Get("y") // sees y=0
+	if string(vx) != "1" || string(vy) != "0" {
+		t.Fatalf("unexpected T2 snapshot: x=%q y=%q", vx, vy)
+	}
+	mustCommit(t, t2) // read-only commit
+
+	t3.Put("y", []byte("1"))
+	if err := t3.Commit(); !errors.Is(err, ErrSerializationFailure) {
+		t.Fatalf("T3 commit err = %v, want ErrSerializationFailure (read-only anomaly)", err)
 	}
 }
 

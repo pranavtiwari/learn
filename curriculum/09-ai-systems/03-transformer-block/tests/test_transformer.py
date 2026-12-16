@@ -3,6 +3,7 @@ import random
 import unittest
 
 from transformer import (
+    FeedForward,
     MultiHeadAttention,
     TransformerBlock,
     gelu,
@@ -31,6 +32,19 @@ class TestTransformerBlock(unittest.TestCase):
         var = sum((v - mean) ** 2 for v in ln[0]) / 4.0
         self.assertAlmostEqual(mean, 0.0, places=9)
         self.assertAlmostEqual(var, 1.0, places=9)
+
+        # LayerNorm with non-trivial gamma and beta
+        gamma = [2.0, -3.0, 0.5, 4.0]
+        beta = [1.0, -2.0, 3.0, 0.5]
+        ln_affine = layer_norm([[1.0, 2.0, 3.0, 4.0]], gamma, beta, eps=0.0)
+        for j in range(4):
+            self.assertAlmostEqual(ln_affine[0][j], gamma[j] * ln[0][j] + beta[j], places=9)
+
+        # Degenerate LayerNorm parameters raise ValueError
+        with self.assertRaises(ValueError):
+            layer_norm([[1.0, 2.0]], [1.0, 1.0], [0.0, 0.0], eps=-1e-5)
+        with self.assertRaises(ValueError):
+            layer_norm([[2.0, 2.0]], [1.0, 1.0], [0.0, 0.0], eps=0.0)
 
         # GELU checks
         self.assertAlmostEqual(gelu(0.0), 0.0, places=9)
@@ -67,6 +81,29 @@ class TestTransformerBlock(unittest.TestCase):
 
         for row in weights:
             self.assertAlmostEqual(sum(row), 1.0, places=9)
+
+        # Quantitative verification for bidirectional attention (causal=False)
+        out_bi, weights_bi = scaled_dot_product_attention(q, k, v, causal=False)
+        # Row 0 has dot products [1.0, 0.0, 0.0] / sqrt(4) = [0.5, 0.0, 0.0]
+        b0, b1, b2 = math.exp(0.5), math.exp(0.0), math.exp(0.0)
+        denom0 = b0 + b1 + b2
+        self.assertAlmostEqual(weights_bi[0][0], b0 / denom0, places=9)
+        self.assertAlmostEqual(weights_bi[0][1], b1 / denom0, places=9)
+        self.assertAlmostEqual(weights_bi[0][2], b2 / denom0, places=9)
+        self.assertAlmostEqual(
+            out_bi[0][0],
+            (b0 * 10.0 + b1 * 0.0 + b2 * 5.0) / denom0,
+            places=9,
+        )
+        self.assertAlmostEqual(
+            out_bi[0][1],
+            (b0 * 0.0 + b1 * 20.0 + b2 * 5.0) / denom0,
+            places=9,
+        )
+
+        # Degenerate d_k == 0 raises ValueError
+        with self.assertRaises(ValueError):
+            scaled_dot_product_attention([[]], [[]], [[1.0]], causal=True)
 
     def test_causal_non_leakage_invariance_across_transformer_stack(self) -> None:
         rng = random.Random(7)
@@ -133,10 +170,73 @@ class TestTransformerBlock(unittest.TestCase):
         self.assertEqual(len(pe[0]), 8)
         # At pos=0: sin(0) == 0.0 on even dims, cos(0) == 1.0 on odd dims
         self.assertEqual(pe[0], [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0])
+        # At pos=1: exact sinusoidal frequencies
+        for i in range(8):
+            angle = 1.0 / (10000.0 ** ((2 * (i // 2)) / 8))
+            expected = math.sin(angle) if i % 2 == 0 else math.cos(angle)
+            self.assertAlmostEqual(pe[1][i], expected, places=9)
         for row in pe:
             for val in row:
                 self.assertTrue(-1.0 <= val <= 1.0)
         self.assertNotEqual(pe[1], pe[2])
+
+    def test_feedforward_and_degenerate_dims(self) -> None:
+        for bad_d in (0, -4):
+            with self.assertRaises(ValueError):
+                MultiHeadAttention(d_model=bad_d, n_heads=2)
+            with self.assertRaises(ValueError):
+                FeedForward(d_model=bad_d, d_ff=8)
+            with self.assertRaises(ValueError):
+                TransformerBlock(d_model=bad_d, n_heads=2)
+        with self.assertRaises(ValueError):
+            FeedForward(d_model=4, d_ff=0)
+        with self.assertRaises(ValueError):
+            TransformerBlock(d_model=4, n_heads=2, d_ff=-2)
+
+        ffn = FeedForward(d_model=2, d_ff=3, seed=0)
+        ffn.w1 = [[1.0, -1.0, 0.5], [0.0, 2.0, -1.5]]
+        ffn.b1 = [0.5, -0.5, 1.0]
+        ffn.w2 = [[2.0, -1.0], [1.0, 0.5], [-0.5, 3.0]]
+        ffn.b2 = [0.25, -0.75]
+        x = [[1.0, 0.5], [-1.0, 2.0]]
+        out = ffn.forward(x)
+        for row_x, row_out in zip(x, out):
+            h0 = gelu(row_x[0] * 1.0 + row_x[1] * 0.0 + 0.5)
+            h1 = gelu(row_x[0] * -1.0 + row_x[1] * 2.0 - 0.5)
+            h2 = gelu(row_x[0] * 0.5 + row_x[1] * -1.5 + 1.0)
+            exp0 = h0 * 2.0 + h1 * 1.0 + h2 * -0.5 + 0.25
+            exp1 = h0 * -1.0 + h1 * 0.5 + h2 * 3.0 - 0.75
+            self.assertAlmostEqual(row_out[0], exp0, places=9)
+            self.assertAlmostEqual(row_out[1], exp1, places=9)
+
+    def test_mha_distinct_head_slicing(self) -> None:
+        mha = MultiHeadAttention(d_model=4, n_heads=2, seed=1)
+        # Identity projections so Q = K = V = x and output = concat(head0, head1)
+        eye = [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]
+        mha.w_q = [list(r) for r in eye]
+        mha.w_k = [list(r) for r in eye]
+        mha.w_v = [list(r) for r in eye]
+        mha.w_o = [list(r) for r in eye]
+        x = [
+            [1.0, 0.0, 0.0, 5.0],
+            [0.0, 2.0, 3.0, 0.0],
+            [1.0, 1.0, -1.0, 2.0],
+        ]
+        out, head_weights = mha.forward(x, causal=True)
+        h0_expected_out, h0_expected_w = scaled_dot_product_attention(
+            [r[:2] for r in x], [r[:2] for r in x], [r[:2] for r in x], causal=True
+        )
+        h1_expected_out, h1_expected_w = scaled_dot_product_attention(
+            [r[2:] for r in x], [r[2:] for r in x], [r[2:] for r in x], causal=True
+        )
+        self.assertNotEqual(h0_expected_w, h1_expected_w)
+        for t in range(len(x)):
+            for j in range(len(x)):
+                self.assertAlmostEqual(head_weights[0][t][j], h0_expected_w[t][j], places=9)
+                self.assertAlmostEqual(head_weights[1][t][j], h1_expected_w[t][j], places=9)
+            for j in range(2):
+                self.assertAlmostEqual(out[t][j], h0_expected_out[t][j], places=9)
+                self.assertAlmostEqual(out[t][2 + j], h1_expected_out[t][j], places=9)
 
 
 if __name__ == "__main__":

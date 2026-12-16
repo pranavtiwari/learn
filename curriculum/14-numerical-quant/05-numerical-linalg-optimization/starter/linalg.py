@@ -133,7 +133,7 @@ def jacobi_eigen_symmetric(A: Matrix) -> tuple[list[float], Matrix]:
 
 
 def singular_values(A: Matrix) -> list[float]:
-    """Singular values (descending): sqrt(max(0, eigvals(A @ A^T)))."""
+    """Singular values (descending) via the smaller Gram matrix (A @ A^T if m <= n else A^T @ A)."""
     raise NotImplementedError("TODO: implement singular_values")
 
 
@@ -147,7 +147,7 @@ def svd_low_rank(A: Matrix, k: int) -> Matrix:
 
 
 def power_iteration(A: Matrix, n_iter: int = 200, tol: float = 1e-10) -> tuple[float, Vector]:
-    """Dominant eigenpair: start from normalized ones (deterministic),
+    """Dominant eigenpair: start from normalized [1, 2, ..., n] (deterministic),
     Rayleigh quotient lambda = x^T A x, residual convergence break.
     Return (lambda, unit eigenvector) with the largest-|component| entry
     normalized to be positive.
@@ -156,7 +156,7 @@ def power_iteration(A: Matrix, n_iter: int = 200, tol: float = 1e-10) -> tuple[f
 
 
 def condition_number(A: Matrix) -> float:
-    """sigma_max / sigma_min via singular_values; inf if sigma_min == 0."""
+    """sigma_max / sigma_min via singular_values; inf if sigma_min <= 1e-12 * sigma_max."""
     raise NotImplementedError("TODO: implement condition_number")
 
 

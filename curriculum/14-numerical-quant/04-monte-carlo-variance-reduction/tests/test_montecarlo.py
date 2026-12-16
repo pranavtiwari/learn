@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from montecarlo import (
+    _mean_se,
     antithetic_estimate,
     bootstrap_ci,
     control_variate_estimate,
@@ -17,6 +18,16 @@ from montecarlo import (
     stratified_estimate,
     value_at_risk,
 )
+
+
+class TestMeanSE(unittest.TestCase):
+    def test_mean_se_direct(self) -> None:
+        with self.assertRaises(ValueError):
+            _mean_se([])
+        self.assertEqual(_mean_se([4.0]), (4.0, 0.0))
+        mean, se = _mean_se([1.0, 3.0])
+        self.assertAlmostEqual(mean, 2.0, places=12)
+        self.assertAlmostEqual(se, 1.0, places=12)
 
 
 class TestNaive(unittest.TestCase):
@@ -89,6 +100,23 @@ class TestControlVariate(unittest.TestCase):
         )
         self.assertAlmostEqual(est.value, 2.0, delta=1e-12)
 
+    def test_constant_control_with_nonconstant_payoff_matches_naive(self) -> None:
+        sampler = lambda r: r.random()  # noqa: E731
+        payoff = lambda x: x * x  # noqa: E731
+        naive = naive_estimate(sampler, payoff, 50, seed=7)
+        cv_const = control_variate_estimate(
+            sampler, payoff, lambda x: 5.0, 5.0, 50, seed=7
+        )
+        self.assertAlmostEqual(cv_const.value, naive.value, places=12)
+        self.assertAlmostEqual(cv_const.standard_error, naive.standard_error, places=12)
+
+        # Near-zero numerical noise in control also falls back to beta = 0
+        cv_noisy_const = control_variate_estimate(
+            sampler, payoff, lambda x: 1e6 + 1e-11 * x, 1e6, 50, seed=7
+        )
+        self.assertAlmostEqual(cv_noisy_const.value, naive.value, places=12)
+        self.assertAlmostEqual(cv_noisy_const.standard_error, naive.standard_error, places=12)
+
     def test_validation(self) -> None:
         with self.assertRaises(ValueError):
             control_variate_estimate(
@@ -104,7 +132,7 @@ class TestStratified(unittest.TestCase):
         self.assertEqual(est.n, 200)
         self.assertLess(est.standard_error, naive.standard_error)
 
-    def test_single_sample_per_stratum_has_positive_se_formula(self) -> None:
+    def test_single_sample_per_stratum_has_zero_se(self) -> None:
         est = stratified_estimate(lambda u: u, lambda u: u, 10, 1, seed=1)
         self.assertEqual(est.n, 10)
         self.assertEqual(est.standard_error, 0.0)  # var_s undefined -> no contrib
@@ -160,10 +188,18 @@ class TestVaRAndShortfall(unittest.TestCase):
         # ceil(0.95*100)-1 = 94 -> 95th smallest value = 95.
         self.assertEqual(value_at_risk(self.losses, 0.95), 95.0)
         self.assertEqual(value_at_risk(self.losses), 95.0)
+        # IEEE-754 float trap: 0.14 * 100 == 14.000000000000002 -> must still yield 14.0
+        self.assertEqual(value_at_risk(self.losses, 0.14), 14.0)
 
     def test_expected_shortfall(self) -> None:
         # mean of losses >= 95 -> (95+96+97+98+99+100)/6 = 97.5
         self.assertAlmostEqual(expected_shortfall(self.losses, 0.95), 97.5)
+
+    def test_unsorted_var_and_expected_shortfall(self) -> None:
+        unsorted = list(reversed(self.losses))
+        self.assertEqual(value_at_risk(unsorted, 0.95), 95.0)
+        self.assertEqual(value_at_risk(unsorted, 0.14), 14.0)
+        self.assertAlmostEqual(expected_shortfall(unsorted, 0.95), 97.5)
 
     def test_validation(self) -> None:
         with self.assertRaises(ValueError):
@@ -184,11 +220,25 @@ class TestTailEstimation(unittest.TestCase):
     def test_importance_sampling_tail(self) -> None:
         true = normal_sf(3.0)
         est = importance_sampling_tail(3.0, 0.0, 1.0, 4000, seed=3)
+        naive = naive_tail_estimate(3.0, 0.0, 1.0, 4000, seed=3)
         self.assertGreaterEqual(est.value, 0.5 * true)
         self.assertLessEqual(est.value, 2.0 * true)
         self.assertGreater(est.standard_error, 0.0)
         self.assertLess(est.standard_error, est.value)  # relative SE < 1
+        self.assertLess(est.standard_error, naive.standard_error)
         self.assertEqual(est.n, 4000)
+
+        # Rare 5-sigma tail where naive MC sees 0 hits in 4000 draws
+        true5 = normal_sf(5.0)
+        est5 = importance_sampling_tail(5.0, 0.0, 1.0, 4000, seed=3)
+        self.assertAlmostEqual(est5.value, true5, delta=0.25 * true5)
+        self.assertLess(est5.standard_error, 0.2 * est5.value)
+
+        # Threshold below mean clamps default shift to 0 (equals naive, no variance inflation)
+        est_below = importance_sampling_tail(-1.0, 0.0, 1.0, 4000, seed=3)
+        naive_below = naive_tail_estimate(-1.0, 0.0, 1.0, 4000, seed=3)
+        self.assertAlmostEqual(est_below.value, naive_below.value, places=12)
+        self.assertAlmostEqual(est_below.standard_error, naive_below.standard_error, places=12)
 
     def test_naive_tail_runs(self) -> None:
         est = naive_tail_estimate(3.0, 0.0, 1.0, 4000, seed=3)

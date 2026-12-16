@@ -77,7 +77,8 @@ def control_variate_estimate(
 
     Adjusted samples are y - beta*(c - control_mean) with the sample
     regression coefficient beta = cov(y, c) / var(c) (ddof=1 ratio).
-    Falls back to beta=0 (naive values) when var(c)==0 or n<2.
+    Falls back to beta=0 (naive values) when var(c) is zero (within
+    numerical tolerance) or n<2.
     """
     if n < 1:
         raise ValueError("n must be >= 1")
@@ -93,7 +94,8 @@ def control_variate_estimate(
         mean_y = statistics.fmean(ys)
         mean_c = statistics.fmean(cs)
         var_c = sum((c - mean_c) ** 2 for c in cs) / (n - 1)
-        if var_c != 0.0:
+        scale_sq = max(1.0, mean_c * mean_c)
+        if var_c > 1e-24 * scale_sq:
             cov_yc = sum((y - mean_y) * (c - mean_c) for y, c in zip(ys, cs)) / (n - 1)
             beta = cov_yc / var_c
     adjusted = [y - beta * (c - control_mean) for y, c in zip(ys, cs)]
@@ -185,7 +187,7 @@ def value_at_risk(losses: Sequence[float], confidence: float = 0.95) -> float:
     if not (0.0 < confidence < 1.0):
         raise ValueError("confidence must satisfy 0 < confidence < 1")
     ordered = sorted(losses)
-    index = math.ceil(confidence * len(ordered)) - 1
+    index = math.ceil(round(confidence * len(ordered), 12)) - 1
     index = max(0, min(index, len(ordered) - 1))
     return float(ordered[index])
 
@@ -234,8 +236,10 @@ def importance_sampling_tail(
 ) -> Estimate:
     """Estimate P(X > threshold) for X ~ N(mu, sigma) by exponential tilting.
 
-    Samples from the shifted proposal N(mu+shift, sigma) (default shift puts
-    the proposal mean at the threshold) and reweights each tail hit by
+    Samples from the shifted proposal N(mu+shift, sigma) (default shift
+    ``max(0.0, threshold - mu)`` puts the proposal mean at the threshold when
+    ``threshold > mu`` and avoids shifting downward when ``threshold < mu``)
+    and reweights each tail hit by
     w = phi(x; mu, sigma) / phi(x; mu+shift, sigma), computed in log space.
     """
     if sigma <= 0:
@@ -243,7 +247,7 @@ def importance_sampling_tail(
     if n < 1:
         raise ValueError("n must be >= 1")
     if shift is None:
-        shift = threshold - mu
+        shift = max(0.0, threshold - mu)
     proposal_mean = mu + shift
     rng = random.Random(seed)
     values: list[float] = []

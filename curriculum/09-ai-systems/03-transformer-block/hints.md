@@ -26,7 +26,7 @@ In `MultiHeadAttention.forward(x, causal=True)`:
 In `TransformerBlock.forward(x, causal=True)`:
 - `ln1 = layer_norm(x, self.gamma1, self.beta1)`
 - `attn_out, _ = self.attn.forward(ln1, causal=causal)`
-- `h = add_matrices(x, attn_out)`
+- `h` = elementwise matrix addition of `x` and `attn_out` (e.g. `_add_matrices(x, attn_out)`)
 - `ln2 = layer_norm(h, self.gamma2, self.beta2)`
 - `ffn_out = self.ffn.forward(ln2)`
-- Return `add_matrices(h, ffn_out)`.
+- Return the elementwise matrix addition of `h` and `ffn_out`.

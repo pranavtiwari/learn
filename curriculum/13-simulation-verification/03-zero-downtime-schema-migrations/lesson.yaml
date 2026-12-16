@@ -1,0 +1,11 @@
+id: 13-03
+slug: zero-downtime-schema-migrations
+title: "Zero-Downtime Schema Migrations (Expand-and-Contract & Dual-Write Verification)"
+track: 13-simulation-verification
+level: L3
+order: 30
+language: go
+estimated_minutes: 75
+prerequisites: [05-07]
+tags: [migrations, expand-and-contract, dual-write, backfill, shadow-read, reliability]
+summary: "Execute backward-compatible expand-and-contract database migrations with throttled backfills, dual writes, and shadow-read verification."

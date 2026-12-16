@@ -1,0 +1,11 @@
+id: 18-06
+slug: continuous-profiling-flamegraph-diffs
+title: "Continuous Profiling & Differential Flamegraphs (Pyroscope & Parca)"
+track: 18-production-observability
+level: L3
+order: 35
+language: python
+estimated_minutes: 75
+prerequisites: [18-01, 03-04]
+tags: [observability, profiling, flamegraphs, differential-profiling, folded-stacks]
+summary: "Parse folded stack samples into flamegraph prefix trees, compute differential flamegraphs between releases, and isolate CPU and allocation regressions."

@@ -1,0 +1,11 @@
+id: 04-05
+slug: http2-framing-multiplexing
+title: "HTTP/2 Framing, Multiplexing & Flow Control"
+track: 04-networking
+level: L3
+order: 26
+language: go
+estimated_minutes: 90
+prerequisites: [04-02]
+tags: [networking, http2, multiplexing, flow-control, hpack, framing]
+summary: "Eliminate HTTP/1.1 head-of-line blocking by implementing HTTP/2 binary frames, stream multiplexing, and window-based flow control."

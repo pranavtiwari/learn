@@ -1,0 +1,11 @@
+id: 05-03
+slug: lsm-trees-memtables-sstables
+title: "LSM-Trees, Memtables & SSTables"
+track: 05-storage-systems
+level: L3
+order: 21
+language: go
+estimated_minutes: 105
+prerequisites: [05-01, 01-07]
+tags: [storage, databases, lsm-tree, memtable, sstable, compaction]
+summary: "Build a sorted Log-Structured Merge-Tree engine with a skiplist memtable, immutable SSTables, sparse indexes, and leveled compaction."

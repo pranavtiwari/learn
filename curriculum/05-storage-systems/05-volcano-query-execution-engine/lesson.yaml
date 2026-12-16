@@ -1,0 +1,11 @@
+id: 05-05
+slug: volcano-query-execution-engine
+title: "Volcano Query Execution Engine"
+track: 05-storage-systems
+level: L3
+order: 23
+language: go
+estimated_minutes: 90
+prerequisites: [05-04]
+tags: [storage, databases, query-engine, volcano, joins, optimizer]
+summary: "Build a pull-based Volcano iterator execution engine supporting scans, predicates, projections, hash joins, and external sort-merge."

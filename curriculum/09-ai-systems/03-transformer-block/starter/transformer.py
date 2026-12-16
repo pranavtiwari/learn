@@ -82,8 +82,11 @@ class FeedForward:
     """Position-wise 2-layer MLP with GELU activation: GELU(x W1 + b1) W2 + b2."""
 
     def __init__(self, d_model: int, d_ff: int | None = None, seed: int = 0) -> None:
+        resolved_d_ff = 4 * d_model if d_ff is None else d_ff
+        if d_model <= 0 or resolved_d_ff <= 0:
+            raise ValueError(f"d_model ({d_model}) and d_ff ({resolved_d_ff}) must be positive")
         self.d_model = d_model
-        self.d_ff = 4 * d_model if d_ff is None else d_ff
+        self.d_ff = resolved_d_ff
 
         rng = random.Random(seed)
         self.w1: Matrix = _init_matrix(d_model, self.d_ff, 1.0 / math.sqrt(d_model), rng)
@@ -106,6 +109,8 @@ class TransformerBlock:
         d_ff: int | None = None,
         seed: int = 0,
     ) -> None:
+        if d_model <= 0:
+            raise ValueError(f"d_model ({d_model}) must be positive")
         self.gamma1: Vector = [1.0] * d_model
         self.beta1: Vector = [0.0] * d_model
         self.attn = MultiHeadAttention(d_model, n_heads, seed=seed)

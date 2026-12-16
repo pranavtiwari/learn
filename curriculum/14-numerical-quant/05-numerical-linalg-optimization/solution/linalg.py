@@ -248,18 +248,26 @@ def jacobi_eigen_symmetric(A: Matrix) -> tuple[list[float], Matrix]:
     """Eigenvalues (descending) and V (eigenvectors as columns): A ~= V diag V^T."""
     n, _ = _validate_matrix(A, square=True)
     _validate_symmetric(A)
-    a: Matrix = [[float(A[i][j]) for j in range(n)] for i in range(n)]
+    a: Matrix = [
+        [0.5 * (float(A[i][j]) + float(A[j][i])) for j in range(n)]
+        for i in range(n)
+    ]
     V: Matrix = identity(n)
+    scale = frob_norm(a)
+    if scale == 0.0:
+        return [0.0] * n, V
+    conv_tol = 1e-12 * scale
+    skip_tol = 1e-15 * scale
 
     def off_frobenius() -> float:
         return math.sqrt(2.0 * sum(a[p][q] * a[p][q] for p in range(n) for q in range(p + 1, n)))
 
     for _sweep in range(100):
-        if off_frobenius() < 1e-12:
+        if off_frobenius() < conv_tol:
             break
         for p in range(n):
             for q in range(p + 1, n):
-                if abs(a[p][q]) < 1e-15:
+                if abs(a[p][q]) < skip_tol:
                     continue
                 app, aqq, apq = a[p][p], a[q][q], a[p][q]
                 tau = (aqq - app) / (2.0 * apq)
@@ -290,9 +298,9 @@ def jacobi_eigen_symmetric(A: Matrix) -> tuple[list[float], Matrix]:
 # --------------------------------------------------------------------------
 
 def singular_values(A: Matrix) -> list[float]:
-    """Singular values (descending) as sqrt(eigenvalues of A A^T)."""
+    """Singular values (descending) via the smaller Gram matrix (AA^T or A^T A)."""
     m, n = _validate_matrix(A)
-    gram = matmul(A, transpose(A))  # m x m
+    gram = matmul(A, transpose(A)) if m <= n else matmul(transpose(A), A)
     eigvals, _ = jacobi_eigen_symmetric(gram)
     return [math.sqrt(max(0.0, v)) for v in eigvals]
 
@@ -321,9 +329,9 @@ def svd_low_rank(A: Matrix, k: int) -> Matrix:
 
 
 def condition_number(A: Matrix) -> float:
-    """sigma_max / sigma_min; inf when sigma_min == 0 (singular)."""
+    """sigma_max / sigma_min; inf when sigma_min <= 1e-12 * sigma_max (singular)."""
     sv = singular_values(A)
-    if sv[-1] == 0.0:
+    if sv[0] == 0.0 or sv[-1] <= 1e-12 * sv[0]:
         return float("inf")
     return sv[0] / sv[-1]
 
@@ -333,11 +341,13 @@ def condition_number(A: Matrix) -> float:
 # --------------------------------------------------------------------------
 
 def power_iteration(A: Matrix, n_iter: int = 200, tol: float = 1e-10) -> tuple[float, Vector]:
-    """Dominant eigenpair by power iteration (deterministic ones start)."""
+    """Dominant eigenpair by power iteration (deterministic [1, 2, ..., n] start)."""
     n, _ = _validate_matrix(A, square=True)
     if n_iter < 1:
         raise ValueError("n_iter must be >= 1")
-    x = [1.0 / math.sqrt(n)] * n
+    raw = [float(i + 1) for i in range(n)]
+    raw_norm = norm(raw)
+    x = [v / raw_norm for v in raw]
     lam = 0.0
     for _ in range(n_iter):
         ax = matvec(A, x)
@@ -385,8 +395,10 @@ def _validate_run(x0: Vector, max_iter: int) -> None:
 
 
 def _backtracking(f: Objective, x: Vector, g: Vector, d: Vector, f0: float) -> float:
-    """Armijo backtracking: c1=1e-4, shrink 0.5, max 40 halvings. Returns alpha."""
+    """Armijo backtracking: c1=1e-4, shrink 0.5, max 40 halvings. Returns alpha (0.0 if uphill/exhausted)."""
     slope = _dot(g, d)
+    if slope >= 0.0:
+        return 0.0
     alpha = 1.0
     for _ in range(41):
         trial = [x[i] + alpha * d[i] for i in range(len(x))]
@@ -394,7 +406,7 @@ def _backtracking(f: Objective, x: Vector, g: Vector, d: Vector, f0: float) -> f
         if f_new <= f0 + 1e-4 * alpha * slope:
             return alpha
         alpha *= 0.5
-    return alpha
+    return 0.0
 
 
 def gradient_descent(f: Objective, x0: Vector, lr: float = 0.1, max_iter: int = 1000, tol: float = 1e-8) -> OptResult:
@@ -417,6 +429,8 @@ def momentum(f: Objective, x0: Vector, lr: float = 0.1, momentum: float = 0.9, m
     _validate_run(x0, max_iter)
     if lr <= 0:
         raise ValueError("lr must be positive")
+    if not (0.0 <= momentum < 1.0):
+        raise ValueError("momentum must lie in [0, 1)")
     x = [float(v) for v in x0]
     v = [0.0] * len(x)
     fval, g = _eval_objective(f, x)
@@ -471,10 +485,8 @@ def lbfgs(f: Objective, x0: Vector, m: int = 5, max_iter: int = 200, tol: float 
         # Two-loop recursion: compute direction d = -H g.
         q = list(g)
         alphas: list[float] = []
-        rhos: list[float] = []
         for s, y in zip(reversed(s_hist), reversed(y_hist)):
             rho = 1.0 / _dot(y, s)
-            rhos.append(rho)
             a = rho * _dot(s, q)
             alphas.append(a)
             q = [q[i] - a * y[i] for i in range(len(q))]

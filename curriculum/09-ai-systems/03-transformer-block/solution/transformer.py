@@ -70,6 +70,8 @@ def layer_norm(x: Matrix, gamma: Vector, beta: Vector, eps: float = 1e-5) -> Mat
     """Apply per-token Layer Normalization with affine scale gamma and shift beta."""
     if not x or not x[0]:
         raise ValueError("layer_norm requires non-empty input")
+    if eps < 0.0:
+        raise ValueError("eps must be >= 0")
     d = len(x[0])
     if len(gamma) != d or len(beta) != d:
         raise ValueError("gamma/beta length must match feature dimension")
@@ -80,7 +82,10 @@ def layer_norm(x: Matrix, gamma: Vector, beta: Vector, eps: float = 1e-5) -> Mat
             raise ValueError("ragged matrix in layer_norm")
         mean = math.fsum(row) / d
         var = math.fsum((v - mean) ** 2 for v in row) / d
-        inv_std = 1.0 / math.sqrt(var + eps)
+        denom_sq = var + eps
+        if denom_sq <= 0.0:
+            raise ValueError("layer_norm encountered zero variance with eps == 0")
+        inv_std = 1.0 / math.sqrt(denom_sq)
         out.append([gamma[j] * (row[j] - mean) * inv_std + beta[j] for j in range(d)])
     return out
 
@@ -111,13 +116,16 @@ def scaled_dot_product_attention(
     causal: bool = True,
 ) -> tuple[Matrix, Matrix]:
     """Compute Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k) + M) V."""
-    if not q or not k or not v:
-        raise ValueError("q, k, v must be non-empty")
+    if not q or not k or not v or not q[0] or not k[0] or not v[0]:
+        raise ValueError("q, k, v must be non-empty with positive feature dimension")
     t_q = len(q)
     t_k = len(k)
     d_k = len(q[0])
-    if len(k[0]) != d_k or len(v) != t_k:
+    if d_k <= 0 or len(k[0]) != d_k or len(v) != t_k:
         raise ValueError("incompatible Q, K, V dimensions")
+    d_v = len(v[0])
+    if any(len(row) != d_k for row in q) or any(len(row) != d_k for row in k) or any(len(row) != d_v for row in v):
+        raise ValueError("ragged Q, K, or V matrix")
 
     scale = 1.0 / math.sqrt(d_k)
     raw_scores = matmul(q, transpose(k))
@@ -187,8 +195,11 @@ class FeedForward:
     """Position-wise 2-layer MLP with GELU activation: GELU(x W1 + b1) W2 + b2."""
 
     def __init__(self, d_model: int, d_ff: int | None = None, seed: int = 0) -> None:
+        resolved_d_ff = 4 * d_model if d_ff is None else d_ff
+        if d_model <= 0 or resolved_d_ff <= 0:
+            raise ValueError(f"d_model ({d_model}) and d_ff ({resolved_d_ff}) must be positive")
         self.d_model = d_model
-        self.d_ff = 4 * d_model if d_ff is None else d_ff
+        self.d_ff = resolved_d_ff
 
         rng = random.Random(seed)
         self.w1: Matrix = _init_matrix(d_model, self.d_ff, 1.0 / math.sqrt(d_model), rng)
@@ -220,6 +231,8 @@ class TransformerBlock:
         d_ff: int | None = None,
         seed: int = 0,
     ) -> None:
+        if d_model <= 0:
+            raise ValueError(f"d_model ({d_model}) must be positive")
         self.gamma1: Vector = [1.0] * d_model
         self.beta1: Vector = [0.0] * d_model
         self.attn = MultiHeadAttention(d_model, n_heads, seed=seed)

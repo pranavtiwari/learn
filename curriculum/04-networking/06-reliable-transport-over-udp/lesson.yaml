@@ -1,0 +1,11 @@
+id: 04-06
+slug: reliable-transport-over-udp
+title: "Reliable Transport over UDP — Congestion Control & ARQ"
+track: 04-networking
+level: L3
+order: 27
+language: go
+estimated_minutes: 90
+prerequisites: [04-01]
+tags: [networking, udp, tcp, quic, congestion-control, arq, sack]
+summary: "Build a reliable, ordered, congestion-controlled transport protocol over lossy packet channels using selective ACKs and RTT estimation."

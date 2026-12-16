@@ -9,6 +9,8 @@ import (
 )
 
 var (
+	// ErrNotImplemented is returned by unimplemented starter methods.
+	ErrNotImplemented = errors.New("TODO: not implemented")
 	// ErrOverloaded is returned immediately when LoadShedder has no available concurrency slots.
 	ErrOverloaded = errors.New("load shedder: overloaded")
 	// ErrInsufficientReplicas is returned when FanOut cannot meet minRequired successful responses.
@@ -85,7 +87,7 @@ func NewLoadShedder(maxInFlight int) *LoadShedder {
 // ("", ErrOverloaded) without blocking.
 func (ls *LoadShedder) Execute(ctx context.Context, fn func(context.Context) (string, error)) (string, error) {
 	// TODO: implement
-	return "", nil
+	return "", ErrNotImplemented
 }
 
 // InFlight returns the number of currently executing requests.
@@ -134,7 +136,7 @@ func NewHedgedClient(replicas int, cfg HedgedConfig) *HedgedClient {
 // replicas after HedgeDelay (or immediately on primary error) while budget permits.
 func (c *HedgedClient) Do(ctx context.Context, fn BackendFunc) (string, error) {
 	// TODO: implement
-	return "", nil
+	return "", ErrNotImplemented
 }
 
 // FanOut queries all shards concurrently and returns as soon as minRequired shards
@@ -142,5 +144,5 @@ func (c *HedgedClient) Do(ctx context.Context, fn BackendFunc) (string, error) {
 // if reaching minRequired becomes impossible.
 func FanOut(ctx context.Context, shards int, minRequired int, fn func(ctx context.Context, shard int) (string, error)) ([]string, error) {
 	// TODO: implement
-	return nil, nil
+	return nil, ErrNotImplemented
 }

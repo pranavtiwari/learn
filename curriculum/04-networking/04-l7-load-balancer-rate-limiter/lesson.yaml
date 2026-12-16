@@ -1,0 +1,11 @@
+id: 04-04
+slug: l7-load-balancer-rate-limiter
+title: "L7 Load Balancer & Token-Bucket Rate Limiter"
+track: 04-networking
+level: L3
+order: 25
+language: go
+estimated_minutes: 90
+prerequisites: [04-02]
+tags: [networking, load-balancer, rate-limiter, reverse-proxy, p2c, ewma]
+summary: "Build a reverse proxy with active/passive health checks, power-of-two-choices balancing, and per-tenant token-bucket rate limiting."

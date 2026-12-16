@@ -6,6 +6,7 @@ import unittest
 from linalg import (
     NotSPDError,
     SingularMatrixError,
+    _backtracking,
     cholesky,
     condition_number,
     conjugate_gradient,
@@ -168,6 +169,16 @@ class TestQRLeastSquares(unittest.TestCase):
         self.assertAlmostEqual(sol[1], 2.0, places=8)
         self.assertLess(residual_max(A, sol, b), 1e-9)
 
+    def test_least_squares_noisy_overdetermined_normal_equations(self):
+        A = [[1.0, float(x)] for x in range(5)]
+        b = [1.2, 2.8, 5.3, 6.7, 9.1]
+        sol = solve_least_squares(A, b)
+        ax = matvec(A, sol)
+        resid = [ax[i] - b[i] for i in range(len(b))]
+        # Normal equations: A^T (A x - b) == 0
+        normal_resid = matvec(transpose(A), resid)
+        self.assertLess(norm(normal_resid), 1e-9)
+
 
 class TestEigenSVD(unittest.TestCase):
     def test_jacobi_eigen(self):
@@ -185,11 +196,38 @@ class TestEigenSVD(unittest.TestCase):
         with self.assertRaises(ValueError):
             jacobi_eigen_symmetric([[1.0, 2.0], [0.0, 1.0]])
 
+    def test_jacobi_3x3_dense_and_tiny_scale(self):
+        A3 = [[4.0, 1.0, 2.0], [1.0, 3.0, 1.0], [2.0, 1.0, 5.0]]
+        vals3, V3 = jacobi_eigen_symmetric(A3)
+        self.assertEqual(len(vals3), 3)
+        self.assertTrue(all(vals3[i] >= vals3[i + 1] for i in range(2)))
+        D3 = [[vals3[i] if i == j else 0.0 for j in range(3)] for i in range(3)]
+        self.assertTrue(mat_close(matmul(matmul(V3, D3), transpose(V3)), A3, tol=1e-9))
+        self.assertTrue(mat_close(matmul(transpose(V3), V3), identity(3), tol=1e-9))
+
+        scale = 1e-13
+        A_tiny = [[2.0 * scale, 1.0 * scale], [1.0 * scale, 2.0 * scale]]
+        vals_t, V_t = jacobi_eigen_symmetric(A_tiny)
+        self.assertAlmostEqual(vals_t[0], 3.0 * scale, delta=1e-22)
+        self.assertAlmostEqual(vals_t[1], 1.0 * scale, delta=1e-22)
+        self.assertTrue(mat_close(matmul(transpose(V_t), V_t), identity(2), tol=1e-9))
+
     def test_singular_values(self):
         sv = singular_values([[3.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -2.0]])
         self.assertEqual(len(sv), 3)
         for got, want in zip(sv, [3.0, 2.0, 1.0]):
             self.assertAlmostEqual(got, want, places=9)
+
+        # Tall (3x2) and wide (2x3) matrices must return min(m, n) singular values
+        sv_tall = singular_values([[1.0, 0.0], [0.0, 2.0], [0.0, 0.0]])
+        self.assertEqual(len(sv_tall), 2)
+        self.assertAlmostEqual(sv_tall[0], 2.0, places=9)
+        self.assertAlmostEqual(sv_tall[1], 1.0, places=9)
+
+        sv_wide = singular_values([[3.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+        self.assertEqual(len(sv_wide), 2)
+        self.assertAlmostEqual(sv_wide[0], 3.0, places=9)
+        self.assertAlmostEqual(sv_wide[1], 1.0, places=9)
 
     def test_svd_low_rank_rank1(self):
         u = [1.0, 2.0, 3.0]
@@ -213,10 +251,24 @@ class TestEigenSVD(unittest.TestCase):
         self.assertAlmostEqual(vec[1], math.sqrt(0.5), places=8)
         self.assertAlmostEqual(norm(vec), 1.0, places=12)
 
+        # Non-symmetric/unequal-diagonal and orthogonal-trap constant-row-sum matrix
+        lam2, vec2 = power_iteration([[3.0, 1.0], [1.0, 1.0]])
+        self.assertAlmostEqual(lam2, 2.0 + math.sqrt(2.0), places=7)
+        self.assertAlmostEqual(norm(vec2), 1.0, places=12)
+
+        lam3, vec3 = power_iteration([[1.0, -2.0], [-2.0, 1.0]])
+        self.assertAlmostEqual(lam3, 3.0, places=8)
+        self.assertAlmostEqual(abs(vec3[0]), math.sqrt(0.5), places=8)
+        self.assertAlmostEqual(vec3[0], -vec3[1], places=8)
+
     def test_condition_number(self):
         self.assertAlmostEqual(condition_number(identity(3)), 1.0, places=9)
         self.assertAlmostEqual(condition_number([[1.0, 0.0], [0.0, 100.0]]), 100.0, places=6)
+        self.assertAlmostEqual(condition_number([[1.0, 0.0], [0.0, 2.0], [0.0, 0.0]]), 2.0, places=9)
+        self.assertAlmostEqual(condition_number([[3.0, 0.0, 0.0], [0.0, 1.0, 0.0]]), 3.0, places=9)
         self.assertEqual(condition_number([[1.0, 2.0], [2.0, 4.0]]), float("inf"))
+        s2 = math.sqrt(2.0)
+        self.assertEqual(condition_number([[1.0, s2], [s2, 2.0]]), float("inf"))
 
 
 class TestOptimizers(unittest.TestCase):
@@ -241,6 +293,21 @@ class TestOptimizers(unittest.TestCase):
         self.assertLess(cg.iterations, gd.iterations)
         self.assertLessEqual(cg.iterations, 20)
 
+    def test_conjugate_gradient_anisotropic_bowl(self):
+        def aniso(x):
+            return 0.5 * (x[0] ** 2 + 100.0 * x[1] ** 2), [x[0], 100.0 * x[1]]
+
+        # kappa = 100: Armijo-backtracking PR+ CG needs ~86 iterations here
+        # (plain GD with a stable lr needs ~2000), so give it headroom.
+        res = conjugate_gradient(aniso, [10.0, 1.0], max_iter=300, tol=1e-8)
+        self.assertTrue(res.converged)
+        self.assertLess(res.grad_norm, 1e-8)
+        self.assertGreater(res.iterations, 1)  # the PR+ beta recurrence actually ran
+        gd = gradient_descent(aniso, [10.0, 1.0], lr=0.01, max_iter=5000, tol=1e-8)
+        self.assertLess(res.iterations * 5, gd.iterations)
+        self.assertAlmostEqual(res.x[0], 0.0, places=7)
+        self.assertAlmostEqual(res.x[1], 0.0, places=7)
+
     def test_lbfgs_quadratic_and_rosenbrock(self):
         self._check_quadratic(lbfgs(quadratic, [0.0, 0.0, 0.0]))
         # Spec start (-1, 1): one Armijo step (alpha=0.5) lands exactly on
@@ -258,6 +325,13 @@ class TestOptimizers(unittest.TestCase):
         for fn in (gradient_descent, momentum, conjugate_gradient, lbfgs):
             with self.assertRaises(ValueError):
                 fn(quadratic, [0.0, 0.0, 0.0], max_iter=0)
+        with self.assertRaises(ValueError):
+            momentum(quadratic, [0.0, 0.0, 0.0], momentum=-0.1)
+        with self.assertRaises(ValueError):
+            momentum(quadratic, [0.0, 0.0, 0.0], momentum=1.0)
+        # _backtracking refuses uphill direction (returns 0.0)
+        f0, g0 = quadratic([0.0, 0.0, 0.0])
+        self.assertEqual(_backtracking(quadratic, [0.0, 0.0, 0.0], g0, g0, f0), 0.0)
 
 
 if __name__ == "__main__":

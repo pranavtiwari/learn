@@ -1,0 +1,11 @@
+id: 16-03
+slug: capstone-distributed-search-engine
+title: "Capstone: Mini Distributed Search Engine (Inverted Index + TF-IDF + Sharding)"
+track: 16-system-design-capstones
+level: L4
+order: 37
+language: go
+estimated_minutes: 120
+prerequisites: [01-06, 06-03, 13-02]
+tags: [search, inverted-index, bm25, sharding, scatter-gather, hedging, distributed-systems, capstone]
+summary: "Build a scatter-gather distributed full-text search engine with partitioned inverted indexes, global IDF statistics, hedged fan-out, and top-k merge."

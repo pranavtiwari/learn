@@ -47,10 +47,18 @@ func (r *Ring) AddNode(node string) {
 
 	for i := 0; i < r.vnodes; i++ {
 		h := hashKey(fmt.Sprintf("%s#%d", node, i))
-		if _, collision := r.vnodeToNode[h]; !collision {
-			r.vnodeToNode[h] = node
-			r.ring = append(r.ring, h)
+		for salt := 0; ; salt++ {
+			if _, collision := r.vnodeToNode[h]; !collision {
+				break
+			}
+			if salt < 64 {
+				h = hashKey(fmt.Sprintf("%s#%d#%d", node, i, salt))
+			} else {
+				h++
+			}
 		}
+		r.vnodeToNode[h] = node
+		r.ring = append(r.ring, h)
 	}
 	slices.Sort(r.ring)
 }

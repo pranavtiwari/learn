@@ -23,7 +23,7 @@ Each node maintains a monotonic integer counter $C$:
 **Limitation:** The converse is *false*—$L(a) < L(b)$ does **not** prove $a \to b$. Two independent events on different nodes can have $L(a) = 1$ and $L(b) = 2$ without knowing about each other.
 
 ### Vector Clocks (Exact Causality & Concurrency Detection)
-Each node tracks a vector $V$ mapping every `nodeID` to its logical counter:
+`VectorClock` is a value-like mutable map (`entries`) intended for single-writer/caller-synchronized use (whereas `LamportClock` and `CausalStore` are safe for concurrent goroutine access). Each node tracks a vector $V$ mapping every `nodeID` to its logical counter:
 1. On a local write at node $i$: increment $V[i] \leftarrow V[i] + 1$.
 2. On receiving state with vector $W$: merge component-wise $V[k] \leftarrow \max(V[k], W[k])$ for all $k$, then increment $V[i]$ on the next event.
 
@@ -37,7 +37,8 @@ Comparing two vectors $A$ and $B$ (treating missing keys as `0`):
 When a key-value store receives a write with causal `context`:
 - Advance the clock: `newClock = copy(context); newClock.Increment(nodeID)`.
 - Any existing version whose clock is `Before` or `Equal` to `newClock` is causally superseded and **pruned**.
-- Any existing version that is `Concurrent` (or `After`) is **kept as a sibling**.
+- If any existing version is `After` `newClock` (strictly dominates the stale write), keep the existing versions and **do not** append `newClock`—preserving the **antichain** invariant (stored siblings are always mutually `Concurrent`).
+- Otherwise, `newClock` is `Concurrent` with remaining siblings and is **appended**.
 - On read, the client sees all siblings, merges their clocks, and writes back a reconciled value—collapsing the conflict back into a single version!
 
 ---

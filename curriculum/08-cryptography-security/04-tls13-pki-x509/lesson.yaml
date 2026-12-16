@@ -1,0 +1,11 @@
+id: 08-04
+slug: tls13-pki-x509
+title: "TLS 1.3 Handshake, PKI & X.509 Certificate Chains"
+track: 08-cryptography-security
+level: L3
+order: 9
+language: python
+estimated_minutes: 90
+prerequisites: [08-02, 08-03]
+tags: [cryptography, security, tls, hkdf, pki, x509, handshake]
+summary: "Implement a TLS 1.3 key-schedule & 1-RTT handshake state machine paired with X.509-style certificate chain and hostname verification."

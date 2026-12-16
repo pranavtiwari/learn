@@ -56,6 +56,50 @@ class TestTokenizeAndBM25(unittest.TestCase):
         self.assertEqual(idx.search("nonexistentterm"), [])
         self.assertEqual(BM25Index().search("cat"), [])
 
+    def test_bm25_quantitative_idf_tf_saturation_and_length_norm(self):
+        # 1) IDF differentiation & exact BM25 score check
+        idx = BM25Index()
+        idx.add_document("d1", "common rare")
+        idx.add_document("d2", "common other")
+        idx.add_document("d3", "common third")
+        # N=3, avgdl=2.0. "common" df=3, "rare" df=1.
+        # For d1 on query "common": dl=2 == avgdl, norm=1, tf=1 -> score = idf("common")
+        hits_common = dict(idx.search("common", k=3))
+        hits_rare = dict(idx.search("rare", k=3))
+        expected_idf_common = math.log(1.0 + (3 - 3 + 0.5) / (3 + 0.5))
+        expected_idf_rare = math.log(1.0 + (3 - 1 + 0.5) / (1 + 0.5))
+        self.assertAlmostEqual(hits_common["d1"], expected_idf_common, places=9)
+        self.assertAlmostEqual(hits_rare["d1"], expected_idf_rare, places=9)
+        self.assertGreater(hits_rare["d1"], hits_common["d1"])
+
+        # 2) TF saturation (k1=1.5): equal length docs with tf=1, tf=2, tf=10
+        idx_tf = BM25Index()
+        idx_tf.add_document("t1", "alpha pad1 pad2 pad3 pad4 pad5 pad6 pad7 pad8 pad9")
+        idx_tf.add_document("t2", "alpha alpha pad1 pad2 pad3 pad4 pad5 pad6 pad7 pad8")
+        idx_tf.add_document("t10", " ".join(["alpha"] * 10))
+        tf_scores = dict(idx_tf.search("alpha", k=3))
+        k1 = 1.5
+        self.assertGreater(tf_scores["t2"], tf_scores["t1"])
+        self.assertGreater(tf_scores["t10"], tf_scores["t2"])
+        # Ratio t2 / t1 with equal dl=avgdl=10: (2*(k1+1)/(2+k1)) / (1*(k1+1)/(1+k1))
+        expected_tf_ratio = (2.0 / (2.0 + k1)) / (1.0 / (1.0 + k1))
+        self.assertAlmostEqual(tf_scores["t2"] / tf_scores["t1"], expected_tf_ratio, places=9)
+        # Sublinear saturation: going 1->10 gives less than 2.5x, not 10x
+        self.assertLess(tf_scores["t10"] / tf_scores["t1"], 2.5)
+
+        # 3) Length normalization (b=0.75): short vs long doc both with tf=1
+        idx_len = BM25Index()
+        idx_len.add_document("short", "target")
+        idx_len.add_document("long", "target f1 f2 f3 f4 f5 f6 f7 f8 f9")
+        len_scores = dict(idx_len.search("target", k=2))
+        avgdl = (1 + 10) / 2.0
+        b = 0.75
+        norm_short = 1.0 - b + b * (1 / avgdl)
+        norm_long = 1.0 - b + b * (10 / avgdl)
+        expected_len_ratio = (1.0 + k1 * norm_long) / (1.0 + k1 * norm_short)
+        self.assertGreater(len_scores["short"], len_scores["long"])
+        self.assertAlmostEqual(len_scores["short"] / len_scores["long"], expected_len_ratio, places=9)
+
 
 class TestEmbeddings(unittest.TestCase):
     def test_deterministic_and_normalized(self):
@@ -82,8 +126,12 @@ class TestEmbeddings(unittest.TestCase):
         )
         self.assertEqual(cosine_similarity(embed_text(""), embed_text("apple")), 0.0)
         self.assertEqual(cosine_similarity([0.0, 0.0], [1.0, 2.0]), 0.0)
+        with self.assertRaises(ValueError):
+            cosine_similarity([1.0, 0.0], [1.0, 0.0, 0.0])
 
     def test_vector_index(self):
+        with self.assertRaises(ValueError):
+            VectorIndex(dim=0)
         idx = VectorIndex()
         idx.add_document("fruit", "apple")
         idx.add_document("pet", "dog")
@@ -113,6 +161,8 @@ class TestRRFAndHybrid(unittest.TestCase):
         self.assertEqual([d for d, _ in fused], ["a", "b"])
         self.assertAlmostEqual(dict(fused)["a"], 1 / 61)
         self.assertAlmostEqual(dict(fused)["b"], 1 / 62)
+        with self.assertRaises(ValueError):
+            reciprocal_rank_fusion([["a"]], k=-1)
 
     def _hybrid(self) -> HybridRetriever:
         h = HybridRetriever()
@@ -137,6 +187,14 @@ class TestRRFAndHybrid(unittest.TestCase):
         h.add_document("x", "apple banana")
         with self.assertRaises(ValueError):
             h.add_document("x", "other text")
+
+        # Validate both indexes before mutating either
+        bm25_2, vector_2 = BM25Index(), VectorIndex()
+        vector_2.add_document("only_vec", "apple")
+        h2 = HybridRetriever(bm25=bm25_2, vector=vector_2)
+        with self.assertRaises(ValueError):
+            h2.add_document("only_vec", "pear")
+        self.assertEqual(h2.bm25.search("pear"), [])
 
 
 def _double_tool(calls: list[int]) -> Tool:
@@ -203,6 +261,27 @@ class TestValidateToolArgs(unittest.TestCase):
             with self.subTest(args=args):
                 self.assertNotEqual(validate_tool_args(self.tool, args), [])
 
+    def test_non_string_keys_and_untyped_property(self):
+        tool = Tool(
+            name="flex",
+            description="flex",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "1": {"type": "string"},
+                    "any_val": {"description": "no type constraint"},
+                },
+                "required": [],
+            },
+            func=lambda **kw: None,
+        )
+        # Non-string key must produce an error even if str(key) is in properties
+        errors = validate_tool_args(tool, {1: "hello"})
+        self.assertNotEqual(errors, [])
+        # Property omitting "type" accepts any value
+        self.assertEqual(validate_tool_args(tool, {"any_val": 42}), [])
+        self.assertEqual(validate_tool_args(tool, {"any_val": [1, 2]}), [])
+
 
 class TestToolExecutor(unittest.TestCase):
     def _scripted(self, script):
@@ -268,6 +347,42 @@ class TestToolExecutor(unittest.TestCase):
         result = executor.run(model_fn)
         self.assertEqual((result.final_content, result.steps, result.tool_calls), ("hi", 1, []))
 
+    def test_malformed_responses_tool_exception_and_validation(self):
+        with self.assertRaises(ValueError):
+            ToolExecutor({}, max_steps=-1)
+
+        calls: list[int] = []
+        executor = ToolExecutor({"double": _double_tool(calls)}, max_steps=5)
+        model_fn, snapshots = self._scripted(
+            [
+                "not a mapping",  # type: ignore[list-item]
+                {"type": "mystery"},
+                {"type": "tool_call", "name": "double", "args": [1, 2]},
+                {"type": "final", "content": "recovered"},
+            ]
+        )
+        result = executor.run(model_fn)
+        self.assertEqual(result.final_content, "recovered")
+        self.assertEqual(result.steps, 4)
+        self.assertEqual(len(snapshots[3]), 3)
+        self.assertIn("invalid model response", snapshots[1][0]["error"])
+        self.assertIn("unsupported response type", snapshots[2][1]["error"])
+        self.assertIn("invalid arguments", snapshots[3][2]["error"])
+
+        def boom() -> None:
+            raise RuntimeError("tool crashed")
+
+        bomb_tool = Tool(
+            name="boom",
+            description="boom",
+            parameters={"type": "object", "properties": {}, "required": []},
+            func=boom,
+        )
+        exec_boom = ToolExecutor({"boom": bomb_tool}, max_steps=3)
+        fn_boom, _ = self._scripted([{"type": "tool_call", "name": "boom", "args": {}}])
+        with self.assertRaises(RuntimeError):
+            exec_boom.run(fn_boom)
+
 
 class TestMetrics(unittest.TestCase):
     def test_recall_precision_rr_hand_values(self):
@@ -323,6 +438,23 @@ class TestRunEval(unittest.TestCase):
             (report.mean_recall_at_k, report.mrr, report.pass_rate, report.n_cases, report.per_case),
             (0.0, 0.0, 0.0, 0, ()),
         )
+        with self.assertRaises(ValueError):
+            run_eval(lambda q: [], [], k=0)
+
+    def test_run_eval_k_truncation_and_empty_relevant(self):
+        cases = [EvalCase("q1", frozenset({"a", "b"}))]
+        report = run_eval(lambda q: ["x", "a", "b"], cases, k=1)
+        self.assertEqual(report.mean_recall_at_k, 0.0)
+        self.assertEqual(report.mrr, 0.0)
+        self.assertEqual(report.pass_rate, 0.0)
+        self.assertFalse(report.per_case[0]["passed"])
+        self.assertEqual(report.per_case[0]["retrieved"], ["x", "a", "b"])
+
+        empty_rel_report = run_eval(lambda q: ["a"], [EvalCase("q", frozenset())], k=3)
+        self.assertEqual(empty_rel_report.mean_recall_at_k, 0.0)
+        self.assertEqual(empty_rel_report.mrr, 0.0)
+        self.assertEqual(empty_rel_report.pass_rate, 0.0)
+        self.assertFalse(empty_rel_report.per_case[0]["passed"])
 
     def test_run_eval_on_hybrid_corpus(self):
         h = HybridRetriever()

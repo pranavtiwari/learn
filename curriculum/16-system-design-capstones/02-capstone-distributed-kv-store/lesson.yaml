@@ -1,0 +1,11 @@
+id: 16-02
+slug: capstone-distributed-kv-store
+title: "Capstone: Distributed Key-Value Store (WAL + LSM + Consistent Hashing + Raft)"
+track: 16-system-design-capstones
+level: L4
+order: 36
+language: go
+estimated_minutes: 150
+prerequisites: [05-03, 06-03, 06-05]
+tags: [distributed-systems, raft, wal, sharding, consistent-hashing, linearizability, capstone]
+summary: "Integrate sharding, Raft replication groups, and persistent WAL/LSM storage into a fault-tolerant linearizable distributed KV cluster."

@@ -1,0 +1,11 @@
+id: 13-04
+slug: model-checking-mini-tlaplus
+title: "Model Checking, State-Space Exploration & Invariant Checking (Mini TLA+)"
+track: 13-simulation-verification
+level: L3
+order: 31
+language: go
+estimated_minutes: 90
+prerequisites: [06-02, 01-04]
+tags: [model-checking, tla-plus, verification, bfs, invariants, formal-methods]
+summary: "Build a tiny explicit-state model checker in Go that explores all interleavings of protocol state machines and outputs minimal counterexample traces."

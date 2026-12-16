@@ -42,7 +42,7 @@ def softmax_cross_entropy(
         if len(row) != vocab:
             raise ValueError("logit rows must all have the same length")
     for t in targets:
-        if not isinstance(t, int) or t < 0 or t >= vocab:
+        if isinstance(t, bool) or not isinstance(t, int) or t < 0 or t >= vocab:
             raise ValueError(f"target {t!r} out of range [0, {vocab})")
 
     total_loss = 0.0
@@ -74,7 +74,7 @@ def clip_grad_norm(
     """
     if max_norm <= 0:
         raise ValueError("max_norm must be positive")
-    norm = math.sqrt(sum(g * g for g in grads))
+    norm = math.hypot(*grads)
     if norm > max_norm:
         scale = max_norm / norm
         return [g * scale for g in grads], norm
@@ -135,13 +135,13 @@ class AdamW:
     the gradient, unlike L2 regularization inside Adam.
     """
 
-    def __init__(
-        self,
-        lr: float = 1e-3,
-        betas: tuple[float, float] = (0.9, 0.999),
-        eps: float = 1e-8,
-        weight_decay: float = 0.01,
-    ) -> None:
+    @staticmethod
+    def _validate_hyperparams(
+        lr: float,
+        betas: tuple[float, float] | list[float],
+        eps: float,
+        weight_decay: float,
+    ) -> tuple[float, tuple[float, float], float, float]:
         if lr < 0:
             raise ValueError("lr must be >= 0")
         if len(betas) != 2:
@@ -153,13 +153,22 @@ class AdamW:
             raise ValueError("eps must be > 0")
         if weight_decay < 0:
             raise ValueError("weight_decay must be >= 0")
-        self.lr = float(lr)
-        self.betas: tuple[float, float] = (b1, b2)
-        self.eps = float(eps)
-        self.weight_decay = float(weight_decay)
+        return float(lr), (b1, b2), float(eps), float(weight_decay)
+
+    def __init__(
+        self,
+        lr: float = 1e-3,
+        betas: tuple[float, float] = (0.9, 0.999),
+        eps: float = 1e-8,
+        weight_decay: float = 0.01,
+    ) -> None:
+        self.lr, self.betas, self.eps, self.weight_decay = self._validate_hyperparams(
+            lr, betas, eps, weight_decay
+        )
         self.m: list[float] = []
         self.v: list[float] = []
         self.t: int = 0
+        self._initialized: bool = False
 
     def step(
         self,
@@ -173,11 +182,12 @@ class AdamW:
         eff_lr = self.lr if lr is None else float(lr)
         if eff_lr < 0:
             raise ValueError("lr must be >= 0")
-        if not self.m:
+        if not self._initialized:
             if self.t != 0:
                 raise ValueError("optimizer state size mismatch")
             self.m = [0.0] * len(params)
             self.v = [0.0] * len(params)
+            self._initialized = True
         if len(self.m) != len(params) or len(self.v) != len(params):
             raise ValueError("params size does not match optimizer state")
 
@@ -217,18 +227,24 @@ class AdamW:
         v = list(state.get("v", []))
         if len(m) != len(v):
             raise ValueError("state m and v must have the same length")
+        t_raw = state.get("t", 0)
+        if isinstance(t_raw, bool) or not isinstance(t_raw, int) or t_raw < 0:
+            raise ValueError("state t must be a non-negative integer")
+        lr = state.get("lr", self.lr)
+        betas = state.get("betas", self.betas)
+        eps = state.get("eps", self.eps)
+        weight_decay = state.get("weight_decay", self.weight_decay)
+        lr_val, betas_val, eps_val, wd_val = self._validate_hyperparams(
+            lr, betas, eps, weight_decay
+        )
         self.m = [float(x) for x in m]
         self.v = [float(x) for x in v]
-        self.t = int(state.get("t", 0))
-        if "lr" in state:
-            self.lr = float(state["lr"])
-        if "betas" in state:
-            b = state["betas"]
-            self.betas = (float(b[0]), float(b[1]))
-        if "eps" in state:
-            self.eps = float(state["eps"])
-        if "weight_decay" in state:
-            self.weight_decay = float(state["weight_decay"])
+        self.t = t_raw
+        self.lr = lr_val
+        self.betas = betas_val
+        self.eps = eps_val
+        self.weight_decay = wd_val
+        self._initialized = bool(self.m) or self.t > 0
 
 
 # ---------------------------------------------------------------------------
@@ -306,7 +322,7 @@ class TinyLM:
                 f"context length {len(context)} != {self.context_len}"
             )
         for tok in context:
-            if not isinstance(tok, int) or tok < 0 or tok >= self.vocab_size:
+            if isinstance(tok, bool) or not isinstance(tok, int) or tok < 0 or tok >= self.vocab_size:
                 raise ValueError(f"token {tok!r} out of range [0, {self.vocab_size})")
 
     def _hidden(self, context: list[int]) -> list[float]:
@@ -349,7 +365,7 @@ class TinyLM:
         for ctx in contexts:
             self._validate_context(ctx)
         for t in targets:
-            if not isinstance(t, int) or t < 0 or t >= self.vocab_size:
+            if isinstance(t, bool) or not isinstance(t, int) or t < 0 or t >= self.vocab_size:
                 raise ValueError(f"target {t!r} out of range [0, {self.vocab_size})")
 
         v_size, d = self.vocab_size, self.d_model

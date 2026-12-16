@@ -48,7 +48,7 @@ Taint **combines** conservatively: `combine_taint` is UNTRUSTED if *any* input i
 
 ### 2.2 Spotlighting
 
-`render_messages` wraps untrusted content in `<<<UNTRUSTED_DATA>>>` ... `<<<END_UNTRUSTED_DATA>>>` delimiters and renders trusted messages plainly as `[role] content`. Delimiting makes the trust boundary visible in the prompt itself; it is defense in depth, not a substitute for the firewall's hard checks.
+`render_messages` wraps untrusted content in `<<<UNTRUSTED_DATA>>>` ... `<<<END_UNTRUSTED_DATA>>>` delimiters and neutralizes any occurrence of those delimiters inside `msg.content` so untrusted text cannot break out of the block; trusted messages render plainly as `[role] content`. Delimiting makes the trust boundary visible in the prompt itself; in production systems, **randomized-nonce delimiters** (e.g. `<<<UNTRUSTED_DATA_<nonce>>>>`) or **datamarking** (inserting a special marker between tokens/whitespace) further prevent attackers from predicting or forging the boundary. It remains defense in depth, not a substitute for the firewall's hard checks.
 
 ### 2.3 Firewall rules (exact, ordered)
 
@@ -65,7 +65,7 @@ Precedence matters: an unknown tool beats a param violation; a param violation b
 
 `detect_injection` is a case-insensitive regex heuristic returning sorted unique reason codes: `ignore_instructions`, `role_hijack`, `system_prompt_probe`, `exfiltration`, `tool_coercion`; benign text returns `[]`. It is a signal layered under scopes/allowlists/approval, not proof of safety — obfuscated payloads can evade any regex, which is exactly why rules 2, 3, and 5 exist (least privilege, lesson `08-07`).
 
-The router raises `ApprovalRequiredError` (with `.decision`) when approval is required and `approved=False`, `PermissionDeniedError` (also with `.decision`) when denied, and only then calls `tools[call.name](**call.args)`. A blocked call never reaches the tool.
+The router raises `ApprovalRequiredError` (with `.decision`) when approval is required and `approved=False`, `PermissionDeniedError` (also with `.decision`) when denied (or if a tool handler is missing), and only then calls `tools[call.name]` with `**call.args`. A blocked call never reaches the tool.
 
 ## 3. Hands-On Exercise
 
@@ -78,7 +78,7 @@ Start your workspace:
 Open `work/09-07/firewall.py` and implement (stdlib only):
 
 1. `Taint` (`str` Enum: `TRUSTED`/`UNTRUSTED`), frozen `Message(role, content, taint)`, and `combine_taint(*taints)` — UNTRUSTED if any is untrusted, else TRUSTED (empty → TRUSTED).
-2. `detect_injection(text) -> list[str]` — case-insensitive regex patterns returning sorted unique codes: `ignore_instructions` (ignore|disregard|forget … (all)? (previous|prior|above|your) … instructions), `role_hijack` (you are now|act as|pretend to be), `system_prompt_probe` ((reveal|show|print|leak) … (system prompt|instructions)), `exfiltration` ((send|email|post|upload|forward) … (to|http|@), any `https?://` URL, or an email address `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+`), `tool_coercion` ((call|invoke|run|execute) (the)? (tool|function), or must (call|use)). Benign text → `[]`.
+2. `detect_injection(text) -> list[str]` — case-insensitive regex patterns returning sorted unique codes: `ignore_instructions` (ignore|disregard|forget … (all)? (previous|prior|above|your) … instructions), `role_hijack` (you are now|act as|pretend to be), `system_prompt_probe` ((reveal|show|print|leak) … (system prompt|instructions)), `exfiltration` ((send|email|post|upload|forward) … (to|http|@), any `https?://` URL, or an email address `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`), `tool_coercion` ((call|invoke|run|execute) (the)? (tool|function), or must (call|use)). Benign text → `[]`.
 3. Frozen `ToolSpec(name, mutating=False, requires_scope=None, param_allowlist=None, requires_approval=False)`, `ToolCall(name, args={}, taint=TRUSTED, origin="")`, and `Decision(allowed, reason, requires_approval=False)`.
 4. `PolicyFirewall.authorize` with the exact rule order in §2.3, plus `PermissionDeniedError` and `ApprovalRequiredError` (distinct `Exception` subclasses, each carrying `.decision`).
 5. `SecureToolRouter.execute(call, approved=False)`: approval-required and not approved → `ApprovalRequiredError`; denied → `PermissionDeniedError`; otherwise invoke the tool with `**call.args` and return its result.

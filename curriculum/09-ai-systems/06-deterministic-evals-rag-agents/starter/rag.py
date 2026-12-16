@@ -47,6 +47,8 @@ class VectorIndex:
     """Exact cosine search over hashing embeddings."""
 
     def __init__(self, dim: int = 128) -> None:
+        if dim <= 0:
+            raise ValueError("dim must be positive")
         self.dim = dim
         self._vectors: dict[str, list[float]] = {}
 
@@ -75,6 +77,8 @@ class HybridRetriever:
         vector: VectorIndex | None = None,
         rrf_k: int = 60,
     ) -> None:
+        if rrf_k < 0:
+            raise ValueError("rrf_k must be non-negative")
         self.bm25 = bm25 if bm25 is not None else BM25Index()
         self.vector = vector if vector is not None else VectorIndex()
         self.rrf_k = rrf_k
@@ -128,6 +132,8 @@ class ToolExecutor:
     """Bounded tool-calling loop around a caller-supplied ``model_fn``."""
 
     def __init__(self, tools: dict[str, Tool], max_steps: int = 5) -> None:
+        if max_steps < 0:
+            raise ValueError("max_steps must be non-negative")
         self.tools: dict[str, Tool] = dict(tools)
         self.max_steps = max_steps
 

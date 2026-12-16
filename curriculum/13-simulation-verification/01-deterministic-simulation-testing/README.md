@@ -2,7 +2,7 @@
 
 **Track:** `13-simulation-verification` | **Difficulty:** L4 (Staff / Principal) | **Language:** Go | **Est. Time:** 105 min
 
-> Prerequisites: [06-02 Logical & Vector Clocks](../../../06-distributed-systems/02-logical-vector-clocks/README.md), [06-05 Raft Consensus](../../../06-distributed-systems/05-raft-consensus/README.md) — this harness is how you would stress-test that Raft.
+> Prerequisites: [06-02 Logical & Vector Clocks](../../06-distributed-systems/02-logical-vector-clocks/README.md), [06-05 Raft Consensus](../../06-distributed-systems/05-raft-consensus/README.md) — this harness is how you would stress-test that Raft.
 
 ---
 
@@ -83,4 +83,4 @@ The suite proves the DST contract: identical seeds give identical delivered sequ
 - FoundationDB's deterministic simulation testing: the "Simulation" chapters of its architecture/design documentation and engineering talks (Will Wilson et al.) — the canonical DST system, credited with finding bugs in nearly every release.
 - Microsoft's deterministic simulation / DST work for distributed systems (e.g., the Calcaterra et al. line of work on deterministic testing of Azure-scale systems, and the Coyote testing framework) — systematic exploration of schedules from one seed.
 - Jepsen (Kyle Kingsbury) — the adversarial, *real-cluster* counterpart: Jepsen finds consistency bugs in production deployments, DST finds them in simulation before deployment; compare their trade-offs.
-- [06-05 Raft Consensus](../../../06-distributed-systems/05-raft-consensus/README.md) — run that deterministic Raft state machine on this harness to explore partitions and crash-recovery beyond unit tests.
+- [06-05 Raft Consensus](../../06-distributed-systems/05-raft-consensus/README.md) — run that deterministic Raft state machine on this harness to explore partitions and crash-recovery beyond unit tests.

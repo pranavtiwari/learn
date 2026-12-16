@@ -117,6 +117,7 @@ func (s *Store) Begin(level IsolationLevel) *Txn {
 		isolation: level,
 		writes:    make(map[string]*writeEnt),
 		readSet:   make(map[string]struct{}),
+		readFrom:  make(map[uint64]struct{}),
 	}
 }
 
@@ -197,6 +198,7 @@ type Txn struct {
 	isolation IsolationLevel
 	writes    map[string]*writeEnt
 	readSet   map[string]struct{}
+	readFrom  map[uint64]struct{}
 	done      bool
 	readOnly  bool
 	// roViolation is set by Put/Delete on a read-only transaction.
@@ -221,7 +223,13 @@ func (t *Txn) Get(key string) ([]byte, bool) {
 	}
 	t.readSet[key] = struct{}{}
 	v, ok := visibleAt(s.versions[key], t.snapshot)
-	if !ok || v.Deleted {
+	if !ok {
+		return nil, false
+	}
+	if v.WriterID != 0 {
+		t.readFrom[v.WriterID] = struct{}{}
+	}
+	if v.Deleted {
 		return nil, false
 	}
 	return copyBytes(v.Value), true
@@ -241,11 +249,14 @@ func (t *Txn) Scan(prefix string) []KeyValue {
 		if len(key) < len(prefix) || key[:len(prefix)] != prefix {
 			continue
 		}
+		t.readSet[key] = struct{}{}
 		v, ok := visibleAt(chain, t.snapshot)
 		if !ok {
 			continue
 		}
-		t.readSet[key] = struct{}{}
+		if v.WriterID != 0 {
+			t.readFrom[v.WriterID] = struct{}{}
+		}
 		if v.Deleted {
 			continue
 		}
@@ -354,6 +365,43 @@ func cycleThroughSelf(graph map[uint64]map[uint64]bool, self uint64) bool {
 	return false
 }
 
+func (t *Txn) checkSSILocked() (map[uint64]map[uint64]bool, error) {
+	s := t.store
+	candidate := copyGraph(s.antidependency)
+	// wr dependencies: self read a version written by wid.
+	for wid := range t.readFrom {
+		if wid != t.id {
+			addEdge(candidate, wid, t.id)
+		}
+	}
+	// Outgoing rw edges: self read a key a later-committed writer rewrote.
+	for key := range t.readSet {
+		for _, info := range s.committedTxns {
+			if info.id == t.id || info.commitTS <= t.snapshot {
+				continue
+			}
+			if info.wrote(key) {
+				addEdge(candidate, t.id, info.id)
+			}
+		}
+	}
+	// Inbound rw edges: a committed reader read a key self writes.
+	for key := range t.writes {
+		for _, info := range s.committedTxns {
+			if info.id == t.id {
+				continue
+			}
+			if info.read(key) {
+				addEdge(candidate, info.id, t.id)
+			}
+		}
+	}
+	if cycleThroughSelf(candidate, t.id) {
+		return nil, ErrSerializationFailure
+	}
+	return candidate, nil
+}
+
 func (t *Txn) registerLocked(commitTS uint64, graph map[uint64]map[uint64]bool) {
 	s := t.store
 	info := &txnInfo{
@@ -402,14 +450,22 @@ func (t *Txn) Commit() error {
 			return ErrReadOnly
 		}
 		if t.isolation == Serializable {
-			t.registerLocked(t.snapshot, nil)
+			candidate, err := t.checkSSILocked()
+			if err != nil {
+				return err
+			}
+			t.registerLocked(t.snapshot, candidate)
 		}
 		return nil
 	}
 
 	if len(t.writes) == 0 {
 		if t.isolation == Serializable {
-			t.registerLocked(t.snapshot, nil)
+			candidate, err := t.checkSSILocked()
+			if err != nil {
+				return err
+			}
+			t.registerLocked(t.snapshot, candidate)
 		}
 		return nil
 	}
@@ -422,34 +478,13 @@ func (t *Txn) Commit() error {
 		}
 	}
 
-	// SSI check on a copy of the graph.
+	// SSI check on a copy of the graph (tracks wr + rw cycles, incl. read-only txns).
 	var candidate map[uint64]map[uint64]bool
 	if t.isolation == Serializable {
-		candidate = copyGraph(s.antidependency)
-		// Outgoing edges: self read a key a later-committed writer rewrote.
-		for key := range t.readSet {
-			for _, info := range s.committedTxns {
-				if info.id == t.id || info.commitTS <= t.snapshot {
-					continue
-				}
-				if info.wrote(key) {
-					addEdge(candidate, t.id, info.id)
-				}
-			}
-		}
-		// Inbound edges: a committed reader read a key self writes.
-		for key := range t.writes {
-			for _, info := range s.committedTxns {
-				if info.id == t.id {
-					continue
-				}
-				if info.read(key) {
-					addEdge(candidate, info.id, t.id)
-				}
-			}
-		}
-		if cycleThroughSelf(candidate, t.id) {
-			return ErrSerializationFailure
+		var err error
+		candidate, err = t.checkSSILocked()
+		if err != nil {
+			return err
 		}
 	}
 

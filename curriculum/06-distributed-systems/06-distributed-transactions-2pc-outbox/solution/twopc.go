@@ -294,17 +294,19 @@ func (c *Coordinator) Execute(xid string, parts map[string]Participant, ops []Op
 	return firstErr
 }
 
-// ExecuteWithOutbox commits via Execute and, only on success (err == nil),
-// records ev in the outbox as part of the same logical transaction. An
-// aborted (or partially failed) transaction adds nothing to the outbox.
+// ExecuteWithOutbox commits via Execute and records ev in the outbox whenever
+// the durable commit decision was reached (i.e., err is nil OR a transient
+// Phase-2 Commit error after logging "commit", which Recover will finish).
+// Only an aborted transaction (ErrAborted) skips the outbox.
 func (c *Coordinator) ExecuteWithOutbox(xid string, parts map[string]Participant, ops []Op, outbox *Outbox, ev OutboxEvent) error {
-	if err := c.Execute(xid, parts, ops); err != nil {
+	err := c.Execute(xid, parts, ops)
+	if errors.Is(err, ErrAborted) {
 		return err
 	}
 	if outbox != nil {
 		outbox.Add(ev)
 	}
-	return nil
+	return err
 }
 
 // RecoveryReport summarises Recover: the decided xids (sorted) and the
@@ -493,6 +495,14 @@ func (e *SagaError) Error() string {
 		return "<nil>"
 	}
 	return fmt.Sprintf("saga step %q failed: %v (%d compensation error(s))", e.FailedStep, e.Err, len(e.CompensationErrors))
+}
+
+// Unwrap allows errors.Is / errors.As to match the underlying step failure.
+func (e *SagaError) Unwrap() error {
+	if e == nil {
+		return nil
+	}
+	return e.Err
 }
 
 // RunSaga runs steps in order. On failure at step i it compensates the

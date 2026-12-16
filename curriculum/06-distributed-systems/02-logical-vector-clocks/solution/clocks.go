@@ -198,8 +198,9 @@ func NewCausalStore() *CausalStore {
 
 // Put writes value for key at nodeID using the caller's causal context (may be nil).
 // It advances the clock for nodeID, prunes existing siblings causally dominated
-// by (Before or Equal to) the new clock, retains concurrent/newer siblings, and
-// returns a copy of the newly created vector clock.
+// by (Before or Equal to) the new clock, preserves the antichain (ignoring the
+// write if an existing version is After the new clock), and returns a copy of
+// the newly created vector clock.
 func (s *CausalStore) Put(key, value, nodeID string, context *VectorClock) *VectorClock {
 	newClock := NewVectorClock()
 	if context != nil {
@@ -212,17 +213,23 @@ func (s *CausalStore) Put(key, value, nodeID string, context *VectorClock) *Vect
 
 	existing := s.data[key]
 	kept := make([]VersionedValue, 0, len(existing)+1)
+	dominated := false
 	for _, v := range existing {
 		ord := v.Clock.Compare(newClock)
+		if ord == After {
+			dominated = true
+		}
 		if ord == Before || ord == Equal {
 			continue
 		}
 		kept = append(kept, v)
 	}
-	kept = append(kept, VersionedValue{
-		Value: value,
-		Clock: newClock.Copy(),
-	})
+	if !dominated {
+		kept = append(kept, VersionedValue{
+			Value: value,
+			Clock: newClock.Copy(),
+		})
+	}
 	s.data[key] = kept
 	return newClock.Copy()
 }
