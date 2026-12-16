@@ -171,17 +171,27 @@ func TestCoordinatorDeleteAndUpsertRouting(t *testing.T) {
 	}
 }
 
-func TestPartialResultsOnDownShard(t *testing.T) {
-	c := buildCluster(t, 3, corpus())
-	// Take every shard down except find docs on live ones: simulate by
-	// marking two concrete shards down via shards list internals.
-	c.mu.Lock()
-	for i, s := range c.shards {
-		if i < 2 {
-			s.(*SearchShard).SetDown(true)
+func buildConcreteCluster(t *testing.T, n int, docs []Document) (*Coordinator, []*SearchShard) {
+	t.Helper()
+	c := NewCoordinator(nil)
+	shards := make([]*SearchShard, n)
+	for i := 0; i < n; i++ {
+		s := NewSearchShard(shardName(i))
+		shards[i] = s
+		c.RegisterShard(s)
+	}
+	for _, d := range docs {
+		if err := c.Index(d); err != nil {
+			t.Fatalf("Index %s: %v", d.ID, err)
 		}
 	}
-	c.mu.Unlock()
+	return c, shards
+}
+
+func TestPartialResultsOnDownShard(t *testing.T) {
+	c, shards := buildConcreteCluster(t, 3, corpus())
+	shards[0].SetDown(true)
+	shards[1].SetDown(true)
 	resp, err := c.Search("go", 10, SearchOptions{Timeout: 2 * time.Second})
 	if err != nil {
 		t.Fatalf("Search: %v", err)
@@ -201,14 +211,8 @@ func TestPartialResultsOnDownShard(t *testing.T) {
 }
 
 func TestTimeoutPartialWithSlowShard(t *testing.T) {
-	c := buildCluster(t, 3, corpus())
-	c.mu.Lock()
-	for i, s := range c.shards {
-		if i == 0 {
-			s.(*SearchShard).SetDelay(400 * time.Millisecond)
-		}
-	}
-	c.mu.Unlock()
+	c, shards := buildConcreteCluster(t, 3, corpus())
+	shards[0].SetDelay(400 * time.Millisecond)
 	start := time.Now()
 	resp, err := c.Search("go", 10, SearchOptions{Timeout: 60 * time.Millisecond})
 	if err != nil {

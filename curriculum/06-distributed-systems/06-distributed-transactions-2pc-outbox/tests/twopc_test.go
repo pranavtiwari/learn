@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"reflect"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -452,6 +453,77 @@ func TestSagaFirstStepFailureCompensatesNothing(t *testing.T) {
 	}
 	if len(se.CompensationErrors) != 0 {
 		t.Errorf("CompensationErrors = %v want empty", se.CompensationErrors)
+	}
+}
+
+func TestPrepareKeyLockPreventsConcurrentOverlap(t *testing.T) {
+	p := NewMemParticipant()
+	if !p.Prepare("tx1", ops("acct:1", "100")) {
+		t.Fatal("tx1 Prepare failed")
+	}
+	// Concurrent tx2 touching locked key acct:1 must vote no.
+	if p.Prepare("tx2", ops("acct:1", "200")) {
+		t.Fatal("tx2 Prepare succeeded on key locked by prepared tx1")
+	}
+	if p.Status("tx2") != StateAborted {
+		t.Fatalf("tx2 status = %v, want aborted", p.Status("tx2"))
+	}
+	// Disjoint key can still prepare concurrently.
+	if !p.Prepare("tx3", ops("acct:2", "50")) {
+		t.Fatal("tx3 Prepare on disjoint key failed")
+	}
+	if err := p.Commit("tx1"); err != nil {
+		t.Fatalf("tx1 Commit: %v", err)
+	}
+	// Once tx1 commits (or rolls back), acct:1 lock is released for new tx4.
+	if !p.Prepare("tx4", ops("acct:1", "300")) {
+		t.Fatal("tx4 Prepare after tx1 Commit failed")
+	}
+}
+
+func TestOutboxConcurrentRelayNoDuplicates(t *testing.T) {
+	o := NewOutbox()
+	for i := 0; i < 10; i++ {
+		o.Add(OutboxEvent{ID: fmt.Sprintf("e-%d", i), Topic: "t", Payload: []byte("p")})
+	}
+	var mu sync.Mutex
+	var delivered int
+	var wg sync.WaitGroup
+	for g := 0; g < 4; g++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, err := o.Relay(func(topic string, payload []byte) error {
+				mu.Lock()
+				delivered++
+				mu.Unlock()
+				return nil
+			})
+			if err != nil {
+				t.Errorf("Relay: %v", err)
+			}
+		}()
+	}
+	wg.Wait()
+	if delivered != 10 {
+		t.Fatalf("concurrent Relay delivered %d events, want exactly 10", delivered)
+	}
+}
+
+func TestOutboxDuplicateIDMarkSentAndRelay(t *testing.T) {
+	o := NewOutbox()
+	o.Add(OutboxEvent{ID: "dup", Topic: "t", Payload: []byte("1")})
+	o.Add(OutboxEvent{ID: "dup", Topic: "t", Payload: []byte("2")})
+	var payloads []string
+	sent, err := o.Relay(func(topic string, payload []byte) error {
+		payloads = append(payloads, string(payload))
+		return nil
+	})
+	if err != nil || sent != 2 || len(payloads) != 2 {
+		t.Fatalf("Relay = (%d,%v) payloads=%v, want (2,nil) with 2 deliveries", sent, err, payloads)
+	}
+	if len(o.Pending()) != 0 {
+		t.Fatalf("Pending after Relay = %d, want 0", len(o.Pending()))
 	}
 }
 

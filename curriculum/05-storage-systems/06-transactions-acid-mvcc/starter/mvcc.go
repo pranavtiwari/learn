@@ -97,6 +97,11 @@ func (s *Store) BeginReadOnly() *Txn {
 	return s.Begin(SnapshotIsolation)
 }
 
+// BeginReadOnlyWithLevel starts a read-only transaction at the specified isolation level.
+func (s *Store) BeginReadOnlyWithLevel(level IsolationLevel) *Txn {
+	return s.Begin(level)
+}
+
 // GetLatest reads key at the latest committed version. TODO: implement.
 func (s *Store) GetLatest(key string) ([]byte, bool) {
 	return nil, false

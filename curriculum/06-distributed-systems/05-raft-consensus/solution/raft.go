@@ -390,10 +390,15 @@ func (n *Node) handleAppendEntries(msg Message) {
 	lastNewIdx := msg.PrevLogIndex + len(msg.Entries)
 	if msg.LeaderCommit > n.CommitIndex {
 		commit := msg.LeaderCommit
+		if lastNewIdx < commit {
+			commit = lastNewIdx
+		}
 		if n.LastLogIndex() < commit {
 			commit = n.LastLogIndex()
 		}
-		n.CommitIndex = commit
+		if commit > n.CommitIndex {
+			n.CommitIndex = commit
+		}
 	}
 
 	n.enqueue(Message{

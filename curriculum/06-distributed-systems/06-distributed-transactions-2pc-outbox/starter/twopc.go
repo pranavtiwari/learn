@@ -218,6 +218,13 @@ func (e *SagaError) Error() string {
 	return fmt.Sprintf("saga step %q failed: %v (%d compensation error(s))", e.FailedStep, e.Err, len(e.CompensationErrors))
 }
 
+func (e *SagaError) Unwrap() error {
+	if e == nil {
+		return nil
+	}
+	return e.Err
+}
+
 // RunSaga runs steps in order; on failure at step i it compensates steps
 // i-1..0 in reverse order and returns a *SagaError.
 func RunSaga(steps []SagaStep) error {

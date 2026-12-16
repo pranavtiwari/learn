@@ -55,7 +55,7 @@ func newGatewayForTest(t *testing.T, cfg Config) (*Gateway, *ControlPlane, *fake
 	}
 	gw := NewGateway(cp, testSecret)
 	fc := &fakeClock{t: time.Unix(1_700_000_000, 0)}
-	gw.clock = fc.Now
+	gw.SetClock(fc.Now)
 	return gw, cp, fc
 }
 
@@ -160,7 +160,7 @@ func TestRoutingAuthAndTrace(t *testing.T) {
 	defer up.Close()
 	cfg := baseConfig(1, up.URL)
 	cfg.Routes = append(cfg.Routes, Route{ID: "api-admin", PathPrefix: "/api/admin/", Upstream: up.URL})
-	gw, _, _ := newGatewayForTest(t, cfg)
+	gw, cp, _ := newGatewayForTest(t, cfg)
 	srv := httptest.NewServer(gw)
 	defer srv.Close()
 
@@ -200,8 +200,8 @@ func TestRoutingAuthAndTrace(t *testing.T) {
 	// 405 when method not allowed.
 	cfg2 := baseConfig(2, up.URL)
 	cfg2.Routes[0].Methods = []string{"POST"}
-	// (same gateway still on v1; use control plane update via gw.cp)
-	if _, err := gw.cp.Update(cfg2); err != nil {
+	// (same gateway still on v1; use control plane update via cp)
+	if _, err := cp.Update(cfg2); err != nil {
 		t.Fatal(err)
 	}
 	resp = doReq(t, srv.URL+"/api/hello", "GET", map[string]string{APIKeyHeader: "alice-key"})
@@ -341,7 +341,7 @@ func TestPriorityShedding(t *testing.T) {
 	defer up.Close()
 	cfg := baseConfig(1, up.URL) // alice priority 1, bob priority 0
 	gw, _, _ := newGatewayForTest(t, cfg)
-	gw.globalLimit = 10
+	gw.SetGlobalLimit(10)
 	srv := httptest.NewServer(gw)
 	defer srv.Close()
 
@@ -558,4 +558,53 @@ func BenchmarkControlPlaneSnapshot(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		_ = cp.Snapshot()
 	}
+}
+
+func TestControlPlaneActiveLeases(t *testing.T) {
+	cp, err := NewControlPlane(baseConfig(1, "http://127.0.0.1:9000"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cp.ActiveLeases() != 0 {
+		t.Fatalf("initial ActiveLeases = %d, want 0", cp.ActiveLeases())
+	}
+	l1 := cp.Acquire()
+	l2 := cp.Acquire()
+	if cp.ActiveLeases() != 2 {
+		t.Fatalf("ActiveLeases after 2 acquires = %d, want 2", cp.ActiveLeases())
+	}
+	l1.Release()
+	l1.Release() // idempotent release must not double-decrement
+	if cp.ActiveLeases() != 1 {
+		t.Fatalf("ActiveLeases after duplicate release = %d, want 1", cp.ActiveLeases())
+	}
+	l2.Release()
+	if cp.ActiveLeases() != 0 {
+		t.Fatalf("ActiveLeases after all released = %d, want 0", cp.ActiveLeases())
+	}
+}
+
+func TestSetClockAndConcurrentServeHTTP(t *testing.T) {
+	gw, _, _ := newGatewayForTest(t, baseConfig(1, "http://127.0.0.1:9000"))
+	fc := &fakeClock{t: time.Unix(1_700_000_500, 0)}
+	var wg sync.WaitGroup
+	for g := 0; g < 4; g++ {
+		wg.Add(1)
+		go func(id int) {
+			defer wg.Done()
+			for i := 0; i < 20; i++ {
+				if id%2 == 0 {
+					gw.SetClock(fc.Now)
+				} else {
+					req := httptest.NewRequest(http.MethodGet, "/apiv2/miss", nil)
+					rec := httptest.NewRecorder()
+					gw.ServeHTTP(rec, req)
+					if rec.Code != http.StatusNotFound {
+						t.Errorf("ServeHTTP = %d, want 404", rec.Code)
+					}
+				}
+			}
+		}(g)
+	}
+	wg.Wait()
 }

@@ -73,6 +73,12 @@ func LinearizationValid(ops []Op, order []Op) bool {
 	return false
 }
 
+// KVRegister is a single-key integer register observed by a Recorder.
+type KVRegister interface {
+	Read() int
+	Write(v int)
+}
+
 // Register is a mutex-guarded single-key register.
 type Register struct {
 	mu    sync.Mutex
@@ -110,13 +116,13 @@ func NewRecorder() *Recorder {
 }
 
 // Read invokes reg.Read() and records the interval, returning the value read.
-func (rec *Recorder) Read(reg *Register) int {
+func (rec *Recorder) Read(reg KVRegister) int {
 	// TODO: implement
 	return 0
 }
 
 // Write invokes reg.Write(v) and records the interval.
-func (rec *Recorder) Write(reg *Register, v int) {
+func (rec *Recorder) Write(reg KVRegister, v int) {
 	// TODO: implement
 }
 
@@ -129,6 +135,7 @@ func (rec *Recorder) History() []Op {
 // StaleRegister models a nemesis-corrupted replica: when useStale is set,
 // reads return a frozen staleValue even after writes complete.
 type StaleRegister struct {
+	mu         sync.Mutex
 	value      int
 	staleValue int
 	useStale   bool

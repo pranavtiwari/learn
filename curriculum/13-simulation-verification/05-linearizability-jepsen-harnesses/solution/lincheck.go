@@ -6,6 +6,7 @@ package lincheck
 import (
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
@@ -69,18 +70,94 @@ func ValidateHistory(ops []Op) error {
 // CheckLinearizable reports whether ops is linearizable against the
 // sequential key-value register spec (initial value 0 for every key).
 //
-// It runs a Wing-Gong style backtracking search: state is the set of
-// placed operations plus the model map; only operations whose real-time
-// predecessors are all placed may be placed next; failed states are
-// memoized. Candidates are tried in deterministic order (by End, then ID).
+// Register keys are independent, so CheckLinearizable decomposes multi-key
+// histories by key, runs Wing-Gong backtracking search per key, and merges the
+// per-key witnesses into a globally precedence-valid witness.
 //
-// Invalid histories return (false, nil) without searching. An empty
-// history returns (true, []Op{}). On success the returned slice is a
-// witness: a copy of the ops in linearization order.
+// Invalid histories return (false, nil). An empty history returns (true, []Op{}).
 func CheckLinearizable(ops []Op) (bool, []Op) {
 	if err := ValidateHistory(ops); err != nil {
 		return false, nil
 	}
+	if len(ops) == 0 {
+		return true, []Op{}
+	}
+
+	byKey := make(map[string][]Op)
+	for _, op := range ops {
+		byKey[op.Key] = append(byKey[op.Key], op)
+	}
+	if len(byKey) == 1 {
+		return checkSingleKeyLinearizable(ops)
+	}
+
+	keys := make([]string, 0, len(byKey))
+	for k := range byKey {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	type timedOp struct {
+		op  Op
+		ts  float64
+		key string
+		pos int
+	}
+	allTimed := make([]timedOp, 0, len(ops))
+
+	for _, k := range keys {
+		ok, w := checkSingleKeyLinearizable(byKey[k])
+		if !ok {
+			return false, nil
+		}
+		m := len(w)
+		minEnd := make([]float64, m)
+		minEnd[m-1] = float64(w[m-1].End)
+		for i := m - 2; i >= 0; i-- {
+			e := float64(w[i].End)
+			if minEnd[i+1] < e {
+				e = minEnd[i+1]
+			}
+			minEnd[i] = e
+		}
+
+		prev := 0.0
+		havePrev := false
+		for i, op := range w {
+			start := float64(op.Start)
+			var ts float64
+			if !havePrev || start > prev {
+				ts = start
+			} else {
+				ts = prev + (minEnd[i]-prev)/float64(m-i+1)
+				if ts <= prev {
+					ts = math.Nextafter(prev, minEnd[i])
+				}
+			}
+			allTimed = append(allTimed, timedOp{op: op, ts: ts, key: k, pos: i})
+			prev = ts
+			havePrev = true
+		}
+	}
+
+	sort.Slice(allTimed, func(i, j int) bool {
+		if allTimed[i].ts != allTimed[j].ts {
+			return allTimed[i].ts < allTimed[j].ts
+		}
+		if allTimed[i].key != allTimed[j].key {
+			return allTimed[i].key < allTimed[j].key
+		}
+		return allTimed[i].pos < allTimed[j].pos
+	})
+
+	witness := make([]Op, len(allTimed))
+	for i, item := range allTimed {
+		witness[i] = item.op
+	}
+	return true, witness
+}
+
+func checkSingleKeyLinearizable(ops []Op) (bool, []Op) {
 	n := len(ops)
 	if n == 0 {
 		return true, []Op{}
@@ -108,24 +185,14 @@ func CheckLinearizable(ops []Op) (bool, []Op) {
 		return ops[order[a]].ID < ops[order[b]].ID
 	})
 
-	// Sorted set of all keys, for canonical memo encoding.
-	keySet := make(map[string]bool)
-	for _, op := range ops {
-		keySet[op.Key] = true
-	}
-	keys := make([]string, 0, len(keySet))
-	for k := range keySet {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-
 	done := make([]bool, n)
-	model := make(map[string]int)
+	val := 0
 	path := make([]Op, 0, n)
 	failed := make(map[string]bool)
 
 	encode := func() string {
 		var b strings.Builder
+		b.Grow(n + 16)
 		for _, d := range done {
 			if d {
 				b.WriteByte('1')
@@ -134,12 +201,7 @@ func CheckLinearizable(ops []Op) (bool, []Op) {
 			}
 		}
 		b.WriteByte('|')
-		for _, k := range keys {
-			b.WriteString(k)
-			b.WriteByte('=')
-			b.WriteString(strconv.Itoa(model[k])) // absent key == initial 0
-			b.WriteByte(',')
-		}
+		b.WriteString(strconv.Itoa(val))
 		return b.String()
 	}
 
@@ -172,18 +234,14 @@ func CheckLinearizable(ops []Op) (bool, []Op) {
 			placed := false
 			switch op.Kind {
 			case OpRead:
-				if model[op.Key] == op.Value {
+				if val == op.Value {
 					placed = dfs()
 				}
 			case OpWrite:
-				old, existed := model[op.Key]
-				model[op.Key] = op.Value
+				old := val
+				val = op.Value
 				placed = dfs()
-				if existed {
-					model[op.Key] = old
-				} else {
-					delete(model, op.Key)
-				}
+				val = old
 			}
 			if placed {
 				return true
@@ -266,6 +324,12 @@ func LinearizationValid(ops []Op, order []Op) bool {
 	return true
 }
 
+// KVRegister is a single-key integer register observed by a Recorder.
+type KVRegister interface {
+	Read() int
+	Write(v int)
+}
+
 // Register is a mutex-guarded single-key register.
 type Register struct {
 	mu    sync.Mutex
@@ -310,7 +374,7 @@ func NewRecorder() *Recorder {
 const recorderKey = "x"
 
 // Read invokes reg.Read() and records the interval, returning the value read.
-func (rec *Recorder) Read(reg *Register) int {
+func (rec *Recorder) Read(reg KVRegister) int {
 	rec.mu.Lock()
 	id := rec.nextID
 	rec.nextID++
@@ -329,7 +393,7 @@ func (rec *Recorder) Read(reg *Register) int {
 }
 
 // Write invokes reg.Write(v) and records the interval.
-func (rec *Recorder) Write(reg *Register, v int) {
+func (rec *Recorder) Write(reg KVRegister, v int) {
 	rec.mu.Lock()
 	id := rec.nextID
 	rec.nextID++
@@ -359,6 +423,7 @@ func (rec *Recorder) History() []Op {
 // StaleRegister models a nemesis-corrupted replica: when useStale is set,
 // reads return a frozen staleValue even after writes complete.
 type StaleRegister struct {
+	mu         sync.Mutex
 	value      int
 	staleValue int
 	useStale   bool
@@ -372,6 +437,8 @@ func NewStaleRegister(initial int) *StaleRegister {
 
 // Read returns staleValue if useStale is set, otherwise value.
 func (s *StaleRegister) Read() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if s.useStale {
 		return s.staleValue
 	}
@@ -380,15 +447,21 @@ func (s *StaleRegister) Read() int {
 
 // Write sets value (the staleValue is left unchanged).
 func (s *StaleRegister) Write(v int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.value = v
 }
 
 // SetStale toggles whether reads serve the stale value.
 func (s *StaleRegister) SetStale(b bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.useStale = b
 }
 
 // SetStaleValue sets the value served while useStale is set.
 func (s *StaleRegister) SetStaleValue(v int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.staleValue = v
 }

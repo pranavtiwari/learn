@@ -118,9 +118,13 @@ func sameEntry(a, b LogEntry) bool {
 // leader's snapshot when the needed prefix is only in its snapshot,
 // then adopts leader's commit index (capped at its own log).
 func (n *node) syncFromLeader(leader *node, upTo uint64) {
-	// Find first divergence from the leader within the overlap/span.
+	// Find first divergence from the leader within the shared log span (after snapshots).
 	limit := upTo
-	for idx := uint64(1); idx <= limit; idx++ {
+	startIdx := n.snapshotIndex + 1
+	if leader.snapshotIndex+1 > startIdx {
+		startIdx = leader.snapshotIndex + 1
+	}
+	for idx := startIdx; idx <= limit; idx++ {
 		mine := n.entryByIndex(idx)
 		theirs := leader.entryByIndex(idx)
 		if mine == nil || theirs == nil {
@@ -184,6 +188,18 @@ func (n *node) loadSnapshotFromDir(dir string) error {
 	n.store.Restore(sf.Snapshot)
 	n.snapshotIndex = sf.Snapshot.LastIndex
 	n.snapshotTerm = sf.Term
+	kept := make([]LogEntry, 0, len(n.log))
+	for _, e := range n.log {
+		if e.Index > n.snapshotIndex {
+			kept = append(kept, e)
+		}
+	}
+	if len(kept) != len(n.log) {
+		n.log = kept
+		if n.wal != nil {
+			_ = n.rewriteWAL(kept)
+		}
+	}
 	if n.commitIndex < n.snapshotIndex {
 		n.commitIndex = n.snapshotIndex
 	}
@@ -236,6 +252,66 @@ func NewCluster(dir string, numShards, replicas int) (*Cluster, error) {
 			g.nodes = append(g.nodes, nd)
 			c.byID[id] = nd
 			c.nodeShard[id] = s
+		}
+		// Elect initial leader for shard: highest (lastTerm, lastIndex), tie-breaking lowest index.
+		bestLeader := 0
+		bestTerm, bestIdx := g.nodes[0].lastTerm(), g.nodes[0].lastIndex()
+		for r := 1; r < len(g.nodes); r++ {
+			t, idx := g.nodes[r].lastTerm(), g.nodes[r].lastIndex()
+			if t > bestTerm || (t == bestTerm && idx > bestIdx) {
+				bestLeader, bestTerm, bestIdx = r, t, idx
+			}
+		}
+		g.leader = bestLeader
+		leader := g.nodes[g.leader]
+		if leader.term < leader.lastTerm() {
+			leader.term = leader.lastTerm()
+		}
+		// Replay committed post-snapshot WAL entries present on a quorum with matching term.
+		quorumCommit := leader.snapshotIndex
+		for idx := leader.snapshotIndex + 1; idx <= leader.lastIndex(); idx++ {
+			le := leader.entryByIndex(idx)
+			if le == nil {
+				break
+			}
+			count := 0
+			for _, nd := range g.nodes {
+				if nd.snapshotIndex >= idx {
+					if nd.snapshotIndex > idx || nd.snapshotTerm == le.Term {
+						count++
+					}
+				} else if ne := nd.entryByIndex(idx); ne != nil && ne.Term == le.Term {
+					count++
+				}
+			}
+			if count >= g.quorum() {
+				quorumCommit = idx
+			} else {
+				break
+			}
+		}
+		for _, nd := range g.nodes {
+			if nd.term < nd.lastTerm() {
+				nd.term = nd.lastTerm()
+			}
+			if quorumCommit > nd.commitIndex {
+				commit := quorumCommit
+				if nd.lastIndex() < commit {
+					commit = nd.lastIndex()
+				}
+				for check := nd.commitIndex + 1; check <= commit; check++ {
+					ne := nd.entryByIndex(check)
+					le := leader.entryByIndex(check)
+					if ne == nil || le == nil || ne.Term != le.Term {
+						commit = check - 1
+						break
+					}
+				}
+				if commit > nd.commitIndex {
+					nd.commitIndex = commit
+					nd.applyUpToCommit()
+				}
+			}
 		}
 		c.shards = append(c.shards, g)
 	}
@@ -292,7 +368,7 @@ func (c *Cluster) write(e LogEntry) (uint64, error) {
 	if !leader.alive {
 		return 0, ErrNoLeader
 	}
-	if e.ClientID != "" {
+	if e.ClientID != "" && !leader.partitioned {
 		if idx, ok := leader.store.AppliedResult(e.ClientID, e.Seq); ok {
 			return idx, nil
 		}

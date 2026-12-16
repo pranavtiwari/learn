@@ -81,6 +81,20 @@ func NewGateway(cp *ControlPlane, secret string) *Gateway {
 	return &Gateway{cp: cp, secret: secret, transport: http.DefaultTransport, clock: time.Now, failureThreshold: 3, cooldown: 30 * time.Second, globalLimit: 256, limiters: map[string]*tenantLimiter{}, tenantInflight: map[string]int{}, breakers: map[string]*circuitBreaker{}, metrics: map[string]*RouteMetrics{}}
 }
 
+// SetClock overrides the clock used for rate limiting, breaker cooldowns, and token checks.
+func (g *Gateway) SetClock(fn func() time.Time) {
+	if fn != nil {
+		g.clock = fn
+	}
+}
+
+// SetGlobalLimit sets the global in-flight concurrency cap used for bulkhead shedding.
+func (g *Gateway) SetGlobalLimit(limit int) {
+	g.concMu.Lock()
+	defer g.concMu.Unlock()
+	g.globalLimit = limit
+}
+
 var _ = errors.New
 
 func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {

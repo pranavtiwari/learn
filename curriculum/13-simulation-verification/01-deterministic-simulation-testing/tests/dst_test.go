@@ -463,6 +463,62 @@ func TestSeedReproducibilityEndToEnd(t *testing.T) {
 	}
 }
 
+func TestDuplicatePayloadIsolation(t *testing.T) {
+	sim := newExactSim(17, 1)
+	sim.Network.DupProb = 1
+	var seen []string
+	sim.Network.Register("b", func(from string, payload []byte) {
+		seen = append(seen, string(payload))
+		payload[0] = 'X' // mutate slice in handler; duplicate copy must remain intact
+	})
+	sim.Network.Send("a", "b", []byte("hello"))
+	sim.Run(3)
+	if len(seen) != 2 || seen[0] != "hello" || seen[1] != "hello" {
+		t.Fatalf("duplicate payload aliased first delivery: seen=%v", seen)
+	}
+}
+
+func TestSimAndNetworkShareClock(t *testing.T) {
+	sim := NewSim(5)
+	sim.Clock.Advance(10)
+	if sim.Network.Now() != 10 {
+		t.Fatalf("Sim.Clock and Network.Now desynced: clock=%d net=%d", sim.Clock.Now(), sim.Network.Now())
+	}
+	sim.Network.Tick()
+	if sim.Now() != 11 {
+		t.Fatalf("Network.Tick did not advance Sim.Now: clock=%d net=%d", sim.Now(), sim.Network.Now())
+	}
+}
+
+func TestMultiSeedSweepDeterminism(t *testing.T) {
+	for seed := int64(1); seed <= 25; seed++ {
+		logsA, statsA := runClusterScenario(seed)
+		logsB, statsB := runClusterScenario(seed)
+		if !reflect.DeepEqual(logsA, logsB) || statsA != statsB {
+			t.Fatalf("seed %d was not deterministic", seed)
+		}
+
+		// After healing drops and replaying leader log, all nodes must converge identically.
+		sim := NewSim(seed)
+		sim.Network.DropProb = 0.2
+		sim.Network.DupProb = 0.2
+		c := NewLogCluster(sim, []string{"n1", "n2", "n3"}, "n1")
+		c.Append("a")
+		c.Append("b")
+		c.Append("c")
+		sim.Run(10)
+		sim.Network.DropProb = 0
+		c.BroadcastAll()
+		sim.Run(15)
+		for i, id := range []string{"n1", "n2", "n3"} {
+			got := mustNodeLog(t, c, id)
+			if want := []string{"a", "b", "c"}; !reflect.DeepEqual(got, want) {
+				t.Fatalf("seed %d node %d failed to converge after heal: %v", seed, i, got)
+			}
+		}
+	}
+}
+
 func BenchmarkSimTicks(b *testing.B) {
 	sim := NewSim(42)
 	sim.Network.Register("b", func(from string, payload []byte) {})

@@ -358,19 +358,23 @@ func TestFigure8CurrentTermCommitRule(t *testing.T) {
 	// It MUST NOT commit index 2 until an entry from its current term 4 is replicated to a majority.
 	peers := []int{1, 2, 3, 4, 5}
 	leader := NewNode(1, peers, 10, 2)
-	leader.Role = Leader
-	leader.CurrentTerm = 4
-	leader.LeaderID = 1
+	leader.CurrentTerm = 3
 	leader.Log = []LogEntry{
 		{Term: 0},
 		{Term: 1, Command: "init"},
 		{Term: 2, Command: "old-term-entry"},
 	}
-	for _, p := range peers {
-		leader.nextIndex[p] = 3
-		leader.matchIndex[p] = 0
+	// Elect node 1 as Leader in term 4 purely via Tick() + Step().
+	for i := 0; i < 10; i++ {
+		leader.Tick()
 	}
-	leader.matchIndex[1] = 2
+	leader.DrainMessages()
+	leader.Step(Message{Type: MsgRequestVoteResp, From: 2, To: 1, Term: 4, VoteGranted: true})
+	leader.Step(Message{Type: MsgRequestVoteResp, From: 3, To: 1, Term: 4, VoteGranted: true})
+	if leader.Role != Leader || leader.CurrentTerm != 4 {
+		t.Fatalf("expected node 1 to become Leader in term 4, got role=%v term=%d", leader.Role, leader.CurrentTerm)
+	}
+	leader.DrainMessages()
 
 	// Majority (1, 2, 3) now has index 2 (from term 2), while leader is in term 4
 	leader.Step(Message{Type: MsgAppendEntriesResp, From: 2, To: 1, Term: 4, Success: true, MatchIndex: 2})
@@ -433,6 +437,33 @@ func TestRepeatedLeaderFailoverSafety(t *testing.T) {
 		if !reflect.DeepEqual(got, base) {
 			t.Fatalf("node %d committed entries differ from node 1:\ngot:  %+v\nwant: %+v", id, got, base)
 		}
+	}
+}
+
+func TestAppendEntriesCommitClampedToLastNewEntry(t *testing.T) {
+	n := NewNode(2, []int{1, 2, 3}, 10, 2)
+	n.CurrentTerm = 1
+	n.Log = []LogEntry{
+		{Term: 0},
+		{Term: 1, Command: "committed"},
+		{Term: 1, Command: "stale-uncommitted-2"},
+		{Term: 1, Command: "stale-uncommitted-3"},
+	}
+
+	// Heartbeat (Entries empty) at PrevLogIndex=1 with LeaderCommit=3 must
+	// clamp CommitIndex to lastNewIdx=1, not Follower's stale LastLogIndex=3.
+	n.Step(Message{
+		Type:         MsgAppendEntries,
+		From:         1,
+		To:           2,
+		Term:         2,
+		PrevLogIndex: 1,
+		PrevLogTerm:  1,
+		Entries:      nil,
+		LeaderCommit: 3,
+	})
+	if n.CommitIndex != 1 {
+		t.Fatalf("CommitIndex = %d, want 1 (clamped to lastNewIdx=1)", n.CommitIndex)
 	}
 }
 

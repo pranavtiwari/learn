@@ -400,6 +400,71 @@ func TestPutIdempotentSeqZeroAndExactHistory(t *testing.T) {
 	}
 }
 
+func TestClusterReopenReplaysPostSnapshotWAL(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "cluster")
+	c, err := NewCluster(dir, 1, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Put("before", "1"); err != nil {
+		t.Fatal(err)
+	}
+	leader, _ := c.LeaderID(0)
+	if err := c.SnapshotNode(leader); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Put("after-snap", "2"); err != nil {
+		t.Fatal(err)
+	}
+	// Close all WAL handles to simulate clean cluster restart from disk.
+	for r := 0; r < 3; r++ {
+		if err := c.CrashNode(fmt.Sprintf("shard-0-node-%d", r)); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	reopened, err := NewCluster(dir, 1, 3)
+	if err != nil {
+		t.Fatalf("reopen NewCluster: %v", err)
+	}
+	for r := 0; r < 3; r++ {
+		id := fmt.Sprintf("shard-0-node-%d", r)
+		defer reopened.CrashNode(id)
+	}
+	if v, ok, err := reopened.Get("before"); err != nil || !ok || v != "1" {
+		t.Fatalf("before-snapshot key = %q,%v,%v want 1,true,nil", v, ok, err)
+	}
+	if v, ok, err := reopened.Get("after-snap"); err != nil || !ok || v != "2" {
+		t.Fatalf("post-snapshot WAL key = %q,%v,%v want 2,true,nil", v, ok, err)
+	}
+}
+
+func TestPartitionedLeaderRejectsIdempotentRetry(t *testing.T) {
+	c := newTestCluster(t, 1, 3)
+	idx, err := c.PutIdempotent("cli-1", 1, "k", "v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	leader, err := c.LeaderID(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.IsolateNode(leader, true); err != nil {
+		t.Fatal(err)
+	}
+	// Stale partitioned leader must NOT serve cached AppliedResult without quorum.
+	if _, err := c.PutIdempotent("cli-1", 1, "k", "v1"); !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("partitioned idempotent retry err = %v, want ErrUnavailable", err)
+	}
+	if err := c.IsolateNode(leader, false); err != nil {
+		t.Fatal(err)
+	}
+	retryIdx, err := c.PutIdempotent("cli-1", 1, "k", "v1")
+	if err != nil || retryIdx != idx {
+		t.Fatalf("healed idempotent retry = (%d,%v), want (%d,nil)", retryIdx, err, idx)
+	}
+}
+
 func BenchmarkClusterPutGet(b *testing.B) {
 	c, err := NewCluster(filepath.Join(b.TempDir(), "cluster"), 4, 3)
 	if err != nil {

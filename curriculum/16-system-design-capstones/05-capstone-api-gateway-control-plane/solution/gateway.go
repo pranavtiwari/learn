@@ -132,6 +132,7 @@ type Gateway struct {
 	cp               *ControlPlane
 	secret           string
 	transport        http.RoundTripper
+	clockMu          sync.RWMutex
 	clock            func() time.Time
 	failureThreshold int
 	cooldown         time.Duration
@@ -139,6 +140,7 @@ type Gateway struct {
 
 	limitersMu     sync.Mutex
 	limiters       map[string]*tenantLimiter
+	lastLimiterVer uint64
 	concMu         sync.Mutex
 	tenantInflight map[string]int
 	globalInflight int
@@ -166,13 +168,51 @@ func NewGateway(cp *ControlPlane, secret string) *Gateway {
 	}
 }
 
-func (g *Gateway) limiterFor(t Tenant) *tenantLimiter {
+// SetClock overrides the clock used for rate limiting, breaker cooldowns, and token checks.
+func (g *Gateway) SetClock(fn func() time.Time) {
+	if fn != nil {
+		g.clockMu.Lock()
+		g.clock = fn
+		g.clockMu.Unlock()
+	}
+}
+
+func (g *Gateway) now() time.Time {
+	g.clockMu.RLock()
+	fn := g.clock
+	g.clockMu.RUnlock()
+	if fn == nil {
+		return time.Now()
+	}
+	return fn()
+}
+
+// SetGlobalLimit sets the global in-flight concurrency cap used for bulkhead shedding.
+func (g *Gateway) SetGlobalLimit(limit int) {
+	g.concMu.Lock()
+	defer g.concMu.Unlock()
+	g.globalLimit = limit
+}
+
+func (g *Gateway) limiterFor(t Tenant, snap *Snapshot) *tenantLimiter {
 	g.limitersMu.Lock()
 	defer g.limitersMu.Unlock()
+	if snap != nil && snap.Version > g.lastLimiterVer {
+		active := make(map[string]struct{}, len(snap.Config.Tenants))
+		for _, ct := range snap.Config.Tenants {
+			active[ct.ID] = struct{}{}
+		}
+		for id := range g.limiters {
+			if _, ok := active[id]; !ok {
+				delete(g.limiters, id)
+			}
+		}
+		g.lastLimiterVer = snap.Version
+	}
 	if l, ok := g.limiters[t.ID]; ok && l.rate == t.RatePerSec && l.burst == t.Burst {
 		return l
 	}
-	l := newTenantLimiter(t.RatePerSec, t.Burst, g.clock())
+	l := newTenantLimiter(t.RatePerSec, t.Burst, g.now())
 	g.limiters[t.ID] = l
 	return l
 }
@@ -217,8 +257,8 @@ func (g *Gateway) tryAcquire(t Tenant) (func(), int) {
 	}, 0
 }
 
-func (g *Gateway) authenticate(r *http.Request, snap Snapshot) (Tenant, error) {
-	now := g.clock()
+func (g *Gateway) authenticate(r *http.Request, snap *Snapshot) (Tenant, error) {
+	now := g.now()
 	if auth := r.Header.Get("Authorization"); strings.HasPrefix(auth, "Bearer ") {
 		tenantID, err := VerifyToken(g.secret, strings.TrimSpace(strings.TrimPrefix(auth, "Bearer ")), now)
 		if err != nil {
@@ -388,7 +428,7 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		g.handleAdmin(w, r)
 		return
 	}
-	start := g.clock()
+	start := g.now()
 	traceID := r.Header.Get(TraceParent)
 	if traceID == "" {
 		traceID = fmt.Sprintf("trace-%d", g.traceCounter.Add(1))
@@ -402,13 +442,18 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		recorded = true
-		g.record(routeID, tenantID, st, g.clock().Sub(start), traceID)
+		g.record(routeID, tenantID, st, g.now().Sub(start), traceID)
 	}
 	defer func() { record(status) }()
 
 	lease := g.cp.Acquire()
 	defer lease.Release()
-	snap := lease.Snapshot()
+	snap := lease.raw()
+	if snap == nil {
+		status = http.StatusNotFound
+		writeErr(w, status, "route not found")
+		return
+	}
 
 	route := matchRoute(snap.Config.Routes, r.URL.Path)
 	if route == nil {
@@ -430,7 +475,7 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	tenantID = tenant.ID
-	if !g.limiterFor(tenant).Allow(g.clock()) {
+	if !g.limiterFor(tenant, snap).Allow(g.now()) {
 		w.Header().Set("Retry-After", "1")
 		status = http.StatusTooManyRequests
 		writeErr(w, status, "rate limited")
@@ -445,7 +490,7 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defer release()
 
 	breaker := g.breakerFor(route.ID)
-	if !breaker.Allow(g.clock()) {
+	if !breaker.Allow(g.now()) {
 		status = http.StatusServiceUnavailable
 		writeErr(w, status, "circuit breaker open")
 		return
@@ -487,13 +532,13 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	resp, err := transport.RoundTrip(req2)
 	if err != nil {
-		breaker.Record(false, g.clock())
+		breaker.Record(false, g.now())
 		status = http.StatusBadGateway
 		writeErr(w, status, "upstream error")
 		return
 	}
 	defer resp.Body.Close()
-	breaker.Record(resp.StatusCode < 500, g.clock())
+	breaker.Record(resp.StatusCode < 500, g.now())
 	copyHeaders(w.Header(), resp.Header)
 	status = resp.StatusCode
 	w.WriteHeader(resp.StatusCode)

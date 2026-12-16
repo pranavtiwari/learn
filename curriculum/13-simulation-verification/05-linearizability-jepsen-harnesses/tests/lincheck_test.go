@@ -392,3 +392,41 @@ func BenchmarkCheckLinearizable(b *testing.B) {
 		}
 	}
 }
+
+func TestRecorderWithStaleRegister(t *testing.T) {
+	sr := NewStaleRegister(0)
+	rec := NewRecorder()
+
+	rec.Write(sr, 42)
+	sr.SetStale(true)
+	if got := rec.Read(sr); got != 0 {
+		t.Fatalf("stale read = %d, want 0", got)
+	}
+	hist := rec.History()
+	assertNotLinearizable(t, hist)
+}
+
+func TestMultiKeyDecompositionScalability(t *testing.T) {
+	// 4 independent keys with 8 all-overlapping ops each (32 ops total).
+	// Joint search without per-key decomposition would face 32! interleavings;
+	// per-key decomposition solves it instantly and produces a valid global witness.
+	rng := rand.New(rand.NewSource(123))
+	var ops []Op
+	nextID := 0
+	for kIdx := 0; kIdx < 4; kIdx++ {
+		key := fmt.Sprintf("k%d", kIdx)
+		val := 0
+		for i := 0; i < 8; i++ {
+			var op Op
+			if rng.Intn(3) == 0 {
+				op = Op{ID: nextID, Kind: OpRead, Key: key, Value: val, Start: i, End: 50 + i}
+			} else {
+				val = rng.Intn(500) + 1
+				op = Op{ID: nextID, Kind: OpWrite, Key: key, Value: val, Start: i, End: 50 + i}
+			}
+			ops = append(ops, op)
+			nextID++
+		}
+	}
+	assertLinearizable(t, ops)
+}

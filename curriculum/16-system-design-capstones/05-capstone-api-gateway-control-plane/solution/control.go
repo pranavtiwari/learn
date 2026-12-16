@@ -116,7 +116,8 @@ func ValidateConfig(cfg Config) error {
 
 // ControlPlane publishes config snapshots atomically (RCU-style).
 type ControlPlane struct {
-	cur atomic.Pointer[Snapshot]
+	cur          atomic.Pointer[Snapshot]
+	activeLeases atomic.Int64
 }
 
 func NewControlPlane(cfg Config) (*ControlPlane, error) {
@@ -163,23 +164,38 @@ func (cp *ControlPlane) Snapshot() Snapshot {
 	return cp.copyOf(cur)
 }
 
-// ConfigLease pins a snapshot for the duration of one request.
+// ConfigLease pins an immutable published snapshot pointer for one request (zero-copy RCU).
 type ConfigLease struct {
 	cp       *ControlPlane
-	snap     Snapshot
+	snap     *Snapshot
 	released atomic.Bool
 }
 
 func (cp *ControlPlane) Acquire() *ConfigLease {
-	return &ConfigLease{cp: cp, snap: cp.Snapshot()}
+	cp.activeLeases.Add(1)
+	return &ConfigLease{cp: cp, snap: cp.cur.Load()}
+}
+
+// ActiveLeases returns the number of currently un-released config leases.
+func (cp *ControlPlane) ActiveLeases() int64 {
+	return cp.activeLeases.Load()
+}
+
+func (l *ConfigLease) raw() *Snapshot {
+	return l.snap
 }
 
 func (l *ConfigLease) Snapshot() Snapshot {
-	return Snapshot{Version: l.snap.Version, Config: deepCopyConfig(l.snap.Config)}
+	if l.snap == nil {
+		return Snapshot{}
+	}
+	return l.cp.copyOf(l.snap)
 }
 
 func (l *ConfigLease) Release() {
-	l.released.Store(true)
+	if l.released.CompareAndSwap(false, true) && l.cp != nil {
+		l.cp.activeLeases.Add(-1)
+	}
 }
 
 func tokenMAC(secret, tenantID string, exp int64) []byte {

@@ -3,6 +3,7 @@ package mvcc
 import (
 	"errors"
 	"sort"
+	"strings"
 	"sync"
 )
 
@@ -60,11 +61,12 @@ type writeEnt struct {
 }
 
 type txnInfo struct {
-	id       uint64
-	snapshot uint64
-	commitTS uint64
-	readSet  map[string]struct{}
-	writeSet map[string]struct{}
+	id           uint64
+	snapshot     uint64
+	commitTS     uint64
+	readSet      map[string]struct{}
+	readPrefixes []string
+	writeSet     map[string]struct{}
 }
 
 func (ti *txnInfo) wrote(key string) bool {
@@ -73,8 +75,15 @@ func (ti *txnInfo) wrote(key string) bool {
 }
 
 func (ti *txnInfo) read(key string) bool {
-	_, ok := ti.readSet[key]
-	return ok
+	if _, ok := ti.readSet[key]; ok {
+		return true
+	}
+	for _, p := range ti.readPrefixes {
+		if strings.HasPrefix(key, p) {
+			return true
+		}
+	}
+	return false
 }
 
 // Store is an in-memory MVCC key-value store. All methods are safe for
@@ -124,7 +133,12 @@ func (s *Store) Begin(level IsolationLevel) *Txn {
 // BeginReadOnly starts a read-only transaction on a SnapshotIsolation
 // snapshot. Put/Delete flag a violation and Commit reports ErrReadOnly.
 func (s *Store) BeginReadOnly() *Txn {
-	t := s.Begin(SnapshotIsolation)
+	return s.BeginReadOnlyWithLevel(SnapshotIsolation)
+}
+
+// BeginReadOnlyWithLevel starts a read-only transaction at the given isolation level.
+func (s *Store) BeginReadOnlyWithLevel(level IsolationLevel) *Txn {
+	t := s.Begin(level)
 	s.mu.Lock()
 	t.readOnly = true
 	s.mu.Unlock()
@@ -187,6 +201,34 @@ func (s *Store) CollectGarbage(watermark uint64) {
 			s.versions[key] = chain[idx:]
 		}
 	}
+	// Prune SSI history for transactions committed strictly before watermark,
+	// since no active transaction has snapshot < watermark.
+	var pruned []uint64
+	for id, info := range s.committedTxns {
+		if info.commitTS < watermark {
+			pruned = append(pruned, id)
+		}
+	}
+	for _, id := range pruned {
+		delete(s.committedTxns, id)
+		delete(s.antidependency, id)
+	}
+	if len(pruned) > 0 {
+		prunedSet := make(map[uint64]bool, len(pruned))
+		for _, id := range pruned {
+			prunedSet[id] = true
+		}
+		for from, tos := range s.antidependency {
+			for to := range tos {
+				if prunedSet[to] {
+					delete(tos, to)
+				}
+			}
+			if len(tos) == 0 {
+				delete(s.antidependency, from)
+			}
+		}
+	}
 }
 
 // Txn is a single MVCC transaction. It is not safe for concurrent use by
@@ -196,9 +238,10 @@ type Txn struct {
 	id        uint64
 	snapshot  uint64
 	isolation IsolationLevel
-	writes    map[string]*writeEnt
-	readSet   map[string]struct{}
-	readFrom  map[uint64]struct{}
+	writes       map[string]*writeEnt
+	readSet      map[string]struct{}
+	readPrefixes []string
+	readFrom     map[uint64]struct{}
 	done      bool
 	readOnly  bool
 	// roViolation is set by Put/Delete on a read-only transaction.
@@ -244,6 +287,7 @@ func (t *Txn) Scan(prefix string) []KeyValue {
 	if t.done {
 		return nil
 	}
+	t.readPrefixes = append(t.readPrefixes, prefix)
 	merged := make(map[string][]byte)
 	for key, chain := range s.versions {
 		if len(key) < len(prefix) || key[:len(prefix)] != prefix {
@@ -374,15 +418,44 @@ func (t *Txn) checkSSILocked() (map[uint64]map[uint64]bool, error) {
 			addEdge(candidate, wid, t.id)
 		}
 	}
-	// Outgoing rw edges: self read a key a later-committed writer rewrote.
-	for key := range t.readSet {
-		for _, info := range s.committedTxns {
-			if info.id == t.id || info.commitTS <= t.snapshot {
-				continue
-			}
+	// ww dependencies: overwriting a key whose latest version was written by wid.
+	for key := range t.writes {
+		chain := s.versions[key]
+		if len(chain) == 0 {
+			continue
+		}
+		wid := chain[len(chain)-1].WriterID
+		if wid != 0 && wid != t.id {
+			addEdge(candidate, wid, t.id)
+		}
+	}
+	// Outgoing rw edges: self read a key (or scanned a prefix) a later-committed writer rewrote.
+	for _, info := range s.committedTxns {
+		if info.id == t.id || info.commitTS <= t.snapshot {
+			continue
+		}
+		conflict := false
+		for key := range t.readSet {
 			if info.wrote(key) {
-				addEdge(candidate, t.id, info.id)
+				conflict = true
+				break
 			}
+		}
+		if !conflict {
+			for _, p := range t.readPrefixes {
+				for wk := range info.writeSet {
+					if strings.HasPrefix(wk, p) {
+						conflict = true
+						break
+					}
+				}
+				if conflict {
+					break
+				}
+			}
+		}
+		if conflict {
+			addEdge(candidate, t.id, info.id)
 		}
 	}
 	// Inbound rw edges: a committed reader read a key self writes.
@@ -405,11 +478,12 @@ func (t *Txn) checkSSILocked() (map[uint64]map[uint64]bool, error) {
 func (t *Txn) registerLocked(commitTS uint64, graph map[uint64]map[uint64]bool) {
 	s := t.store
 	info := &txnInfo{
-		id:       t.id,
-		snapshot: t.snapshot,
-		commitTS: commitTS,
-		readSet:  make(map[string]struct{}, len(t.readSet)),
-		writeSet: make(map[string]struct{}, len(t.writes)),
+		id:           t.id,
+		snapshot:     t.snapshot,
+		commitTS:     commitTS,
+		readSet:      make(map[string]struct{}, len(t.readSet)),
+		readPrefixes: append([]string(nil), t.readPrefixes...),
+		writeSet:     make(map[string]struct{}, len(t.writes)),
 	}
 	for k := range t.readSet {
 		info.readSet[k] = struct{}{}

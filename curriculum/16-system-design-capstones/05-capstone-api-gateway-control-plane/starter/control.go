@@ -48,7 +48,8 @@ type Snapshot struct {
 
 // ControlPlane publishes config snapshots atomically (RCU-style).
 type ControlPlane struct {
-	cur atomic.Pointer[Snapshot]
+	cur          atomic.Pointer[Snapshot]
+	activeLeases atomic.Int64
 }
 
 func NewControlPlane(cfg Config) (*ControlPlane, error) {
@@ -71,7 +72,7 @@ func (cp *ControlPlane) Snapshot() Snapshot {
 // ConfigLease pins a snapshot for the duration of one request.
 type ConfigLease struct {
 	cp       *ControlPlane
-	snap     Snapshot
+	snap     *Snapshot
 	released atomic.Bool
 }
 
@@ -79,8 +80,15 @@ func (cp *ControlPlane) Acquire() *ConfigLease {
 	return &ConfigLease{cp: cp}
 }
 
+func (cp *ControlPlane) ActiveLeases() int64 {
+	return cp.activeLeases.Load()
+}
+
 func (l *ConfigLease) Snapshot() Snapshot {
-	return l.snap
+	if l.snap == nil {
+		return Snapshot{}
+	}
+	return *l.snap
 }
 
 func (l *ConfigLease) Release() {}

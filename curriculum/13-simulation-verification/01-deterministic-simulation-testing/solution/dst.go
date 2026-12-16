@@ -100,11 +100,11 @@ type Network struct {
 	DupProb    float64
 
 	rng      *rand.Rand
+	clock    *Clock
 	groups   map[string]int
 	handlers map[string]func(from string, payload []byte)
 	queue    []queuedMsg
 	seq      uint64
-	now      int64
 	stats    Stats
 }
 
@@ -120,15 +120,19 @@ func NewNetwork(rng *rand.Rand, minLatency, maxLatency int64, dropProb, dupProb 
 		DropProb:   dropProb,
 		DupProb:    dupProb,
 		rng:        rng,
+		clock:      NewClock(),
 		groups:     make(map[string]int),
 		handlers:   make(map[string]func(from string, payload []byte)),
 	}
 }
 
-// ensureInit lazily initializes maps/rng so a zero-value Network also works.
+// ensureInit lazily initializes maps/rng/clock so a zero-value Network also works.
 func (n *Network) ensureInit() {
 	if n.rng == nil {
 		n.rng = rand.New(rand.NewSource(1))
+	}
+	if n.clock == nil {
+		n.clock = NewClock()
 	}
 	if n.groups == nil {
 		n.groups = make(map[string]int)
@@ -180,13 +184,14 @@ func (n *Network) Send(from, to string, payload []byte) {
 
 	n.seq++
 	n.stats.Sent++
+	now := n.clock.Now()
 	cp := append([]byte(nil), payload...)
 	msg := Message{
 		From:      from,
 		To:        to,
 		Payload:   cp,
-		SentAt:    n.now,
-		DeliverAt: n.now + latency,
+		SentAt:    now,
+		DeliverAt: now + latency,
 		Seq:       n.seq,
 	}
 
@@ -197,7 +202,9 @@ func (n *Network) Send(from, to string, payload []byte) {
 	n.queue = append(n.queue, queuedMsg{msg: msg})
 	if n.rng.Float64() < clamp01(n.DupProb) {
 		n.stats.Duplicated++
-		n.queue = append(n.queue, queuedMsg{msg: msg})
+		dupMsg := msg
+		dupMsg.Payload = append([]byte(nil), payload...)
+		n.queue = append(n.queue, queuedMsg{msg: dupMsg})
 	}
 }
 
@@ -212,11 +219,12 @@ func (n *Network) Send(from, to string, payload []byte) {
 // is not counted as delivered.
 func (n *Network) Tick() {
 	n.ensureInit()
-	n.now++
+	n.clock.Advance(1)
+	now := n.clock.Now()
 
 	var due, remaining []queuedMsg
 	for _, q := range n.queue {
-		if q.msg.DeliverAt <= n.now {
+		if q.msg.DeliverAt <= now {
 			due = append(due, q)
 		} else {
 			remaining = append(remaining, q)
@@ -243,7 +251,8 @@ func (n *Network) Tick() {
 
 // Now returns the network's current tick.
 func (n *Network) Now() int64 {
-	return n.now
+	n.ensureInit()
+	return n.clock.Now()
 }
 
 // Partition assigns group numbers to nodes (a copy is stored). Nodes not
@@ -305,13 +314,13 @@ func NewSim(seed int64) *Sim {
 		seed:  seed,
 	}
 	s.Network = NewNetwork(rng, 1, 3, 0, 0)
+	s.Network.clock = s.Clock
 	return s
 }
 
 // Tick advances virtual time by one tick: the clock advances and the
 // network delivers due messages.
 func (s *Sim) Tick() {
-	s.Clock.Advance(1)
 	s.Network.Tick()
 }
 

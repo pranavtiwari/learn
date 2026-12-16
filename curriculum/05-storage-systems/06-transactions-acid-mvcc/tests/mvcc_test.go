@@ -485,6 +485,61 @@ func TestSSIReadOnlyAnomalyDetected(t *testing.T) {
 	}
 }
 
+func TestSSIScanPhantomWriteSkewDetected(t *testing.T) {
+	// Neither "doc:a" nor "doc:b" exists initially, so Scan("doc:") finds 0 keys.
+	// Predicate tracking must still catch phantom write skew when T1 inserts "doc:a" and T2 inserts "doc:b".
+	s := NewStore()
+	t1 := s.Begin(Serializable)
+	t2 := s.Begin(Serializable)
+
+	if len(t1.Scan("doc:")) != 0 || len(t2.Scan("doc:")) != 0 {
+		t.Fatal("expected empty prefix scans")
+	}
+	t1.Put("doc:a", []byte("1"))
+	t2.Put("doc:b", []byte("1"))
+	mustCommit(t, t1)
+	if err := t2.Commit(); !errors.Is(err, ErrSerializationFailure) {
+		t.Fatalf("phantom scan write skew err = %v, want ErrSerializationFailure", err)
+	}
+}
+
+func TestBeginReadOnlySerializable(t *testing.T) {
+	s := NewStore()
+	seed(t, s, map[string]string{"x": "0", "y": "0"})
+
+	t3 := s.Begin(Serializable)
+	_, _ = t3.Get("x")
+
+	t1 := s.Begin(Serializable)
+	t1.Put("x", []byte("1"))
+	mustCommit(t, t1)
+
+	t2 := s.BeginReadOnlyWithLevel(Serializable)
+	_, _ = t2.Get("x")
+	_, _ = t2.Get("y")
+	mustCommit(t, t2)
+
+	t3.Put("y", []byte("1"))
+	if err := t3.Commit(); !errors.Is(err, ErrSerializationFailure) {
+		t.Fatalf("T3 commit err = %v, want ErrSerializationFailure", err)
+	}
+
+	// CollectGarbage at watermark=2 preserves active checks for newer snapshots.
+	s.CollectGarbage(2)
+	t4 := s.Begin(Serializable)
+	t5 := s.Begin(Serializable)
+	_, _ = t4.Get("x")
+	_, _ = t4.Get("y")
+	_, _ = t5.Get("x")
+	_, _ = t5.Get("y")
+	t4.Put("x", []byte("2"))
+	t5.Put("y", []byte("2"))
+	mustCommit(t, t4)
+	if err := t5.Commit(); !errors.Is(err, ErrSerializationFailure) {
+		t.Fatalf("post-GC write skew err = %v, want ErrSerializationFailure", err)
+	}
+}
+
 func TestIsolationLevelString(t *testing.T) {
 	if got := SnapshotIsolation.String(); got != "SnapshotIsolation" {
 		t.Fatalf("SnapshotIsolation.String() = %q", got)
@@ -494,6 +549,34 @@ func TestIsolationLevelString(t *testing.T) {
 	}
 	if !strings.Contains(IsolationLevel(99).String(), "Unknown") {
 		t.Fatalf("unknown level String() = %q", IsolationLevel(99).String())
+	}
+}
+
+func TestSSIBlindWriteAndReadWriteCycleDetected(t *testing.T) {
+	s := NewStore()
+	seed(t, s, map[string]string{"a": "0", "b": "0", "c": "0"}) // Version 1
+
+	t0 := s.Begin(Serializable) // snapshot 1
+	if v, ok := t0.Get("a"); !ok || string(v) != "0" {
+		t.Fatalf("t0.Get(a) = %q,%v", v, ok)
+	}
+	t1 := s.Begin(Serializable) // snapshot 1
+	t1.Put("a", []byte("1"))
+	mustCommit(t, t1) // TS=2; adds rw edge t0 -> t1
+
+	t2 := s.Begin(Serializable) // snapshot 2 (sees t1, missed t0's upcoming write to c)
+	if v, ok := t2.Get("c"); !ok || string(v) != "0" {
+		t.Fatalf("t2.Get(c) = %q,%v", v, ok)
+	}
+
+	// t0 writes c and commits at TS=3; records rw edge t2 -> t0.
+	t0.Put("c", []byte("1"))
+	mustCommit(t, t0)
+
+	// t2 blind-writes a (ww edge t1 -> t2), closing cycle t2 -> t0 -> t1 -> t2.
+	t2.Put("a", []byte("2"))
+	if err := t2.Commit(); !errors.Is(err, ErrSerializationFailure) {
+		t.Fatalf("expected ErrSerializationFailure on ww+rw cycle, got %v", err)
 	}
 }
 

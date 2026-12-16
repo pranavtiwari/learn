@@ -62,6 +62,7 @@ type MemParticipant struct {
 	prepared       map[string][]Op
 	committed      map[string]bool
 	aborted        map[string]bool
+	lockedKeys     map[string]string
 	failPrepare    bool
 	failNextCommit bool
 }
@@ -85,6 +86,9 @@ func (p *MemParticipant) initLocked() {
 	}
 	if p.aborted == nil {
 		p.aborted = map[string]bool{}
+	}
+	if p.lockedKeys == nil {
+		p.lockedKeys = map[string]string{}
 	}
 }
 
@@ -132,8 +136,25 @@ func (p *MemParticipant) Prepare(xid string, ops []Op) bool {
 		p.aborted[xid] = true
 		return false
 	}
+	for _, op := range ops {
+		if holder, locked := p.lockedKeys[op.Key]; locked && holder != xid {
+			p.aborted[xid] = true
+			return false
+		}
+	}
+	for _, op := range ops {
+		p.lockedKeys[op.Key] = xid
+	}
 	p.prepared[xid] = cloneOps(ops)
 	return true
+}
+
+func (p *MemParticipant) releaseLocksLocked(xid string) {
+	for k, holder := range p.lockedKeys {
+		if holder == xid {
+			delete(p.lockedKeys, k)
+		}
+	}
 }
 
 // Commit applies the prepared ops exactly once and records xid in
@@ -160,6 +181,7 @@ func (p *MemParticipant) Commit(xid string) error {
 	p.committed[xid] = true
 	delete(p.prepared, xid)
 	delete(p.aborted, xid)
+	p.releaseLocksLocked(xid)
 	p.AppliedLog = append(p.AppliedLog, xid)
 	return nil
 }
@@ -174,6 +196,7 @@ func (p *MemParticipant) Rollback(xid string) error {
 		return nil
 	}
 	delete(p.prepared, xid)
+	p.releaseLocksLocked(xid)
 	p.aborted[xid] = true
 	return nil
 }
@@ -406,8 +429,9 @@ type OutboxEvent struct {
 // event exists iff the state change committed; here Add stands for that
 // atomic insert. Events are deep-copied in and out.
 type Outbox struct {
-	mu     sync.Mutex
-	events []OutboxEvent
+	mu      sync.Mutex
+	relayMu sync.Mutex
+	events  []OutboxEvent
 }
 
 func NewOutbox() *Outbox { return &Outbox{} }
@@ -444,7 +468,7 @@ func (o *Outbox) MarkSent(id string) bool {
 	o.mu.Lock()
 	defer o.mu.Unlock()
 	for i := range o.events {
-		if o.events[i].ID == id {
+		if o.events[i].ID == id && !o.events[i].Sent {
 			o.events[i].Sent = true
 			return true
 		}
@@ -465,6 +489,8 @@ func (o *Outbox) Len() int {
 // lost, the next Relay republishes (duplicates are the consumer's problem
 // to deduplicate by event ID).
 func (o *Outbox) Relay(publish func(topic string, payload []byte) error) (sent int, err error) {
+	o.relayMu.Lock()
+	defer o.relayMu.Unlock()
 	for _, ev := range o.Pending() {
 		if err := publish(ev.Topic, append([]byte(nil), ev.Payload...)); err != nil {
 			return sent, err
