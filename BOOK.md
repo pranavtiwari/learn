@@ -1,4 +1,4 @@
-# Software Engineering Mastery — The Book
+# The Software Engineer’s Playbook
 
 > **Build from first principles. Master systems, scale, and craft.**
 
