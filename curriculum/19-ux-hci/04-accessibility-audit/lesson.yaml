@@ -1,0 +1,11 @@
+id: 19-04
+slug: accessibility-audit
+title: "Accessibility Audit: Contrast, Keyboard Navigation & ARIA"
+track: 19-ux-hci
+level: L3
+order: 183
+language: python
+estimated_minutes: 75
+prerequisites: [15-04]
+tags: [ux, hci, accessibility, wcag, aria, keyboard-navigation, contrast]
+summary: "Audit a DOM/CSS tree for WCAG contrast, logical tab order and focus visibility, semantic-vs-ARIA correctness, and color-independence of status cues."

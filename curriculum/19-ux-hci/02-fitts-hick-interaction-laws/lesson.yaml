@@ -1,0 +1,11 @@
+id: 19-02
+slug: fitts-hick-interaction-laws
+title: "Interaction Laws: Fitts's Law, Hick's Law & Working Memory"
+track: 19-ux-hci
+level: L2
+order: 181
+language: python
+estimated_minutes: 60
+prerequisites: [15-04]
+tags: [ux, hci, fitts-law, hicks-law, working-memory, geometry]
+summary: "Quantify Fitts's law (target acquisition time), Hick's law (choice time), and working-memory limits over real DOM/layout geometry, and flag interfaces that violate them."

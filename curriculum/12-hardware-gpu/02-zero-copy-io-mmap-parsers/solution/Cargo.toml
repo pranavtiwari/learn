@@ -1,0 +1,8 @@
+[package]
+name = "zero_copy_lab"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "zero_copy_lab"
+path = "src/lib.rs"

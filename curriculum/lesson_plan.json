@@ -676,13 +676,13 @@
           "track": "04-networking",
           "level": "L3",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "04-02",
             "04-05"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/04-networking/07-realtime-http3-quic-framing/README.md",
           "summary": "Implement WebSocket (RFC 6455) handshake and framing plus Server-Sent Events over raw TCP, and model HTTP/3/QUIC stream multiplexing without TCP head-of-line blocking.",
           "learning_objectives": [
             "Perform the HTTP Upgrade handshake and encode/decode masked, fragmented WebSocket frames with ping/pong and close semantics",
@@ -698,13 +698,13 @@
           "track": "04-networking",
           "level": "L2",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "04-01",
             "04-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/04-networking/08-socket-limits-network-debugging/README.md",
           "summary": "Diagnose production network failures from terminal evidence: CIDR/subnet and NAT mapping, ephemeral-port and TIME_WAIT exhaustion, and parsing ss/dig/tcpdump/curl -v traces.",
           "learning_objectives": [
             "Compute subnet boundaries with CIDR arithmetic and explain private/public NAT port translation and MTU/fragmentation drops",
@@ -1566,13 +1566,13 @@
           "track": "10-compilers",
           "level": "L4",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "10-01",
             "10-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/10-compilers/05-formatter-linter-lsp/README.md",
           "summary": "Build a Wadler-style prettiest-printer formatter, AST lint rules with autofixes, and a JSON-RPC Language Server supporting diagnostics and go-to-definition.",
           "learning_objectives": [
             "Implement a line-width-aware Wadler pretty-printer that preserves comments and idempotency",
@@ -1640,12 +1640,12 @@
           "track": "11-data-streaming",
           "level": "L4",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "11-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/11-data-streaming/03-stream-processing-windowing-watermarks/README.md",
           "summary": "Process out-of-order event streams accurately using tumbling/sliding/session windows, heuristic watermarks, and allowed-lateness triggers.",
           "learning_objectives": [
             "Distinguish event time from processing time under skewed, out-of-order arrivals",
@@ -1683,13 +1683,13 @@
           "track": "11-data-streaming",
           "level": "L4",
           "language": "go",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "11-03",
             "05-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/11-data-streaming/05-checkpointing-state-cdc/README.md",
           "summary": "Implement Chandy-Lamport barrier checkpointing for exactly-once stateful stream operators alongside an ordered CDC WAL tailer.",
           "learning_objectives": [
             "Inject and align checkpoint barriers across operator inputs to capture consistent global snapshots",
@@ -1714,12 +1714,12 @@
           "track": "12-hardware-gpu",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/12-hardware-gpu/01-lockfree-spsc-false-sharing/README.md",
           "summary": "Implement a cache-line-padded lock-free SPSC ring buffer with Acquire/Release atomics and measure false-sharing vs. padded throughput.",
           "learning_objectives": [
             "Eliminate cache-line ping-pong (MESI invalidation) using 64-byte `#[repr(align(64))]` padding",
@@ -1735,13 +1735,13 @@
           "track": "12-hardware-gpu",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-01",
             "03-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/12-hardware-gpu/02-zero-copy-io-mmap-parsers/README.md",
           "summary": "Bypass user-space buffer copies using memory-mapped I/O abstractions, vectored I/O, and lifetime-borrowed zero-copy parsers.",
           "learning_objectives": [
             "Explain page-cache residency, page faults, and when `mmap` helps vs. hurts I/O workloads",
@@ -1757,13 +1757,13 @@
           "track": "12-hardware-gpu",
           "level": "L4",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "03-04",
             "12-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/12-hardware-gpu/03-gpu-architecture-roofline-model/README.md",
           "summary": "Model GPU warps, SIMT divergence, shared-memory tiling, and roofline arithmetic intensity\u2014then build an analytical kernel simulator and tiled CPU/SIMT matmul.",
           "learning_objectives": [
             "Compute operational intensity (FLOP/byte) and locate kernels on the hardware Roofline model",
@@ -1779,12 +1779,12 @@
           "track": "12-hardware-gpu",
           "level": "L3",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 90,
           "prerequisites": [
             "03-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/12-hardware-gpu/04-data-oriented-design-simd/README.md",
           "summary": "Restructure Array-of-Structs into Struct-of-Arrays layouts and write portable SIMD/auto-vectorizable kernels for scanning and dot products.",
           "learning_objectives": [
             "Quantify cache-line waste in Array-of-Structs (AoS) hot loops and eliminate it with Struct-of-Arrays (SoA)",
@@ -1800,12 +1800,12 @@
           "track": "12-hardware-gpu",
           "level": "L4",
           "language": "rust",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 105,
           "prerequisites": [
             "12-01"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/12-hardware-gpu/05-memory-ordering-lockfree-mpmc/README.md",
           "summary": "Reason formally about Relaxed/Acquire/Release/SeqCst memory orderings and build a bounded lock-free Vyukov MPMC queue with per-slot sequence numbers.",
           "learning_objectives": [
             "Distinguish atomicity from happens-before visibility under Relaxed, Acquire/Release, and SeqCst",
@@ -2573,13 +2573,13 @@
           "track": "19-ux-hci",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "00-05",
             "15-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/01-latency-thresholds-perceived-performance/README.md",
           "summary": "Apply Nielsen's response-time limits (100ms instantaneous, 1s flow, 10s attention) and perceived-performance techniques (skeletons, optimistic UI, progressive rendering) to a frame-budget profiler.",
           "learning_objectives": [
             "Classify interactions against the 0.1s/1s/10s thresholds and assign the feedback each band requires",
@@ -2595,12 +2595,12 @@
           "track": "19-ux-hci",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "15-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/02-fitts-hick-interaction-laws/README.md",
           "summary": "Quantify Fitts's law (target acquisition time), Hick's law (choice time), and working-memory limits over real DOM/layout geometry, and flag interfaces that violate them.",
           "learning_objectives": [
             "Compute Fitts index-of-difficulty and predicted move time from laid-out target geometry",
@@ -2616,12 +2616,12 @@
           "track": "19-ux-hci",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "15-02"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/03-ui-state-completeness/README.md",
           "summary": "Guarantee every data-driven screen handles empty, loading, partial, error, and populated states, with visible system status, double-submit guards, and undo over confirmations.",
           "learning_objectives": [
             "Model a screen's five required states as an explicit state machine over the reactive graph",
@@ -2637,12 +2637,12 @@
           "track": "19-ux-hci",
           "level": "L3",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "15-04"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/04-accessibility-audit/README.md",
           "summary": "Audit a DOM/CSS tree for WCAG contrast, logical tab order and focus visibility, semantic-vs-ARIA correctness, and color-independence of status cues.",
           "learning_objectives": [
             "Compute WCAG contrast ratios for text/background pairs and enforce AA thresholds",
@@ -2658,12 +2658,12 @@
           "track": "19-ux-hci",
           "level": "L2",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 60,
           "prerequisites": [
             "00-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/05-dx-error-message-linter/README.md",
           "summary": "Apply DX-as-HCI \u2014 least astonishment, consistent exit codes/HTTP semantics, and actionable diagnostics \u2014 to lint CLI and API error messages for what failed, why, and how to fix it.",
           "learning_objectives": [
             "Score error messages on the what/why/how-to-fix structure and locate the offending field",
@@ -2679,12 +2679,12 @@
           "track": "19-ux-hci",
           "level": "L3",
           "language": "python",
-          "status": "planned",
+          "status": "published",
           "estimated_minutes": 75,
           "prerequisites": [
             "14-03"
           ],
-          "readme_path": null,
+          "readme_path": "curriculum/19-ux-hci/06-usability-instrumentation/README.md",
           "summary": "Instrument real usage quantitatively \u2014 funnel drop-off, rage clicks, and task-completion time \u2014 with the statistical rigor of Track 14 experimentation to validate UX changes.",
           "learning_objectives": [
             "Build funnel and task-completion-time funnels from raw interaction event streams",

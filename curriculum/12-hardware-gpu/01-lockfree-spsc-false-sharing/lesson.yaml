@@ -1,0 +1,11 @@
+id: 12-01
+slug: lockfree-spsc-false-sharing
+title: "Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks"
+track: 12-hardware-gpu
+level: L3
+order: 160
+language: rust
+estimated_minutes: 90
+prerequisites: [03-04]
+tags: [rust, lockfree, spsc, atomics, false-sharing, cache-lines]
+summary: "Implement a cache-line-padded lock-free SPSC ring buffer with Acquire/Release atomics and measure false-sharing vs. padded throughput."

@@ -1,0 +1,11 @@
+id: 11-05
+slug: checkpointing-state-cdc
+title: "Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC)"
+track: 11-data-streaming
+level: L4
+order: 44
+language: go
+estimated_minutes: 105
+prerequisites: [11-03, 05-02]
+tags: [streaming, checkpointing, chandy-lamport, exactly-once, state-backend, cdc, wal]
+summary: "Implement Chandy-Lamport barrier checkpointing for exactly-once stateful stream operators alongside an ordered CDC WAL tailer."

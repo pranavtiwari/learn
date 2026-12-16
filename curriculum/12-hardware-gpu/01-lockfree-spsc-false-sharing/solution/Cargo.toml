@@ -1,0 +1,8 @@
+[package]
+name = "spsc_lab"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "spsc_lab"
+path = "src/lib.rs"

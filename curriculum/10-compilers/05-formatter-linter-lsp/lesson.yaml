@@ -1,0 +1,11 @@
+id: 10-05
+slug: formatter-linter-lsp
+title: "Developer Tooling: Formatter, Linter & Incremental LSP Server"
+track: 10-compilers
+level: L4
+order: 167
+language: rust
+estimated_minutes: 105
+prerequisites: [10-01, 10-03]
+tags: [rust, formatter, wadler, linter, autofix, lsp, json-rpc]
+summary: "Build a Wadler-style prettiest-printer formatter, AST lint rules with autofixes, and a JSON-RPC Language Server supporting diagnostics and go-to-definition."

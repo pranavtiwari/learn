@@ -1,0 +1,11 @@
+id: 12-05
+slug: memory-ordering-lockfree-mpmc
+title: "Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues"
+track: 12-hardware-gpu
+level: L4
+order: 166
+language: rust
+estimated_minutes: 105
+prerequisites: [12-01]
+tags: [rust, lockfree, mpmc, atomics, memory-ordering, vyukov, concurrency]
+summary: "Reason formally about Relaxed/Acquire/Release/SeqCst memory orderings and build a bounded lock-free Vyukov MPMC queue with per-slot sequence numbers."

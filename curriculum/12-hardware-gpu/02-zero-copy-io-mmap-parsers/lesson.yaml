@@ -1,0 +1,11 @@
+id: 12-02
+slug: zero-copy-io-mmap-parsers
+title: "Zero-Copy I/O, `mmap` & Streaming Binary Parsers"
+track: 12-hardware-gpu
+level: L3
+order: 161
+language: rust
+estimated_minutes: 90
+prerequisites: [03-01, 03-04]
+tags: [rust, zero-copy, mmap, parser, vectored-io, bounds-checking]
+summary: "Bypass user-space buffer copies using memory-mapped I/O abstractions, vectored I/O, and lifetime-borrowed zero-copy parsers."

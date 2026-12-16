@@ -1,0 +1,11 @@
+id: 12-03
+slug: gpu-architecture-roofline-model
+title: "GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels"
+track: 12-hardware-gpu
+level: L4
+order: 165
+language: rust
+estimated_minutes: 105
+prerequisites: [03-04, 12-01]
+tags: [rust, gpu, roofline, simt, warp, coalescing, bank-conflicts, matmul, tiling]
+summary: "Model GPU warps, SIMT divergence, shared-memory tiling, and roofline arithmetic intensity—then build an analytical kernel simulator and tiled CPU/SIMT matmul."

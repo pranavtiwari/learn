@@ -8,7 +8,7 @@ This is a comprehensive tour of the entire curriculum: 20 modules (tracks), 118 
 
 - **Read in order, or dip in.** Chapters progress from software craftsmanship and algorithms into OS internals, networking, storage, distributed systems, AI, numerical rigor, verification, and full-system capstones. [PATH_SEQUENTIAL.md](PATH_SEQUENTIAL.md) interleaves modules into one guided path; [PATH_BY_LEVEL.md](PATH_BY_LEVEL.md) regroups by tier (`L1` Foundations → `L4` Staff/Principal); [PATH_PAPERS.md](PATH_PAPERS.md) pairs 30 landmark papers with implementation labs.
 - **Levels:** `L1` = fundamentals · `L2` = builder · `L3` = systems engineer · `L4` = staff/principal.
-- **Status:** ✅ published & tested (83 lessons) · 🗓 planned (35) — syllabus and deliverables are locked in `curriculum/lesson_plan.json`; planned entries describe the exact specification of upcoming units.
+- **Status:** ✅ published & tested (118 lessons) · 🗓 planned (0) — all 20 tracks in `curriculum/lesson_plan.json` are implemented, documented, and verified by automated test suites.
 - **Each lesson:** ~60–150 minutes. Read the lesson README thoroughly, initialize your sandbox with `./learn start <id>`, implement the starter contract cleanly with zero external dependencies, verify against `./learn test <id>` and `./learn bench <id>`, and use `./learn hint <id> --level 1|2|3` only if blocked.
 - **Languages:** Python (craftsmanship, algorithms, security, AI, numerical methods, CRDTs, compression, observability), Go (networking, storage, distributed systems, SRE, simulation, capstones), and Rust (OS internals, compilers, hardware sympathy) — chosen per module to expose the right level of control.
 
@@ -142,11 +142,11 @@ Every system here shares one invariant: separating *what* an artifact contains (
 
 ## Module 03 — Computer Systems, OS & Performance Engineering
 
-**Rust · 6 lessons (3 published, 3 planned) · ~8h15m total**
+**Rust · 6 lessons (6 published, 0 planned) · ~8h15m total**
 
 High-level languages insulate you from endianness, struct padding, page tables, file descriptors, and CPU cache hierarchy—until a latency spike, an OOM kill, or cross-architecture wire corruption forces you down to the metal. Written in Rust, this chapter makes low-level memory layout, process isolation, and kernel boundaries concrete and type-safe.
 
-Starting from checked zero-copy wire serialization and a POSIX shell built on `fork`/`exec`/pipelines/job control, the track culminates in production forensics: folding stack samples into differential flamegraphs, catching leaked file descriptors, and isolating lock-contention bottlenecks. Three planned L3 lessons will complete the systems arc with a reactor-based async runtime from scratch, 10x CPU cache optimization, and custom slab/GC memory allocators.
+Starting from checked zero-copy wire serialization and a POSIX shell built on `fork`/`exec`/pipelines/job control, the track culminates in production forensics: folding stack samples into differential flamegraphs, catching leaked file descriptors, and isolating lock-contention bottlenecks. The L3 units complete the systems arc with a reactor-based async runtime from scratch, 10x CPU cache optimization, and custom slab/GC memory allocators.
 
 Whether you write Rust in production or Go/Python services atop Linux, understanding how kernels schedule processes, manage virtual memory, and feed CPU cache lines eliminates whole categories of blind debugging.
 
@@ -154,20 +154,20 @@ Whether you write Rust in production or Go/Python services atop Linux, understan
 
 - Encode and decode explicit-endian binary frames, LEB128/zigzag varints, CRC-16 checksummed records, and lifetime-checked zero-copy buffer slices without panicking on corrupt input.
 - Build a POSIX shell supporting tokenization, quoted strings, multi-stage descriptor pipelines, file redirections, background job groups, and OS signal forwarding.
-- Construct reactor loops over non-blocking readiness APIs (`kqueue`/`epoll`), cooperative Rust `Future`/`Waker` executors, and timer wheels (planned).
-- Diagnose and eliminate L1/L2 cache misses, false sharing, branch mispredictions, and excess heap allocations, plus implement slab allocators and mark-sweep GC (planned).
+- Construct reactor loops over non-blocking readiness APIs (`kqueue`/`epoll`), cooperative Rust `Future`/`Waker` executors, and timer wheels.
+- Diagnose and eliminate L1/L2 cache misses, false sharing, branch mispredictions, and excess heap allocations, plus implement slab allocators and mark-sweep GC.
 - Parse stack-sample traces into folded flamegraph deltas, detect open file-descriptor leaks, and compute lock-wait contention matrices for production postmortems.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
 | `03-01` | [Bits, Memory, Pointers & Binary Serialization](curriculum/03-systems-os/01-bits-memory-binary-serialization/README.md) | L1 | 60m | ✅ | Implement explicit-endian primitives, unsigned LEB128 and signed zigzag varints, CRC-16/CCITT-validated length-prefixed frames, and lifetime-borrowed zero-copy readers in Rust. Teaches strict bounds validation so malformed wire bytes produce clean errors instead of panics or UB. |
 | `03-02` | [Processes, Virtual Memory & Unix Shell from Scratch](curriculum/03-systems-os/02-unix-shell-from-scratch/README.md) | L2 | 90m | ✅ | Build a Unix command shell handling quoting/escaping, arbitrary-length pipeline stages, file-descriptor redirection, process-group job control, and builtins. Makes Unix process creation, pipe descriptor inheritance, and `waitpid` status semantics crystal clear. |
-| `03-03` | Event Loops, Non-Blocking I/O & Async Runtimes | L3 | 90m | 🗓 | Implement a single-threaded I/O reactor (`poll`/`kqueue`/`epoll` model), a cooperative `Future`/`Waker` executor, and a hashed timer wheel for non-blocking sockets. Explains how async runtimes scale to thousands of concurrent connections on one OS thread. |
-| `03-04` | CPU Caches, Profiling & 10x Performance Optimization | L3 | 90m | 🗓 | Optimize slow data-processing kernels using cache-line blocking, arena allocation, data partitioning, and branchless arithmetic against strict wall-clock speedup gates. Shows why L1/L3 cache locality often dominates asymptotic instruction count. |
-| `03-05` | Memory Allocators & Garbage Collection | L3 | 90m | 🗓 | Build a coalescing free-list/segregated-slab allocator with boundary tags alongside a tri-color mark-and-sweep collector over cyclic object graphs. Illuminates internal/external fragmentation and GC pause trade-offs directly inside your runtime. |
+| `03-03` | [Event Loops, Non-Blocking I/O & Async Runtimes](curriculum/03-systems-os/03-event-loops-async-runtimes/README.md) | L3 | 90m | ✅ | Implement a single-threaded I/O reactor (`poll`/`kqueue`/`epoll` model), a cooperative `Future`/`Waker` executor, and a hashed timer wheel for non-blocking sockets. Explains how async runtimes scale to thousands of concurrent connections on one OS thread. |
+| `03-04` | [CPU Caches, Profiling & 10x Performance Optimization](curriculum/03-systems-os/04-cpu-caches-profiling-optimization/README.md) | L3 | 90m | ✅ | Optimize slow data-processing kernels using cache-line blocking, arena allocation, data partitioning, and branchless arithmetic against strict wall-clock speedup gates. Shows why L1/L3 cache locality often dominates asymptotic instruction count. |
+| `03-05` | [Memory Allocators & Garbage Collection](curriculum/03-systems-os/05-memory-allocators-gc/README.md) | L3 | 90m | ✅ | Build a coalescing free-list/segregated-slab allocator with boundary tags alongside a tri-color mark-and-sweep collector over cyclic object graphs. Illuminates internal/external fragmentation and GC pause trade-offs directly inside your runtime. |
 | `03-06` | [Linux & Production Forensics — FD Leaks, Thread Dumps & Flamegraphs](curriculum/03-systems-os/06-linux-production-forensics/README.md) | L2 | 75m | ✅ | Build diagnostic tooling in Rust that parses raw stack dumps into differential flamegraphs, detects unclosed file-descriptor growth across snapshots, and isolates mutex contention hotspots. Equips you with repeatable triage steps during live CPU/FD incidents. |
 
-**You will build:** A zero-copy checked wire codec, a working POSIX shell, and a stack/FD forensics analyzer — establishing systems intuition extended later by Track 12's lock-free concurrency and SIMD/GPU work.
+**You will build:** A zero-copy checked wire codec, a working POSIX shell, an async I/O reactor, cache-optimized kernels, a custom allocator + mark-sweep GC, and a stack/FD forensics analyzer.
 
 <a id="ch04"></a>
 
@@ -175,11 +175,11 @@ Whether you write Rust in production or Go/Python services atop Linux, understan
 
 ## Module 04 — Networking & Web Internals
 
-**Go · 8 lessons (6 published, 2 planned) · ~11h00m total**
+**Go · 8 lessons (8 published, 0 planned) · ~11h00m total**
 
 Every network abstraction lies slightly: TCP gives you a reliable *byte stream* with zero message boundaries, DNS packets embed compressed pointer graphs, HTTP/1.1 pipelines stall behind head-of-line slow responses, and packets across real networks arrive late, duplicated, or out of order. Treating networking libraries as magic leaves you helpless when `CLOSE_WAIT` leaks exhaust descriptors, NAT tables drop idle flows, or slow upstreams cascade into timeouts.
 
-This chapter builds the core internet protocols directly atop raw TCP and UDP sockets in Go, without leaning on `net/http` or third-party codecs. You start with length-prefixed framing and datagram multiplexing, write an HTTP/1.1 server tested against Go's standard HTTP client, parse RFC 1035 DNS packets with pointer-loop defense, construct an L7 proxy with token-bucket rate limiting, implement HTTP/2 binary stream multiplexing with window flow control, and engineer reliable AIMD congestion-controlled delivery over lossy UDP. Two planned lessons extend the arc to real-time protocols (`WebSockets`, SSE, and QUIC streams) and hands-on IP/NAT/socket packet forensics (`ss`, `dig`, `tcpdump`, `curl -v`).
+This chapter builds the core internet protocols directly atop raw TCP and UDP sockets in Go, without leaning on `net/http` or third-party codecs. You start with length-prefixed framing and datagram multiplexing, write an HTTP/1.1 server tested against Go's standard HTTP client, parse RFC 1035 DNS packets with pointer-loop defense, construct an L7 proxy with token-bucket rate limiting, implement HTTP/2 binary stream multiplexing with window flow control, and engineer reliable AIMD congestion-controlled delivery over lossy UDP. The final two lessons extend the arc to real-time protocols (`WebSockets`, SSE, and QUIC streams) and hands-on IP/NAT/socket packet forensics (`ss`, `dig`, `tcpdump`, `curl -v`).
 
 By implementing each layer from raw frames up—and reading packet captures methodically—reverse proxies, load balancers, RPC retries, and flow-control backpressure turn from buzzwords into predictable state machines.
 
@@ -189,7 +189,7 @@ By implementing each layer from raw frames up—and reading packet captures meth
 - Parse and format HTTP/1.1 wire frames, `Content-Length` bodies, case-insensitive headers, `keep-alive` loops, and 404/405 routing directly over `net.Conn`.
 - Encode and decode RFC 1035 DNS packets safely—handling cyclic compression pointers—and build an iterative/recursive caching DNS resolver.
 - Protect upstreams with L7 Power-of-Two-Choices load balancing, active/passive health checks, and per-tenant token-bucket limiters, plus HTTP/2 binary frame multiplexing and window flow control.
-- Build a reliable ordered transport protocol over lossy UDP (ARQ, selective ACKs, EWMA RTT, AIMD), plus WebSocket/SSE/QUIC real-time streaming and `ss`/`dig`/`tcpdump` forensics (planned).
+- Build a reliable ordered transport protocol over lossy UDP (ARQ, selective ACKs, EWMA RTT, AIMD), plus WebSocket/SSE/QUIC real-time streaming and `ss`/`dig`/`tcpdump` forensics.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
@@ -199,10 +199,10 @@ By implementing each layer from raw frames up—and reading packet captures meth
 | `04-04` | [L7 Load Balancer & Token-Bucket Rate Limiter](curriculum/04-networking/04-l7-load-balancer-rate-limiter/README.md) | L3 | 90m | ✅ | Construct an L7 reverse proxy combining Power-of-Two-Choices backend selection, active/passive health probes, and per-tenant refillable token-bucket rate limits. Teaches how to shield saturated backends and isolate noisy neighbors before requests amplify. |
 | `04-05` | [HTTP/2 Framing, Multiplexing & Flow Control](curriculum/04-networking/05-http2-framing-multiplexing/README.md) | L3 | 90m | ✅ | Implement HTTP/2's binary 9-byte frame layer, concurrent stream state machines, `WINDOW_UPDATE` connection/stream flow control, and priority multiplexing. Demonstrates firsthand how multiplexing fixes TCP-layer HTTP/1.1 head-of-line blocking—and its own limits. |
 | `04-06` | [Reliable Transport over UDP — Congestion Control & ARQ](curriculum/04-networking/06-reliable-transport-over-udp/README.md) | L3 | 90m | ✅ | Build a reliable ordered stream protocol over drop-and-reorder UDP channels using sequence numbers, selective ACKs, exponential RTO backoff (EWMA RTT), and AIMD congestion windows. Connects QUIC/TCP transport math directly to real congestion collapse scenarios. |
-| `04-07` | Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams | L3 | 90m | 🗓 | Implement RFC 6455 WebSocket upgrade/masking frames and Server-Sent Events directly over raw `net.Listener`, paired with a deterministic QUIC stream multiplexer. Contrasts bidirectional persistent frames against independent UDP stream recovery when packets drop. |
-| `04-08` | Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v) | L2 | 75m | 🗓 | Build a network forensics analyzer in Go that parses captured socket tables, DNS lookups, packet dumps, and verbose TLS/HTTP traces to localize failures cleanly. Pinpoints MTU black holes, ephemeral port/conntrack exhaustion, and broken middleboxes from raw wire evidence. |
+| `04-07` | [Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams](curriculum/04-networking/07-realtime-http3-quic-framing/README.md) | L3 | 90m | ✅ | Implement RFC 6455 WebSocket upgrade/masking frames and Server-Sent Events directly over raw `net.Listener`, paired with a deterministic QUIC stream multiplexer. Contrasts bidirectional persistent frames against independent UDP stream recovery when packets drop. |
+| `04-08` | [Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v)](curriculum/04-networking/08-socket-limits-network-debugging/README.md) | L2 | 75m | ✅ | Build a network forensics analyzer in Go that parses captured socket tables, DNS lookups, packet dumps, and verbose TLS/HTTP traces to localize failures cleanly. Pinpoints MTU black holes, ephemeral port/conntrack exhaustion, and broken middleboxes from raw wire evidence. |
 
-**You will build:** A length-prefixed wire multiplexer, a raw-socket HTTP/1.1 server, a caching DNS client, an L7 rate-limiting proxy, an HTTP/2 frame muxer, and a congestion-controlled reliable UDP transport (with real-time streaming and network-forensics labs planned).
+**You will build:** A length-prefixed wire multiplexer, a raw-socket HTTP/1.1 server, a caching DNS client, an L7 rate-limiting proxy, an HTTP/2 frame muxer, and a congestion-controlled reliable UDP transport plus WebSocket/SSE/QUIC streaming and a network-forensics analyzer.
 
 <a id="ch05"></a>
 
@@ -277,11 +277,11 @@ Paired with papers by Lamport, DeCandia (*Dynamo*), and Ongaro & Ousterhout (*Ra
 
 ## Module 07 — Cloud Deployments, Containers & SRE
 
-**Go · 5 lessons (4 published, 1 planned) · ~7h00m total**
+**Go · 5 lessons (5 published, 0 planned) · ~7h00m total**
 
 Writing correct application logic is half the job; packaging, scheduling, rolling out, and observing that code reliably in production is the other half. Cloud-native infrastructure frequently feels like YAML mysticism until you realize containers are just Linux kernel primitives, Kubernetes is a set of level-triggered state reconcilers, and SRE alerting is applied queuing math and error budgets.
 
-This chapter demystifies the cloud control plane in Go. You unpack OCI container image layers and implement namespace/cgroup isolation models, write level-triggered Kubernetes reconciliation controllers with rate-limited workqueues and Pod Disruption Budgets, build a Terraform-like declarative DAG diff/apply engine with automated canary rollouts, and wire an observability pipeline with Prometheus histograms, W3C tracing, and multi-window SLO burn-rate alerts. A planned L4 chaos-engineering lab completes the module.
+This chapter demystifies the cloud control plane in Go. You unpack OCI container image layers and implement namespace/cgroup isolation models, write level-triggered Kubernetes reconciliation controllers with rate-limited workqueues and Pod Disruption Budgets, build a Terraform-like declarative DAG diff/apply engine with automated canary rollouts, and wire an observability pipeline with Prometheus histograms, W3C tracing, and multi-window SLO burn-rate alerts. An L4 chaos-engineering lab completes the module by testing bulkhead isolation against metastable failure loops.
 
 Together, these lessons link Linux kernel mechanics (`03-02`, `03-06`) to production service operation (`16-05` API Gateway and `18-*` Observability).
 
@@ -291,7 +291,7 @@ Together, these lessons link Linux kernel mechanics (`03-02`, `03-06`) to produc
 - Implement level-triggered Kubernetes control loops with edge-coalescing workqueues, owner-reference garbage collection, readiness probes, and Pod Disruption Budgets.
 - Build a declarative infrastructure-as-code planner/applier that computes topological resource diffs, flags configuration drift, and executes metric-gated progressive canary rollouts.
 - Measure service health accurately using cumulative bucket histograms, W3C `traceparent` trace trees, and Google SRE multi-window error-budget burn-rate alerts.
-- Design blast-radius-bounded chaos experiments that test adaptive load shedding against metastable retry storms and gray failures (planned).
+- Design blast-radius-bounded chaos experiments that test adaptive load shedding against metastable retry storms and gray failures.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
@@ -299,7 +299,7 @@ Together, these lessons link Linux kernel mechanics (`03-02`, `03-06`) to produc
 | `07-02` | [Kubernetes Control Loops & Production Manifests](curriculum/07-cloud-sre/02-kubernetes-control-loops/README.md) | L2 | 90m | ✅ | Build a declarative replica-set reconciler driven by level-triggered observe-diff-act loops, deduplicating workqueues, exponential requeue backoff, owner-reference cascades, and Pod Disruption Budgets. Clarifies why edge-triggered scripts break under missed events. |
 | `07-03` | [Declarative IaC Diff/Apply & Canary Rollouts](curriculum/07-cloud-sre/03-declarative-iac-canary-rollouts/README.md) | L3 | 90m | ✅ | Engineer a Terraform-style resource dependency DAG planner that computes create/update/destroy plans, detects out-of-band state drift, and drives progressive traffic-shifting canary stages with automatic error-rate rollback. Prevents half-applied infrastructure outages. |
 | `07-04` | [Observability: Metrics, Structured Logs & Tracing](curriculum/07-cloud-sre/04-observability-metrics-logs-tracing/README.md) | L3 | 75m | ✅ | Implement lock-free counters, bucketed latency histograms with quantile interpolation, W3C TraceContext span propagation, and Google SRE multi-window SLO burn-rate alerts. Connects telemetry directly to fast page-worthy vs. ticket-worthy incident detection. |
-| `07-05` | Chaos Engineering & Cascading Failure Recovery | L4 | 90m | 🗓 | Simulate a multi-tier microservice mesh under latency spikes, packet drops, and cold caches to observe metastable failure loops firsthand. Tune bulkheads, adaptive concurrency limits, and steady-state chaos probes so systems degrade gracefully instead of collapsing. |
+| `07-05` | [Chaos Engineering & Cascading Failure Recovery](curriculum/07-cloud-sre/05-chaos-engineering-cascading-recovery/README.md) | L4 | 90m | ✅ | Simulate a multi-tier microservice mesh under latency spikes, packet drops, and cold caches to observe metastable failure loops firsthand. Tune bulkheads, adaptive concurrency limits, and steady-state chaos probes so systems degrade gracefully instead of collapsing. |
 
 **You will build:** An OCI container layer/isolation engine, a Kubernetes control-loop reconciler, a declarative IaC diff/canary controller, and an SLO-driven observability toolkit.
 
@@ -344,11 +344,11 @@ Every cryptographic primitive and vulnerability defense here pairs directly with
 
 ## Module 09 — AI & ML Systems from First Principles
 
-**Python · 7 lessons (6 published, 1 planned) · ~9h45m total**
+**Python · 7 lessons (7 published, 0 planned) · ~9h45m total**
 
 Modern ML frameworks make it dangerously easy to train or deploy language models without understanding why gradients explode, why attention scales quadratically, why BPE merges split UTF-8 weirdly, or why an RAG agent silently leaks data under indirect prompt injection. Removing PyTorch forces every shape, gradient accumulation rule, numerical stabilization trick, and security boundary into plain view.
 
-Following an end-to-end "Mini-GPT + Production Agent" arc in zero-dependency Python, you implement a reverse-mode autograd DAG, a lossless GPT-style byte-level BPE tokenizer, multi-head causal self-attention inside a Pre-LN Transformer block, and a complete training loop with cross-entropy, cosine LR warmup, gradient clipping, and decoupled AdamW. The final lessons cross from model mechanics into production AI engineering: hybrid BM25+vector RAG with deterministic evaluation harnesses, and taint-tracked prompt-injection defenses for tool-using agents (plus a planned L4 KV-cache + INT8 inference optimization lab).
+Following an end-to-end "Mini-GPT + Production Agent" arc in zero-dependency Python, you implement a reverse-mode autograd DAG, a lossless GPT-style byte-level BPE tokenizer, multi-head causal self-attention inside a Pre-LN Transformer block, and a complete training loop with cross-entropy, cosine LR warmup, gradient clipping, and decoupled AdamW. The final lessons cross from model mechanics into production AI engineering: hybrid BM25+vector RAG with deterministic evaluation harnesses, and taint-tracked prompt-injection defenses for tool-using agents alongside an L4 KV-cache + INT8 quantized inference engine.
 
 Pairing directly with *Attention Is All You Need* (`papers/attention-is-all-you-need.md`), this chapter gives you both algorithmic depth and agent systems discipline.
 
@@ -357,7 +357,7 @@ Pairing directly with *Attention Is All You Need* (`papers/attention-is-all-you-
 - Derive reverse-mode automatic differentiation over dynamic computation graphs, verifying every analytic derivative against central finite differences.
 - Train and run a byte-level Byte-Pair Encoding tokenizer with deterministic tie-breaking, special-token handling, and lossless arbitrary-UTF-8 round-tripping.
 - Construct causal masks, scaled dot-product multi-head attention, LayerNorm, GELU FFNs, residual connections, cross-entropy stability, and AdamW weight-decay optimization in pure Python.
-- Accelerate autoregressive generation with incremental KV caching and INT8 per-channel quantization without distorting uncached next-token logits (planned).
+- Accelerate autoregressive generation with incremental KV caching and INT8 per-channel quantization without distorting uncached next-token logits.
 - Build hybrid BM25 + cosine RAG retrieval pipelines, schema-enforced tool-calling loops, precision/recall/faithfulness eval gates, and taint-tracked indirect prompt-injection sandboxes.
 
 | ID | Lesson | Level | Time | Status | What it covers |
@@ -366,7 +366,7 @@ Pairing directly with *Attention Is All You Need* (`papers/attention-is-all-you-
 | `09-02` | [Byte-Pair Encoding (BPE) Tokenizer from Scratch](curriculum/09-ai-systems/02-bpe-tokenizer/README.md) | L2 | 75m | ✅ | Build a GPT-style byte-level BPE tokenizer from UTF-8 byte streams with deterministic merge-pair training, regex/whitespace pre-tokenization options, and exact `decode(encode(text)) == text` fidelity. Exposes why token boundaries break arithmetic, code indentation, and prompt budgets. |
 | `09-03` | [Multi-Head Causal Self-Attention & Transformer Block](curriculum/09-ai-systems/03-transformer-block/README.md) | L3 | 90m | ✅ | Implement scaled dot-product attention (`softmax(QK^T / sqrt(d_k))V`), autoregressive triangular causal masking, multi-head projection splitting/concatenation, LayerNorm, GELU MLPs, and Pre-LN residual blocks. Maps every tensor dimension cleanly with zero framework magic. |
 | `09-04` | [Training Loops, AdamW & Tiny Language Model](curriculum/09-ai-systems/04-training-loops-adamw-tiny-lm/README.md) | L3 | 90m | ✅ | Assemble the full language-model training loop: log-sum-exp cross-entropy loss, global L2 gradient-norm clipping, linear-warmup cosine learning-rate decay, and decoupled AdamW optimization. Trains a character/BPE next-token model that deterministically lowers perplexity on held-out text. |
-| `09-05` | LLM Inference: KV Cache, Sampling & INT8 Quantization | L4 | 105m | 🗓 | Speed up autoregressive token generation from `O(T^2)` to `O(T)` per decoding step via persistent key/value caches, paired with temperature, top-k, and top-p (nucleus) sampling. Implement symmetric per-channel INT8 weight quantization and verify logit parity against FP64 baselines. |
+| `09-05` | [LLM Inference: KV Cache, Sampling & INT8 Quantization](curriculum/09-ai-systems/05-llm-inference-kv-cache-quantization/README.md) | L4 | 105m | ✅ | Speed up autoregressive token generation from `O(T^2)` to `O(T)` per decoding step via persistent key/value caches, paired with temperature, top-k, and top-p (nucleus) sampling. Implement symmetric per-channel INT8 weight quantization and verify logit parity against FP64 baselines. |
 | `09-06` | [Deterministic Evals, RAG & Sandboxed Tool-Calling Agents](curriculum/09-ai-systems/06-deterministic-evals-rag-agents/README.md) | L3 | 75m | ✅ | Combine BM25 lexical scoring with dense vector similarity (Reciprocal Rank Fusion) for RAG, wrap model execution in strict JSON-schema tool calls, and evaluate retrieval precision/MRR/faithfulness deterministically. Turns fragile prompt tinkering into measurable systems engineering. |
 | `09-07` | [AI Safety: Prompt-Injection Defenses & Sandboxed Tool Permissions](curriculum/09-ai-systems/07-ai-safety-prompt-injection-sandboxing/README.md) | L3 | 75m | ✅ | Track untrusted external data via provenance taint labels across context windows, enforce least-privilege tool-capability manifests, and require human confirmation for high-impact exfiltration or write actions. Protects agents when retrieved web pages or emails hide adversarial instructions. |
 
@@ -378,31 +378,31 @@ Pairing directly with *Attention Is All You Need* (`papers/attention-is-all-you-
 
 ## Module 10 — Compilers, Interpreters & Developer Tooling
 
-**Rust · 5 lessons (1 published, 4 planned) · ~8h00m total**
+**Rust · 5 lessons (5 published, 0 planned) · ~8h00m total**
 
 Every programming tool you rely on daily—compilers, type checkers, formatters, linters, and IDE language servers—rests on one pipeline: turning unstructured source bytes into precise source-mapped trees, validating static invariants across scopes, optimizing control-flow representations, and keeping edits fast incrementally.
 
-Written in Rust with idiomatic enums, arenas, and pattern matching, Lesson `10-01` is published today: you build a span-tracking lexer and recursive-descent/Pratt expression parser producing a clean typed AST with synchronized syntax-error recovery. Four planned lessons follow that same AST through a stack-based bytecode VM with closures, Hindley-Milner type inference, an SSA CFG optimizer, and a JSON-RPC Language Server + Wadler formatter.
+Written in Rust with idiomatic enums, arenas, and pattern matching, Lesson `10-01` builds a span-tracking lexer and recursive-descent/Pratt expression parser producing a clean typed AST with synchronized syntax-error recovery. The remaining four lessons follow that same AST through a stack-based bytecode VM with closures, Hindley-Milner type inference, an SSA CFG optimizer, and a JSON-RPC Language Server + Wadler formatter.
 
 Even if you never ship a general-purpose programming language, these same techniques power SQL parsers, config DSLs, templating engines, schema validators, and static-analysis CI bots.
 
 **You will learn to:**
 
 - Tokenize source text with byte-offset spans, string/number literals, and zero-panic lexical errors, then parse expressions cleanly using Pratt precedence climbing and synchronized statement recovery.
-- Design compact stack-VM instruction encodings with constant pools, jump patching, call frames, and closed-over lexical upvalues (planned).
-- Implement static name resolution, bidirectional type checking, and Hindley-Milner unification with occurs checks and span-accurate error reporting (planned).
-- Lower ASTs into Static Single Assignment (SSA) control-flow graphs with dominator phi nodes and run constant folding, copy propagation, and dead-code elimination (planned).
-- Build a line-width-aware Wadler pretty-printer, AST autofix linter, and incremental stdio JSON-RPC Language Server (LSP) supporting live diagnostics and go-to-definition (planned).
+- Design compact stack-VM instruction encodings with constant pools, jump patching, call frames, and closed-over lexical upvalues.
+- Implement static name resolution, bidirectional type checking, and Hindley-Milner unification with occurs checks and span-accurate error reporting.
+- Lower ASTs into Static Single Assignment (SSA) control-flow graphs with dominator phi nodes and run constant folding, copy propagation, and dead-code elimination.
+- Build a line-width-aware Wadler pretty-printer, AST autofix linter, and incremental stdio JSON-RPC Language Server (LSP) supporting live diagnostics and go-to-definition.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
 | `10-01` | [Lexing, Recursive-Descent Parsing & ASTs](curriculum/10-compilers/01-lexing-pratt-parsing-ast/README.md) | L2 | 75m | ✅ | Implement a byte-span lexer and hybrid recursive-descent/Pratt parser that builds a typed AST supporting unary/binary precedence, calls, blocks, and functions. Recover cleanly after syntax errors so one missing semicolon reports multiple real issues rather than cascading noise. |
-| `10-02` | Bytecode Compiler & Stack-Based Virtual Machine | L3 | 105m | 🗓 | Compile typed ASTs into bytecode chunks with backpatched branch offsets and run them on a stack VM handling recursion, local slots, and captured closure upvalues. Bridges tree walking and register/JIT execution while exposing call-stack diagnostics. |
-| `10-03` | Static Type Checking, Scope Resolution & Type Inference | L3 | 90m | 🗓 | Build a static lexical resolver catching shadowing/capture bugs alongside a Hindley-Milner type inference engine with substitution maps and occurs-check infinite-type rejection. Emits human-readable mismatch spans before a single bytecode executes. |
-| `10-04` | Intermediate Representation (SSA) & Core Optimization Passes | L3 | 105m | 🗓 | Construct basic-block control-flow graphs in Static Single Assignment (SSA) form using dominator frontiers and phi nodes, then execute constant folding, CSE, and dead-code elimination. Proves optimization safety by verifying IR interpreter output before and after every pass. |
-| `10-05` | Developer Tooling: Formatter, Linter & Incremental LSP Server | L4 | 105m | 🗓 | Build an idempotent comment-preserving Wadler formatter, a non-overlapping autofix AST linter, and an incremental JSON-RPC Language Server handling `didChange`, diagnostics, hover, and go-to-definition. Shows how modern developer UX integrates compiler front ends. |
+| `10-02` | [Bytecode Compiler & Stack-Based Virtual Machine](curriculum/10-compilers/02-bytecode-compiler-stack-vm/README.md) | L3 | 105m | ✅ | Compile typed ASTs into bytecode chunks with backpatched branch offsets and run them on a stack VM handling recursion, local slots, and captured closure upvalues. Bridges tree walking and register/JIT execution while exposing call-stack diagnostics. |
+| `10-03` | [Static Type Checking, Scope Resolution & Type Inference](curriculum/10-compilers/03-type-checking-scope-inference/README.md) | L3 | 90m | ✅ | Build a static lexical resolver catching shadowing/capture bugs alongside a Hindley-Milner type inference engine with substitution maps and occurs-check infinite-type rejection. Emits human-readable mismatch spans before a single bytecode executes. |
+| `10-04` | [Intermediate Representation (SSA) & Core Optimization Passes](curriculum/10-compilers/04-ssa-ir-optimization-passes/README.md) | L3 | 105m | ✅ | Construct basic-block control-flow graphs in Static Single Assignment (SSA) form using dominator frontiers and phi nodes, then execute constant folding, CSE, and dead-code elimination. Proves optimization safety by verifying IR interpreter output before and after every pass. |
+| `10-05` | [Developer Tooling: Formatter, Linter & Incremental LSP Server](curriculum/10-compilers/05-formatter-linter-lsp/README.md) | L4 | 105m | ✅ | Build an idempotent comment-preserving Wadler formatter, a non-overlapping autofix AST linter, and an incremental JSON-RPC Language Server handling `didChange`, diagnostics, hover, and go-to-definition. Shows how modern developer UX integrates compiler front ends. |
 
-**You will build:** A span-accurate Rust lexer and Pratt parser today — forming the front end for the planned bytecode VM, type checker, SSA optimizer, and LSP toolchain.
+**You will build:** A complete compiler and developer toolchain in Rust—lexer and Pratt parser, bytecode stack VM, Hindley-Milner type checker, SSA optimizer, Wadler formatter, autofix linter, and JSON-RPC LSP server.
 
 <a id="ch11"></a>
 
@@ -410,31 +410,31 @@ Even if you never ship a general-purpose programming language, these same techni
 
 ## Module 11 — Data Engineering, Columnar Storage & Streaming
 
-**Go · 5 lessons (0 published, 5 planned) · ~8h00m total**
+**Go · 5 lessons (5 published, 0 planned) · ~8h00m total**
 
 OLTP databases answer point lookups quickly ("what is Alice's current balance?"); analytical and streaming architectures answer aggregates and time-ordered transformations across billions of immutable events ("what was 5-minute rolling revenue per region despite late mobile retries?"). Trying to run analytics on row stores or handle out-of-order streams on bare queues collapses under I/O amplification and silent double-counting.
 
-This planned Go track builds the modern data stack cleanly from scratch: a mini-Parquet columnar file format with RLE/dictionary compression and zone-map pruning, a partitioned durable event broker modeled on Apache Kafka with consumer-group rebalancing, a vectorized batch execution engine, an event-time/watermark window processor, and Chandy-Lamport distributed checkpointing paired with ordered Change Data Capture.
+This completely published Go track builds the modern data stack cleanly from scratch: a mini-Parquet columnar file format with RLE/dictionary compression and zone-map pruning, a partitioned durable event broker modeled on Apache Kafka with consumer-group rebalancing, a vectorized batch execution engine, an event-time/watermark window processor, and Chandy-Lamport distributed checkpointing paired with ordered Change Data Capture.
 
 Together, these five units explain the architectural foundations behind Apache Parquet, DuckDB, Kafka, Debezium, and Apache Flink.
 
 **You will learn to:**
 
-- Store data by column rather than row—cutting analytical I/O via projection, RLE/dictionary encoding, null bitmaps, and min/max zone-map row-group skipping (planned).
-- Engineer segmented partitioned commit logs with offset indexes and consumer-group coordination/rebalancing like Apache Kafka (planned).
-- Replace row-at-a-time Volcano virtual calls with CPU-cache-friendly vectorized columnar batches and selection vectors (planned).
-- Process disordered event-time streams accurately using tumbling/sliding/session windows, bounded-out-of-orderness watermarks, and allowed-lateness retractions (planned).
-- Guarantee exactly-once stateful stream processing via Chandy-Lamport checkpoint barriers combined with transactional WAL Change Data Capture (planned).
+- Store data by column rather than row—cutting analytical I/O via projection, RLE/dictionary encoding, null bitmaps, and min/max zone-map row-group skipping.
+- Engineer segmented partitioned commit logs with offset indexes and consumer-group coordination/rebalancing like Apache Kafka.
+- Replace row-at-a-time Volcano virtual calls with CPU-cache-friendly vectorized columnar batches and selection vectors.
+- Process disordered event-time streams accurately using tumbling/sliding/session windows, bounded-out-of-orderness watermarks, and allowed-lateness retractions.
+- Guarantee exactly-once stateful stream processing via Chandy-Lamport checkpoint barriers combined with transactional WAL Change Data Capture.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
-| `11-01` | Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown) | L3 | 90m | 🗓 | Design a row-group columnar binary file format pairing dictionary encoding, run-length compression, and bit-packed null bitmaps with footer min/max statistics. Skips entire unneeded columns and filtered row groups without decompressing cold data. |
-| `11-02` | Partitioned Event Log & Consumer Groups (Mini Kafka) | L3 | 90m | 🗓 | Build a segmented partitioned append-only log broker with sparse offset indexes, consumer-group partition assignment/rebalancing, and committed offset tracking. Illuminates how decoupled log replication sustains high-throughput multi-consumer fan-out. |
-| `11-03` | Stream Processing: Event-Time Windowing & Watermarks | L4 | 105m | 🗓 | Distinguish event time from processing time when handling delayed or reordered telemetry across tumbling, sliding, and session windows. Advance heuristic watermarks and handle late arrivals deterministically without silently corrupting aggregate outputs. |
-| `11-04` | Vectorized Analytical Execution & Columnar Aggregations | L3 | 90m | 🗓 | Eliminate per-tuple virtual dispatch overhead from Lesson `05-05` by processing 1,024-row columnar batches using selection vectors and vectorized hash aggregations. Reveals why DuckDB and ClickHouse saturate memory bandwidth instead of branch predictors. |
-| `11-05` | Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC) | L4 | 105m | 🗓 | Inject Chandy-Lamport barrier markers across partitioned stream operators to snapshot consistent distributed state on local checkpoints without halting ingestion. Pair it with an ordered WAL-tailing CDC emitter matching database commit order. |
+| `11-01` | [Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown)](curriculum/11-data-streaming/01-columnar-file-format-mini-parquet/README.md) | L3 | 90m | ✅ | Design a row-group columnar binary file format pairing dictionary encoding, run-length compression, and bit-packed null bitmaps with footer min/max statistics. Skips entire unneeded columns and filtered row groups without decompressing cold data. |
+| `11-02` | [Partitioned Event Log & Consumer Groups (Mini Kafka)](curriculum/11-data-streaming/02-partitioned-event-log-mini-kafka/README.md) | L3 | 90m | ✅ | Build a segmented partitioned append-only log broker with sparse offset indexes, consumer-group partition assignment/rebalancing, and committed offset tracking. Illuminates how decoupled log replication sustains high-throughput multi-consumer fan-out. |
+| `11-03` | [Stream Processing: Event-Time Windowing & Watermarks](curriculum/11-data-streaming/03-stream-processing-windowing-watermarks/README.md) | L4 | 105m | ✅ | Distinguish event time from processing time when handling delayed or reordered telemetry across tumbling, sliding, and session windows. Advance heuristic watermarks and handle late arrivals deterministically without silently corrupting aggregate outputs. |
+| `11-04` | [Vectorized Analytical Execution & Columnar Aggregations](curriculum/11-data-streaming/04-vectorized-analytical-execution/README.md) | L3 | 90m | ✅ | Eliminate per-tuple virtual dispatch overhead from Lesson `05-05` by processing 1,024-row columnar batches using selection vectors and vectorized hash aggregations. Reveals why DuckDB and ClickHouse saturate memory bandwidth instead of branch predictors. |
+| `11-05` | [Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC)](curriculum/11-data-streaming/05-checkpointing-state-cdc/README.md) | L4 | 105m | ✅ | Inject Chandy-Lamport barrier markers across partitioned stream operators to snapshot consistent distributed state on local checkpoints without halting ingestion. Pair it with an ordered WAL-tailing CDC emitter matching database commit order. |
 
-**You will build:** A planned suite comprising a mini-Parquet writer/reader, a mini-Kafka partitioned log, a vectorized analytics engine, an event-time watermark windower, and a checkpointed CDC stream processor.
+**You will build:** A mini-Parquet writer/reader, a mini-Kafka partitioned log broker, a vectorized batch execution engine, an event-time watermark windower, and a barrier-checkpointed CDC stream processor.
 
 <a id="ch12"></a>
 
@@ -442,31 +442,31 @@ Together, these five units explain the architectural foundations behind Apache P
 
 ## Module 12 — Hardware Sympathy, Lock-Free Concurrency & GPUs
 
-**Rust · 5 lessons (0 published, 5 planned) · ~8h00m total**
+**Rust · 5 lessons (5 published, 0 planned) · ~8h00m total**
 
 When locks contend, cache lines ping-pong between CPU cores, pointer-heavy structs thrash prefetcher streams, and GPU kernels stall waiting on global HBM bandwidth rather than ALU FLOPs. High-throughput low-latency engineering requires writing software whose memory layout and synchronization model cooperate with real silicon.
 
-This planned Rust module dives directly into hardware sympathy: false-sharing benchmarks and cache-line-padded SPSC ring buffers, zero-copy `mmap`/vectored buffer parsers, Struct-of-Arrays (SoA) data-oriented transformations paired with SIMD reductions, a GPU roofline and tiled-matmul simulator distinguishing memory-bound vs. compute-bound regimes, and a full lock-free Vyukov MPMC queue built on explicit `Acquire`/`Release`/`Relaxed` memory orderings.
+This completely published Rust module dives directly into hardware sympathy: false-sharing benchmarks and cache-line-padded SPSC ring buffers, zero-copy `mmap`/vectored buffer parsers, Struct-of-Arrays (SoA) data-oriented transformations paired with SIMD reductions, a GPU roofline and tiled-matmul simulator distinguishing memory-bound vs. compute-bound regimes, and a full lock-free Vyukov MPMC queue built on explicit `Acquire`/`Release`/`Relaxed` memory orderings.
 
 Pairing naturally with Module 03's systems units and Module 09's Transformer math, this track teaches you how to squeeze maximum throughput out of CPUs and accelerators without sacrificing memory safety.
 
 **You will learn to:**
 
-- Measure cache-line ping-ponging under contention and eliminate false sharing in lock-free Single-Producer Single-Consumer ring buffers (planned).
-- Parse multi-gigabyte logs with zero user-space copies using `mmap`-style abstractions, vectored I/O, and lifetime-checked streaming slices (planned).
-- Restructure Array-of-Structs (AoS) layouts into cache-line and SIMD-friendly Struct-of-Arrays (SoA) kernels for filtering and dot products (planned).
-- Model GPU SIMT warps, bank conflicts, shared-memory tiling, and arithmetic intensity via the Roofline model to break memory-bandwidth bottlenecks (planned).
-- Reason formally about happens-before semantics (`Relaxed`/`Acquire`/`Release`/`SeqCst`) to build an ABA-free Vyukov bounded lock-free MPMC queue (planned).
+- Measure cache-line ping-ponging under contention and eliminate false sharing in lock-free Single-Producer Single-Consumer ring buffers.
+- Parse multi-gigabyte logs with zero user-space copies using `mmap`-style abstractions, vectored I/O, and lifetime-checked streaming slices.
+- Restructure Array-of-Structs (AoS) layouts into cache-line and SIMD-friendly Struct-of-Arrays (SoA) kernels for filtering and dot products.
+- Model GPU SIMT warps, bank conflicts, shared-memory tiling, and arithmetic intensity via the Roofline model to break memory-bandwidth bottlenecks.
+- Reason formally about happens-before semantics (`Relaxed`/`Acquire`/`Release`/`SeqCst`) to build an ABA-free Vyukov bounded lock-free MPMC queue.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
-| `12-01` | Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks | L3 | 90m | 🗓 | Implement a lock-free SPSC ring buffer using atomic head/tail indices with `Acquire`/`Release` ordering and explicit 64-byte cache-line padding. Benchmark unpadded vs. padded contention directly to observe MESI cache-coherency traffic firsthand. |
-| `12-02` | Zero-Copy I/O, `mmap` & Streaming Binary Parsers | L3 | 90m | 🗓 | Eliminate extra kernel-to-user buffer allocations via memory-mapped and vectored I/O abstractions combined with lifetime-borrowed Rust parsers. Handles fragmented boundary records across scattered buffer segments cleanly. |
-| `12-03` | GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels | L4 | 105m | 🗓 | Model warp execution, SIMT branch divergence, shared-memory tiling, and Roofline operational intensity (FLOPs/byte) across matrix workloads. Build an analytical kernel simulator alongside a tiled matmul demonstrating why kernel fusion transforms Transformer speed. |
-| `12-04` | Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization | L3 | 90m | 🗓 | Refactor pointer-chasing Array-of-Structs collections into contiguous Struct-of-Arrays columns that saturate vector registers and hardware prefetchers. Implement aligned auto-vectorizable and portable SIMD reduction trees for scan/filter kernels. |
-| `12-05` | Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues | L4 | 105m | 🗓 | Master weak hardware memory models (`Relaxed` vs. `Acquire`/`Release` vs. `SeqCst`) and build a bounded Vyukov MPMC queue with per-slot sequence counters. Prevents ABA corruption and lost wakeups under extreme multi-core contention. |
+| `12-01` | [Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks](curriculum/12-hardware-gpu/01-lockfree-spsc-false-sharing/README.md) | L3 | 90m | ✅ | Implement a lock-free SPSC ring buffer using atomic head/tail indices with `Acquire`/`Release` ordering and explicit 64-byte cache-line padding. Benchmark unpadded vs. padded contention directly to observe MESI cache-coherency traffic firsthand. |
+| `12-02` | [Zero-Copy I/O, `mmap` & Streaming Binary Parsers](curriculum/12-hardware-gpu/02-zero-copy-io-mmap-parsers/README.md) | L3 | 90m | ✅ | Eliminate extra kernel-to-user buffer allocations via memory-mapped and vectored I/O abstractions combined with lifetime-borrowed Rust parsers. Handles fragmented boundary records across scattered buffer segments cleanly. |
+| `12-03` | [GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels](curriculum/12-hardware-gpu/03-gpu-architecture-roofline-model/README.md) | L4 | 105m | ✅ | Model warp execution, SIMT branch divergence, shared-memory tiling, and Roofline operational intensity (FLOPs/byte) across matrix workloads. Build an analytical kernel simulator alongside a tiled matmul demonstrating why kernel fusion transforms Transformer speed. |
+| `12-04` | [Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization](curriculum/12-hardware-gpu/04-data-oriented-design-simd/README.md) | L3 | 90m | ✅ | Refactor pointer-chasing Array-of-Structs collections into contiguous Struct-of-Arrays columns that saturate vector registers and hardware prefetchers. Implement aligned auto-vectorizable and portable SIMD reduction trees for scan/filter kernels. |
+| `12-05` | [Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues](curriculum/12-hardware-gpu/05-memory-ordering-lockfree-mpmc/README.md) | L4 | 105m | ✅ | Master weak hardware memory models (`Relaxed` vs. `Acquire`/`Release` vs. `SeqCst`) and build a bounded Vyukov MPMC queue with per-slot sequence counters. Prevents ABA corruption and lost wakeups under extreme multi-core contention. |
 
-**You will build:** Planned Rust implementations of lock-free SPSC/MPMC queues, zero-copy streaming parsers, SoA SIMD kernels, and a Roofline GPU kernel simulator.
+**You will build:** Cache-padded SPSC and Vyukov MPMC lock-free queues, zero-allocation streaming slice parsers, SoA/SIMD kernels, and a GPU warp/Roofline simulator with tiled matmul.
 
 <a id="ch13"></a>
 
@@ -538,11 +538,11 @@ Together, these tools sharpen your intuition across capacity planning (`00-05`),
 
 ## Module 15 — Browser Internals, Reactive UI & Local-First CRDTs
 
-**Python · 5 lessons (4 published, 1 planned) · ~6h45m total**
+**Python · 5 lessons (5 published, 0 planned) · ~6h45m total**
 
 Interactive applications face two deceptively deep consistency challenges: keeping a local user interface synchronized with derived state at 60 FPS without redundant layout work or intermediate "glitches," and merging offline edits made concurrently by multiple users without a locking central server.
 
-This chapter builds both sides of modern client architecture from scratch in pure Python. You implement state-based Conflict-Free Replicated Data Types (G-Counter, PN-Counter, LWW-Element-Set, OR-Set) obeying join-semilattice algebraic laws; build a topological Signal/Computed/Effect reactive graph like SolidJS/Signals; implement HTML/CSS tokenizing, DOM trees, and right-to-left selector specificity matching; and execute a CSS box-model layout engine, dirty-subtree invalidation, and `16.6ms` frame-budget profiler. A planned L4 capstone (`15-05`) adds RGA sequence CRDTs and offline mutation-queue synchronization.
+This chapter builds both sides of modern client architecture from scratch in pure Python. You implement state-based Conflict-Free Replicated Data Types (G-Counter, PN-Counter, LWW-Element-Set, OR-Set) obeying join-semilattice algebraic laws; build a topological Signal/Computed/Effect reactive graph like SolidJS/Signals; implement HTML/CSS tokenizing, DOM trees, and right-to-left selector specificity matching; and execute a CSS box-model layout engine, dirty-subtree invalidation, and `16.6ms` frame-budget profiler. An L4 capstone (`15-05`) adds RGA sequence CRDTs and offline mutation-queue synchronization.
 
 Understanding these engines turns React/Solid reactivity, browser devtools performance profiles, and Google-Docs-style collaboration from black boxes into concrete graph and lattice algorithms.
 
@@ -552,7 +552,7 @@ Understanding these engines turns React/Solid reactivity, browser devtools perfo
 - Build a glitch-free fine-grained reactive signal graph using automatic dependency tracking, write batching, and topological diamond-graph scheduling.
 - Parse HTML/CSS streams from scratch, resolve cascading rule specificity right-to-left, and compute nested CSS block/flex-style layout geometry and z-ordered paint display lists.
 - Track dirty layout subtrees and measure layout/paint/script timing against a strict `16.6ms` (60 FPS) frame budget.
-- Eliminate collaborative cursor interleaving with Replicated Growable Array (RGA) sequence CRDTs and causal offline sync queues (planned).
+- Eliminate collaborative cursor interleaving with Replicated Growable Array (RGA) sequence CRDTs and causal offline sync queues.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
@@ -560,7 +560,7 @@ Understanding these engines turns React/Solid reactivity, browser devtools perfo
 | `15-02` | [Fine-Grained Reactive Graph (Signals & Dependency Tracking)](curriculum/15-frontend-crdts/02-fine-grained-reactive-graph/README.md) | L2 | 75m | ✅ | Construct a reactive `Signal` / `Computed` / `Effect` runtime with dynamic read tracking, cycle detection, transaction batching, and topological push-pull propagation. Eliminates diamond-dependency glitches and stale effect subscriptions. |
 | `15-03` | [Browser Rendering Pipeline: Layout, Paint & Frame-Budget Profiling](curriculum/15-frontend-crdts/03-browser-rendering-pipeline/README.md) | L2 | 75m | ✅ | Implement CSS box-model layout calculation (`margin`/`border`/`padding`/`content`), dirty-subtree layout caching, z-indexed paint display lists, and frame-time profiling against `16.6ms` budgets. Makes layout thrashing and compositing bottlenecks directly measurable. |
 | `15-04` | [HTML/CSS Parser, DOM Tree & Selector Matching Engine](curriculum/15-frontend-crdts/04-html-css-dom-selector-engine/README.md) | L2 | 75m | ✅ | Build a tolerant HTML tokenizer/DOM builder alongside a CSS stylesheet parser and right-to-left combinator selector matcher (`descendant`, `child`, specificity tuples, and cascade order). Reveals how browsers resolve styling rules across large DOM trees. |
-| `15-05` | Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA) | L4 | 105m | 🗓 | Build a Replicated Growable Array (RGA) collaborative text CRDT paired with an offline mutation queue, Lamport-clock causal sync, optimistic rollback-free reconciliation, and safe tombstone compaction. Solves collaborative editing under prolonged offline disconnects. |
+| `15-05` | [Local-First Sync Engine: Offline Mutation Queue, Causal Sync & Sequence CRDTs (RGA)](curriculum/15-frontend-crdts/05-local-first-sync-sequence-crdt/README.md) | L4 | 105m | ✅ | Build a Replicated Growable Array (RGA) collaborative text CRDT paired with an offline mutation queue, Lamport-clock causal sync, optimistic rollback-free reconciliation, and safe tombstone compaction. Solves collaborative editing under prolonged offline disconnects. |
 
 **You will build:** Convergent state-based CRDTs, a glitch-free reactive signal runtime, a CSS/DOM selector matcher, and a browser layout/paint pipeline with frame profiling.
 
@@ -570,17 +570,17 @@ Understanding these engines turns React/Solid reactivity, browser devtools perfo
 
 ## Module 16 — Large-Scale System Design, APIs & Capstones
 
-**Go · 5 lessons (4 published, 1 planned) · ~9h30m total**
+**Go · 5 lessons (5 published, 0 planned) · ~9h30m total**
 
 Small isolated labs teach individual mechanisms; capstones test whether you can hold an entire multi-layer architecture in your head while every failure mode strikes at once. In real distributed platforms, consistency depends on WAL durability, Raft replication, consistent hashing, and client idempotency all interacting under failover—and an API gateway fails if hot config reloads race with in-flight rate limiters and circuit breakers.
 
-This module is the staff-level integration summit of the curriculum in Go. Three L4 capstones (`16-02` Distributed KV Store, `16-03` Mini Distributed Search Engine, `16-05` Multi-Tenant Rate-Limited API Gateway & Edge Control Plane) plus L3 `16-04` (Distributed Job Scheduler & DAG Workflow Orchestrator with leases and fencing tokens) are published, hardened, and tested with `-race` and benchmarks. Planned L3 unit `16-01` will round out the track with Protobuf-style TLV wire-protocol encoding and automated backward/forward schema-compatibility linting.
+This module is the staff-level integration summit of the curriculum in Go. Three L4 capstones (`16-02` Distributed KV Store, `16-03` Mini Distributed Search Engine, `16-05` Multi-Tenant Rate-Limited API Gateway & Edge Control Plane) plus L3 `16-04` (Distributed Job Scheduler & DAG Workflow Orchestrator with leases and fencing tokens) are published, hardened, and tested with `-race` and benchmarks. Unit `16-01` completes the track with Protobuf-style TLV wire-protocol encoding and automated backward/forward schema-compatibility linting.
 
 Every published unit here synthesizes earlier chapters (`04-*`, `05-*`, `06-*`, `13-*`) into cohesive, multi-component systems ready for production scrutiny or architecture interviews.
 
 **You will learn to:**
 
-- Evolve binary wire formats across rolling fleet upgrades using TLV field tags, unknown-field preservation, and automated compatibility checking (planned).
+- Evolve binary wire formats across rolling fleet upgrades using TLV field tags, unknown-field preservation, and automated compatibility checking.
 - Integrate consistent-hash sharding, Raft quorum replication, snapshotting, WAL crash replay, and bounded client-session deduplication inside a linearizable Distributed KV Store.
 - Coordinate scatter-gather full-text queries across sharded inverted indexes using two-phase global IDF statistics, `p95` hedged fan-out, and deterministic top-k score merging.
 - Orchestrate DAG workflows with priority queues, worker leases guarded by monotonically increasing fencing tokens, exponential retries, and dead-letter queues.
@@ -588,13 +588,13 @@ Every published unit here synthesizes earlier chapters (`04-*`, `05-*`, `06-*`, 
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
-| `16-01` | Wire-Protocol & Schema Evolution (Backward/Forward Compatibility) | L3 | 75m | 🗓 | Implement a Protobuf-style Type-Length-Value (TLV) binary encoder/decoder preserving unknown fields during rolling upgrades alongside a static schema compatibility linter. Enforces forward/backward schema invariants before breaking RPC changes reach production. |
+| `16-01` | [Wire-Protocol & Schema Evolution (Backward/Forward Compatibility)](curriculum/16-system-design-capstones/01-wire-protocol-schema-evolution/README.md) | L3 | 75m | ✅ | Implement a Protobuf-style Type-Length-Value (TLV) binary encoder/decoder preserving unknown fields during rolling upgrades alongside a static schema compatibility linter. Enforces forward/backward schema invariants before breaking RPC changes reach production. |
 | `16-02` | [Capstone: Distributed Key-Value Store (WAL + LSM + Consistent Hashing + Raft)](curriculum/16-system-design-capstones/02-capstone-distributed-kv-store/README.md) | L4 | 150m | ✅ | Assemble consistent-hash shard routing, Raft leader replication, atomic snapshot compaction, crash-safe WAL tail replay, and bounded client-session idempotency (`seq=0` & out-of-order history) into one fault-tolerant KV cluster. Verified under node crashes, network partitions, and cluster restarts. |
 | `16-03` | [Capstone: Mini Distributed Search Engine (Inverted Index + TF-IDF + Sharding)](curriculum/16-system-design-capstones/03-capstone-distributed-search-engine/README.md) | L4 | 120m | ✅ | Build a coordinator + sharded inverted-index search cluster supporting document upserts, tombstone compaction, two-phase global IDF aggregation, deadline-bounded hedged shard RPCs, and partial-result degradation when slow shards timeout. Merges global BM25/TF-IDF top-k rankings deterministically. |
 | `16-04` | [Distributed Job Scheduler & Workflow Orchestrator (Leases, DAGs & Dead-Letter Queues)](curriculum/16-system-design-capstones/04-distributed-job-scheduler-dag/README.md) | L3 | 105m | ✅ | Engineer a workflow orchestrator supporting acyclic task DAG scheduling, atomic worker leases paired with monotonic fencing tokens to reject zombie workers, configurable exponential backoff retries, and dead-letter escalation. Protects state machines against duplicate concurrent execution. |
 | `16-05` | [Capstone: Multi-Tenant Rate-Limited API Gateway & Edge Control Plane](curriculum/16-system-design-capstones/05-capstone-api-gateway-control-plane/README.md) | L4 | 120m | ✅ | Combine an atomic hot-reloading control plane (`ConfigLease` pinning in-flight handlers to immutable snapshots), HMAC JWT/API-key auth with admin redaction, per-tenant token buckets, bulkhead/priority shedding, and circuit breakers. Instrumented end to end with trace IDs and latency histogram buckets. |
 
-**You will build:** Four production-shaped Go systems—a multi-shard linearizable KV store, a hedged distributed search engine, a lease-fenced DAG orchestrator, and a multi-tenant API gateway—representing the technical centerpiece of the curriculum.
+**You will build:** Five production-shaped Go systems—a TLV schema-evolution codec/linter, a multi-shard linearizable KV store, a hedged distributed search engine, a lease-fenced DAG orchestrator, and a multi-tenant API gateway.
 
 <a id="ch17"></a>
 
@@ -634,33 +634,33 @@ These algorithms directly explain why columnar analytics (`11-01`), Git packfile
 
 ## Module 18 — Production Observability, APM & Ops Tooling
 
-**Python · 7 lessons (1 published, 6 planned) · ~7h45m total**
+**Python · 7 lessons (7 published, 0 planned) · ~7h45m total**
 
 Operating distributed systems blindly by tailing plain `print()` output collapses the first time a regression slows down 1% of tenants or silently leaks memory over six hours. Real production observability treats telemetry as structured engineering systems built around four complementary signals—metrics, traces, logs, and continuous profiles—connected by shared context IDs and bounded by strict cardinality budgets.
 
-In this module, Lesson `18-06` (Continuous Profiling & Differential Flamegraphs, modeled on Pyroscope and Parca) is published and verified: you parse folded stack samples into merged flamegraph prefix trees, compute release-over-release CPU/allocation regression diffs, and isolate exact regressed call paths. Six planned lessons round out the full APM/ops platform: a Prometheus/PromQL metrics & cardinality guard (`18-01`), RED/USE dashboards & multi-window SLO burn-rate alerting (`18-02`), OpenTelemetry W3C tracing & tail sampling (`18-03`), Loki-style PII-redacted structured logs (`18-04`), Sentry-style stack fingerprinting & release health (`18-05`), and LaunchDarkly-style feature flags & kill switches (`18-07`).
+Every core APM signal and ops primitive is implemented in this module: a Prometheus/PromQL metrics registry & cardinality guard (`18-01`), RED/USE dashboards & multi-window SLO burn-rate alerting (`18-02`), OpenTelemetry W3C tracing & tail sampling (`18-03`), Loki-style PII-redacted structured logs (`18-04`), Sentry-style stack fingerprinting & release health (`18-05`), continuous profiling & differential flamegraphs (`18-06`), and LaunchDarkly-style feature flags & kill switches (`18-07`).
 
 Together with `guides/observability-stack.md` and Track `07`, these units translate day-two production operations into clean, testable code.
 
 **You will learn to:**
 
-- Implement time-series metric registries (Counter, Gauge, cumulative Histogram) with PromQL-style rate/quantile evaluation and cardinality guards that stop high-cardinality labels from OOMing TSDBs (planned).
-- Encode RED (Rate, Errors, Duration) and USE (Utilization, Saturation, Errors) telemetry into multi-window Google SRE SLO error-budget burn-rate alerts with grouping and anti-flapping hysteresis (planned).
-- Propagate W3C `traceparent` headers across services, reconstruct span DAG critical paths, and retain 100% of slow/error traces via tail sampling (planned).
-- Ingest PII-redacted structured JSON logs correlated by `trace_id`, index stream labels separately from compressed log chunks, and fingerprint normalized stack traces to track crash-free release health (planned).
+- Implement time-series metric registries (Counter, Gauge, cumulative Histogram) with PromQL-style rate/quantile evaluation and cardinality guards that stop high-cardinality labels from OOMing TSDBs.
+- Encode RED (Rate, Errors, Duration) and USE (Utilization, Saturation, Errors) telemetry into multi-window Google SRE SLO error-budget burn-rate alerts with grouping and anti-flapping hysteresis.
+- Propagate W3C `traceparent` headers across services, reconstruct span DAG critical paths, and retain 100% of slow/error traces via tail sampling.
+- Ingest PII-redacted structured JSON logs correlated by `trace_id`, index stream labels separately from compressed log chunks, and fingerprint normalized stack traces to track crash-free release health.
 - Build differential flamegraph prefix trees from continuous CPU/heap stack samples to pinpoint regressed call paths cleanly across deployments, paired with hashed percentage feature flags and kill switches.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
-| `18-01` | Metrics, Histograms & PromQL / NRQL Queries (Prometheus & New Relic) | L1 | 60m | 🗓 | Build a Counter, Gauge, and cumulative Bucket Histogram registry emitting Prometheus exposition data alongside a rate-reset-aware query engine and `histogram_quantile` interpolator. Enforce high-cardinality label guards before unbounded IDs exhaust memory. |
-| `18-02` | Grafana Dashboards (RED/USE) & Multi-Window SLO Burn-Rate Alerting | L2 | 75m | 🗓 | Model RED and USE dashboard contracts and evaluate multi-window SLO burn-rate rules distinguishing urgent fast-burn pages from slow-burn tickets. Add alert grouping, inhibition, and flapping suppression so on-call engineers keep signal high. |
-| `18-03` | Distributed Tracing & APM (OpenTelemetry, Jaeger, Tempo & New Relic) | L2 | 75m | 🗓 | Propagate W3C `traceparent` headers across concurrent RPC hops, reconstruct parent-child span DAGs to attribute critical-path self-time, and implement tail-based samplers retaining every slow `p99` and error trace. Pinpoints hidden serialization delays across service meshes. |
-| `18-04` | Structured Logging & Log Pipelines (Grafana Loki, ELK & New Relic Logs) | L2 | 60m | 🗓 | Build a Loki-style pipeline indexing low-cardinality stream labels separately from compressed chunks while scanning and masking secrets, tokens, and PII deterministically prior to storage. Supports `trace_id`-correlated stream filtering and log-to-metric aggregations. |
-| `18-05` | Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog) | L2 | 60m | 🗓 | Normalize memory addresses, line offsets, and ephemeral IDs in raw tracebacks so duplicate errors group reliably into stable issue fingerprints. Detect regressions across release SHAs and compute crash-free session rates for automated deploy gates. |
+| `18-01` | [Metrics, Histograms & PromQL / NRQL Queries (Prometheus & New Relic)](curriculum/18-production-observability/01-metrics-promql-nrql/README.md) | L1 | 60m | ✅ | Build a Counter, Gauge, and cumulative Bucket Histogram registry emitting Prometheus exposition data alongside a rate-reset-aware query engine and `histogram_quantile` interpolator. Enforce high-cardinality label guards before unbounded IDs exhaust memory. |
+| `18-02` | [Grafana Dashboards (RED/USE) & Multi-Window SLO Burn-Rate Alerting](curriculum/18-production-observability/02-dashboards-slo-burn-rate-alerting/README.md) | L2 | 75m | ✅ | Model RED and USE dashboard contracts and evaluate multi-window SLO burn-rate rules distinguishing urgent fast-burn pages from slow-burn tickets. Add alert grouping, inhibition, and flapping suppression so on-call engineers keep signal high. |
+| `18-03` | [Distributed Tracing & APM (OpenTelemetry, Jaeger, Tempo & New Relic)](curriculum/18-production-observability/03-distributed-tracing-opentelemetry-apm/README.md) | L2 | 75m | ✅ | Propagate W3C `traceparent` headers across concurrent RPC hops, reconstruct parent-child span DAGs to attribute critical-path self-time, and implement tail-based samplers retaining every slow `p99` and error trace. Pinpoints hidden serialization delays across service meshes. |
+| `18-04` | [Structured Logging & Log Pipelines (Grafana Loki, ELK & New Relic Logs)](curriculum/18-production-observability/04-structured-logging-loki-pipelines/README.md) | L2 | 60m | ✅ | Build a Loki-style pipeline indexing low-cardinality stream labels separately from compressed chunks while scanning and masking secrets, tokens, and PII deterministically prior to storage. Supports `trace_id`-correlated stream filtering and log-to-metric aggregations. |
+| `18-05` | [Error Tracking, Stack Fingerprinting & Release Health (Sentry & Datadog)](curriculum/18-production-observability/05-error-tracking-fingerprinting-releases/README.md) | L2 | 60m | ✅ | Normalize memory addresses, line offsets, and ephemeral IDs in raw tracebacks so duplicate errors group reliably into stable issue fingerprints. Detect regressions across release SHAs and compute crash-free session rates for automated deploy gates. |
 | `18-06` | [Continuous Profiling & Differential Flamegraphs (Pyroscope & Parca)](curriculum/18-production-observability/06-continuous-profiling-flamegraph-diffs/README.md) | L3 | 75m | ✅ | Parse folded pprof/perf stack samples into prefix trees, fold recursive/noisy frames, compute total vs. self-time attribution, and build release-over-release differential flamegraphs. Exposes exact regressed functions even when total CPU shifts subtly across deep call stacks. |
-| `18-07` | Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig) | L2 | 60m | 🗓 | Implement a deterministic evaluation engine using salted consistent hashing over `(flag_key, user_id)` so rollouts stay sticky without cross-flag correlation. Evaluate targeting rules with safe corrupt-config fallbacks and instant operational kill switches. |
+| `18-07` | [Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig)](curriculum/18-production-observability/07-feature-flags-dynamic-config-rollouts/README.md) | L2 | 60m | ✅ | Implement a deterministic evaluation engine using salted consistent hashing over `(flag_key, user_id)` so rollouts stay sticky without cross-flag correlation. Evaluate targeting rules with safe corrupt-config fallbacks and instant operational kill switches. |
 
-**You will build:** A continuous flamegraph differential profiler today, laying the analytical foundation for the planned Prometheus query evaluator, burn-rate alerter, OpenTelemetry tracer, Loki log pipeline, Sentry stack fingerprinter, and feature-flag rollout engine.
+**You will build:** A complete APM/observability toolkit—Prometheus query evaluator, burn-rate alerter, OpenTelemetry tracer, Loki log pipeline, Sentry stack fingerprinter, continuous flamegraph profiler, and feature-flag rollout engine.
 
 <a id="ch19"></a>
 
@@ -668,32 +668,32 @@ Together with `guides/observability-stack.md` and Track `07`, these units transl
 
 ## Module 19 — User Experience, HCI & Developer Experience
 
-**Python · 6 lessons (0 published, 6 planned) · ~6h45m total**
+**Python · 6 lessons (6 published, 0 planned) · ~6h45m total**
 
 Fast backends and rock-solid distributed consensus still fail users when the interface forces manual recall, hides loading state until double-submits corrupt records, drops keyboard navigation, or surfaces cryptic error codes like `E_UNKNOWN_42`. Great human-computer interaction and developer experience aren't subjective taste—they rest on measurable cognitive thresholds, deterministic state coverage, geometric target costs, and concrete diagnostic contracts.
 
-This planned Python module pairs quantitative HCI models directly with earlier curriculum foundations (`15-02` reactive graphs, `15-03` frame-budget profilers, `15-04` DOM/CSS engines, and `14-03` A/B power analysis). You evaluate interfaces against Nielsen's `100ms`/`1s`/`10s` perceived-performance response bands, model movement and decision latency using Fitts's and Hick's laws, enforce exhaustive empty/loading/partial/error state machines, audit WCAG contrast and ARIA semantics over DOM trees, lint API/CLI error catalogs for actionable what/why/how-to-fix clarity, and extract funnel conversion and rage-click struggle signals from interaction logs.
+This completely published Python module pairs quantitative HCI models directly with earlier curriculum foundations (`15-02` reactive graphs, `15-03` frame-budget profilers, `15-04` DOM/CSS engines, and `14-03` A/B power analysis). You evaluate interfaces against Nielsen's `100ms`/`1s`/`10s` perceived-performance response bands, model movement and decision latency using Fitts's and Hick's laws, enforce exhaustive empty/loading/partial/error state machines, audit WCAG contrast and ARIA semantics over DOM trees, lint API/CLI error catalogs for actionable what/why/how-to-fix clarity, and extract funnel conversion and rage-click struggle signals from interaction logs.
 
 Together, these units turn "good UX/DX" from vague design critiques into repeatable engineering checks that run in CI alongside unit tests.
 
 **You will learn to:**
 
-- Classify user interactions into `100ms` (instant), `1s` (flow), and `10s` (progress) perceived-latency bands and choose optimistic updates, skeletons, or prefetch budgets accordingly (planned).
-- Apply Fitts's Law target geometry, Hick's Law choice complexity, and working-memory chunking limits (`7±2`) systematically to layout trees (planned).
-- Guarantee every UI screen explicitly models empty, loading, partial, error, and double-submit-safe in-flight states using reversible undo over modal confirmations (planned).
-- Audit HTML/CSS DOM trees automatically for WCAG AA color contrast, focus visibility, keyboard tab/Escape navigation, and valid ARIA semantics (planned).
-- Score CLI and API diagnostics for actionable specificity alongside usability telemetry pipelines detecting rage clicks, backtracking funnels, and A/B-verified latency improvements (planned).
+- Classify user interactions into `100ms` (instant), `1s` (flow), and `10s` (progress) perceived-latency bands and choose optimistic updates, skeletons, or prefetch budgets accordingly.
+- Apply Fitts's Law target geometry, Hick's Law choice complexity, and working-memory chunking limits (`7±2`) systematically to layout trees.
+- Guarantee every UI screen explicitly models empty, loading, partial, error, and double-submit-safe in-flight states using reversible undo over modal confirmations.
+- Audit HTML/CSS DOM trees automatically for WCAG AA color contrast, focus visibility, keyboard tab/Escape navigation, and valid ARIA semantics.
+- Score CLI and API diagnostics for actionable specificity alongside usability telemetry pipelines detecting rage clicks, backtracking funnels, and A/B-verified latency improvements.
 
 | ID | Lesson | Level | Time | Status | What it covers |
 |---|---|---|---|---|---|
-| `19-01` | Latency Thresholds & Perceived Performance (100ms / 1s / 10s) | L2 | 75m | 🗓 | Score rendered UI critical paths against human response-time bands (`0.1s` instant, `1.0s` continuous flow, `10s` attention limit) and extend Track 15's frame profiler. Automatically recommends the lightest technique—optimistic updates, skeleton placeholders, or prefetching—to stay within budget. |
-| `19-02` | Interaction Laws: Fitts's Law, Hick's Law & Working Memory | L2 | 60m | 🗓 | Analyze Track 15's computed box geometry with Fitts's index-of-difficulty formula and measure choice overload via Hick's logarithmic decision model. Flags recall-heavy unlabelled controls and oversized flat menus exceeding human working-memory bounds. |
-| `19-03` | Complete UI State Coverage: Empty, Loading, Partial & Error States | L2 | 60m | 🗓 | Model all five mandatory screen lifecycle states over a reactive state machine enforcing deterministic progress visibility, disabled duplicate submissions, and preserved form input on failure. Verifies optimistic undo behavior instead of fatiguing modal dialogs. |
-| `19-04` | Accessibility Audit: Contrast, Keyboard Navigation & ARIA | L3 | 75m | 🗓 | Traverse Track 15 HTML/CSS DOM trees to compute WCAG luminance contrast ratios, verify tab order and visible focus indicators, and validate Escape-key overlay dismissal. Flags redundant ARIA roles, missing live regions, and color-only status encoding with concrete remediation advice. |
-| `19-05` | Developer Experience: Actionable Errors, CLI & API Diagnostics | L2 | 60m | 🗓 | Build a DX linter auditing CLI flags, exit codes, and HTTP API errors against consistent naming, least-astonishment defaults, and structured *what / why / how-to-fix* diagnostic templates. Automatically suggests concrete rewrites for opaque error codes and raw traceback dumps. |
-| `19-06` | Usability Instrumentation: Funnels, Rage Clicks & Task Analytics | L3 | 75m | 🗓 | Process client interaction event streams into conversion funnels and completion-time distributions while accurately flagging rage clicks, dead-element clicks, and navigation backtracking. Pairs struggle metrics with `14-03` statistical power checks to validate UX changes quantitatively. |
+| `19-01` | [Latency Thresholds & Perceived Performance (100ms / 1s / 10s)](curriculum/19-ux-hci/01-latency-thresholds-perceived-performance/README.md) | L2 | 75m | ✅ | Score rendered UI critical paths against human response-time bands (`0.1s` instant, `1.0s` continuous flow, `10s` attention limit) and extend Track 15's frame profiler. Automatically recommends the lightest technique—optimistic updates, skeleton placeholders, or prefetching—to stay within budget. |
+| `19-02` | [Interaction Laws: Fitts's Law, Hick's Law & Working Memory](curriculum/19-ux-hci/02-fitts-hick-interaction-laws/README.md) | L2 | 60m | ✅ | Analyze Track 15's computed box geometry with Fitts's index-of-difficulty formula and measure choice overload via Hick's logarithmic decision model. Flags recall-heavy unlabelled controls and oversized flat menus exceeding human working-memory bounds. |
+| `19-03` | [Complete UI State Coverage: Empty, Loading, Partial & Error States](curriculum/19-ux-hci/03-ui-state-completeness/README.md) | L2 | 60m | ✅ | Model all five mandatory screen lifecycle states over a reactive state machine enforcing deterministic progress visibility, disabled duplicate submissions, and preserved form input on failure. Verifies optimistic undo behavior instead of fatiguing modal dialogs. |
+| `19-04` | [Accessibility Audit: Contrast, Keyboard Navigation & ARIA](curriculum/19-ux-hci/04-accessibility-audit/README.md) | L3 | 75m | ✅ | Traverse Track 15 HTML/CSS DOM trees to compute WCAG luminance contrast ratios, verify tab order and visible focus indicators, and validate Escape-key overlay dismissal. Flags redundant ARIA roles, missing live regions, and color-only status encoding with concrete remediation advice. |
+| `19-05` | [Developer Experience: Actionable Errors, CLI & API Diagnostics](curriculum/19-ux-hci/05-dx-error-message-linter/README.md) | L2 | 60m | ✅ | Build a DX linter auditing CLI flags, exit codes, and HTTP API errors against consistent naming, least-astonishment defaults, and structured *what / why / how-to-fix* diagnostic templates. Automatically suggests concrete rewrites for opaque error codes and raw traceback dumps. |
+| `19-06` | [Usability Instrumentation: Funnels, Rage Clicks & Task Analytics](curriculum/19-ux-hci/06-usability-instrumentation/README.md) | L3 | 75m | ✅ | Process client interaction event streams into conversion funnels and completion-time distributions while accurately flagging rage clicks, dead-element clicks, and navigation backtracking. Pairs struggle metrics with `14-03` statistical power checks to validate UX changes quantitatively. |
 
-**You will build:** Planned analyzers and auditors for perceived-performance budgets, Fitts/Hick layout scoring, exhaustive UI state machines, WCAG/ARIA accessibility, actionable DX diagnostics, and usability-funnel analytics.
+**You will build:** Analyzers and auditors for perceived-performance budgets, Fitts/Hick layout scoring, exhaustive UI state machines, WCAG/ARIA accessibility, actionable DX diagnostics, and usability-funnel analytics.
 
 ---
 

@@ -1,0 +1,11 @@
+id: 19-06
+slug: usability-instrumentation
+title: "Usability Instrumentation: Funnels, Rage Clicks & Task Analytics"
+track: 19-ux-hci
+level: L3
+order: 185
+language: python
+estimated_minutes: 75
+prerequisites: [14-03]
+tags: [ux, hci, analytics, funnels, rage-clicks, ab-testing, statistics]
+summary: "Instrument real usage quantitatively — funnel drop-off, rage clicks, and task-completion time — with the statistical rigor of Track 14 experimentation to validate UX changes."

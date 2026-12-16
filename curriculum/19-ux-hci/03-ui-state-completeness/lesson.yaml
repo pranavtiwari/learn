@@ -1,0 +1,11 @@
+id: 19-03
+slug: ui-state-completeness
+title: "Complete UI State Coverage: Empty, Loading, Partial & Error States"
+track: 19-ux-hci
+level: L2
+order: 182
+language: python
+estimated_minutes: 60
+prerequisites: [15-02]
+tags: [ux, hci, ui-states, state-machine, undo, error-recovery]
+summary: "Guarantee every data-driven screen handles empty, loading, partial, error, and populated states, with visible system status, double-submit guards, and undo over confirmations."

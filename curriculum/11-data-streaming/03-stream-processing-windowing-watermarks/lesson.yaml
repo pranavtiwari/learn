@@ -1,0 +1,11 @@
+id: 11-03
+slug: stream-processing-windowing-watermarks
+title: "Stream Processing: Event-Time Windowing & Watermarks"
+track: 11-data-streaming
+level: L4
+order: 151
+language: go
+estimated_minutes: 105
+prerequisites: [11-02]
+tags: [streaming, event-time, watermarks, windowing, triggers, allowed-lateness]
+summary: "Process out-of-order event streams accurately using tumbling/sliding/session windows, heuristic watermarks, and allowed-lateness triggers."

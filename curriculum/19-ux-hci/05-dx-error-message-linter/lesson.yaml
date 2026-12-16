@@ -1,0 +1,11 @@
+id: 19-05
+slug: dx-error-message-linter
+title: "Developer Experience: Actionable Errors, CLI & API Diagnostics"
+track: 19-ux-hci
+level: L2
+order: 184
+language: python
+estimated_minutes: 60
+prerequisites: [00-03]
+tags: [ux, dx, error-messages, cli, api-design, least-astonishment]
+summary: "Apply DX-as-HCI — least astonishment, consistent exit codes/HTTP semantics, and actionable diagnostics — to lint CLI and API error messages for what failed, why, and how to fix it."

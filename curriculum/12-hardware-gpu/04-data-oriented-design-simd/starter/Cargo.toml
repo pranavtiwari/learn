@@ -1,0 +1,8 @@
+[package]
+name = "dod_simd"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "dod_simd"
+path = "src/lib.rs"

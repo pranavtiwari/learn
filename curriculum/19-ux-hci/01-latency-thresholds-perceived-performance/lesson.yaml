@@ -1,0 +1,11 @@
+id: 19-01
+slug: latency-thresholds-perceived-performance
+title: "Latency Thresholds & Perceived Performance (100ms / 1s / 10s)"
+track: 19-ux-hci
+level: L2
+order: 180
+language: python
+estimated_minutes: 75
+prerequisites: [00-05, 15-03]
+tags: [ux, hci, latency, perceived-performance, nielsen, frame-budget]
+summary: "Apply Nielsen's response-time limits (100ms instantaneous, 1s flow, 10s attention) and perceived-performance techniques (skeletons, optimistic UI, progressive rendering) to a frame-budget profiler."

@@ -1,0 +1,11 @@
+id: 04-08
+slug: socket-limits-network-debugging
+title: "Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v)"
+track: 04-networking
+level: L2
+order: 171
+language: go
+estimated_minutes: 75
+prerequisites: [04-01, 04-03]
+tags: [networking, debugging, cidr, nat, conntrack, ss, dig, tcpdump, curl]
+summary: "Diagnose production network failures from terminal evidence: CIDR/subnet and NAT mapping, ephemeral-port and TIME_WAIT exhaustion, and parsing ss/dig/tcpdump/curl -v traces."

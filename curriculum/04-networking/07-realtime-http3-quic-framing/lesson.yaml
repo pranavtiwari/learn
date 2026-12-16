@@ -1,0 +1,11 @@
+id: 04-07
+slug: realtime-http3-quic-framing
+title: "Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams"
+track: 04-networking
+level: L3
+order: 170
+language: go
+estimated_minutes: 90
+prerequisites: [04-02, 04-05]
+tags: [networking, websockets, sse, http3, quic, multiplexing, streaming]
+summary: "Implement WebSocket (RFC 6455) handshake and framing plus Server-Sent Events over raw TCP, and model HTTP/3/QUIC stream multiplexing without TCP head-of-line blocking."

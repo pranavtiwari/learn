@@ -1,6 +1,6 @@
 # Master Curriculum Roadmap
 
-Status legend: `[x]` Published & tested (102) | `[ ]` Planned (16) | **Total:** 118 units across 20 tracks
+Status legend: `[x]` Published & tested (118) | `[ ]` Planned (0) | **Total:** 118 units across 20 tracks
 
 ## Track 00: Software Craftsmanship & Engineering Foundations (`python`)
 - [x] `00-01` [Clean Code, Modularity & API Design](curriculum/00-foundations/01-clean-code-api-design/README.md) (L1)
@@ -41,8 +41,8 @@ Status legend: `[x]` Published & tested (102) | `[ ]` Planned (16) | **Total:** 
 - [x] `04-04` [L7 Load Balancer & Token-Bucket Rate Limiter](curriculum/04-networking/04-l7-load-balancer-rate-limiter/README.md) (L3)
 - [x] `04-05` [HTTP/2 Framing, Multiplexing & Flow Control](curriculum/04-networking/05-http2-framing-multiplexing/README.md) (L3)
 - [x] `04-06` [Reliable Transport over UDP — Congestion Control & ARQ](curriculum/04-networking/06-reliable-transport-over-udp/README.md) (L3)
-- [ ] `04-07` Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams (L3)
-- [ ] `04-08` Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v) (L2)
+- [x] `04-07` [Real-Time Protocols & HTTP/3: WebSockets, SSE and QUIC Streams](curriculum/04-networking/07-realtime-http3-quic-framing/README.md) (L3)
+- [x] `04-08` [Socket Limits, IP/NAT & Network Debugging Lab (ss, dig, tcpdump, curl -v)](curriculum/04-networking/08-socket-limits-network-debugging/README.md) (L2)
 
 ## Track 05: Storage Systems & Databases (`go`)
 - [x] `05-01` [Crash-Safe Write-Ahead Log (WAL)](curriculum/05-storage-systems/01-write-ahead-log/README.md) (L2)
@@ -92,21 +92,21 @@ Status legend: `[x]` Published & tested (102) | `[ ]` Planned (16) | **Total:** 
 - [x] `10-02` [Bytecode Compiler & Stack-Based Virtual Machine](curriculum/10-compilers/02-bytecode-compiler-stack-vm/README.md) (L3)
 - [x] `10-03` [Static Type Checking, Scope Resolution & Type Inference](curriculum/10-compilers/03-type-checking-scope-inference/README.md) (L3)
 - [x] `10-04` [Intermediate Representation (SSA) & Core Optimization Passes](curriculum/10-compilers/04-ssa-ir-optimization-passes/README.md) (L3)
-- [ ] `10-05` Developer Tooling: Formatter, Linter & Incremental LSP Server (L4)
+- [x] `10-05` [Developer Tooling: Formatter, Linter & Incremental LSP Server](curriculum/10-compilers/05-formatter-linter-lsp/README.md) (L4)
 
 ## Track 11: Data Engineering, Columnar Storage & Streaming (`go`)
 - [x] `11-01` [Columnar File Format (Mini Parquet: RLE, Dictionary Encoding & Pushdown)](curriculum/11-data-streaming/01-columnar-file-format-mini-parquet/README.md) (L3)
 - [x] `11-02` [Partitioned Event Log & Consumer Groups (Mini Kafka)](curriculum/11-data-streaming/02-partitioned-event-log-mini-kafka/README.md) (L3)
-- [ ] `11-03` Stream Processing: Event-Time Windowing & Watermarks (L4)
+- [x] `11-03` [Stream Processing: Event-Time Windowing & Watermarks](curriculum/11-data-streaming/03-stream-processing-windowing-watermarks/README.md) (L4)
 - [x] `11-04` [Vectorized Analytical Execution & Columnar Aggregations](curriculum/11-data-streaming/04-vectorized-analytical-execution/README.md) (L3)
-- [ ] `11-05` Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC) (L4)
+- [x] `11-05` [Exactly-Once Checkpointing, State Backends & Change Data Capture (CDC)](curriculum/11-data-streaming/05-checkpointing-state-cdc/README.md) (L4)
 
 ## Track 12: Hardware Sympathy, Lock-Free Concurrency & GPUs (`rust`)
-- [ ] `12-01` Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks (L3)
-- [ ] `12-02` Zero-Copy I/O, `mmap` & Streaming Binary Parsers (L3)
-- [ ] `12-03` GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels (L4)
-- [ ] `12-04` Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization (L3)
-- [ ] `12-05` Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues (L4)
+- [x] `12-01` [Lock-Free SPSC Ring Buffer & False-Sharing Benchmarks](curriculum/12-hardware-gpu/01-lockfree-spsc-false-sharing/README.md) (L3)
+- [x] `12-02` [Zero-Copy I/O, `mmap` & Streaming Binary Parsers](curriculum/12-hardware-gpu/02-zero-copy-io-mmap-parsers/README.md) (L3)
+- [x] `12-03` [GPU Architecture, Roofline Model & Memory-Bound vs. Compute-Bound Kernels](curriculum/12-hardware-gpu/03-gpu-architecture-roofline-model/README.md) (L4)
+- [x] `12-04` [Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization](curriculum/12-hardware-gpu/04-data-oriented-design-simd/README.md) (L3)
+- [x] `12-05` [Memory Ordering, Atomic State Machines & Lock-Free MPMC Queues](curriculum/12-hardware-gpu/05-memory-ordering-lockfree-mpmc/README.md) (L4)
 
 ## Track 13: Deterministic Simulation, Verification & Reliability (`go`)
 - [x] `13-01` [Deterministic Simulation Testing (Seeded Fault-Injecting Network & Clock)](curriculum/13-simulation-verification/01-deterministic-simulation-testing/README.md) (L4)
@@ -153,9 +153,9 @@ Status legend: `[x]` Published & tested (102) | `[ ]` Planned (16) | **Total:** 
 - [x] `18-07` [Feature Flags, Progressive Rollouts & Kill Switches (LaunchDarkly & Statsig)](curriculum/18-production-observability/07-feature-flags-dynamic-config-rollouts/README.md) (L2)
 
 ## Track 19: User Experience, HCI & Developer Experience (`python`)
-- [ ] `19-01` Latency Thresholds & Perceived Performance (100ms / 1s / 10s) (L2)
-- [ ] `19-02` Interaction Laws: Fitts's Law, Hick's Law & Working Memory (L2)
-- [ ] `19-03` Complete UI State Coverage: Empty, Loading, Partial & Error States (L2)
-- [ ] `19-04` Accessibility Audit: Contrast, Keyboard Navigation & ARIA (L3)
-- [ ] `19-05` Developer Experience: Actionable Errors, CLI & API Diagnostics (L2)
-- [ ] `19-06` Usability Instrumentation: Funnels, Rage Clicks & Task Analytics (L3)
+- [x] `19-01` [Latency Thresholds & Perceived Performance (100ms / 1s / 10s)](curriculum/19-ux-hci/01-latency-thresholds-perceived-performance/README.md) (L2)
+- [x] `19-02` [Interaction Laws: Fitts's Law, Hick's Law & Working Memory](curriculum/19-ux-hci/02-fitts-hick-interaction-laws/README.md) (L2)
+- [x] `19-03` [Complete UI State Coverage: Empty, Loading, Partial & Error States](curriculum/19-ux-hci/03-ui-state-completeness/README.md) (L2)
+- [x] `19-04` [Accessibility Audit: Contrast, Keyboard Navigation & ARIA](curriculum/19-ux-hci/04-accessibility-audit/README.md) (L3)
+- [x] `19-05` [Developer Experience: Actionable Errors, CLI & API Diagnostics](curriculum/19-ux-hci/05-dx-error-message-linter/README.md) (L2)
+- [x] `19-06` [Usability Instrumentation: Funnels, Rage Clicks & Task Analytics](curriculum/19-ux-hci/06-usability-instrumentation/README.md) (L3)

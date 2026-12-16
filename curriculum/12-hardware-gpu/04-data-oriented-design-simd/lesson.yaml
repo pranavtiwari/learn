@@ -1,0 +1,11 @@
+id: 12-04
+slug: data-oriented-design-simd
+title: "Data-Oriented Design (AoS vs. SoA) & SIMD Vectorization"
+track: 12-hardware-gpu
+level: L3
+order: 162
+language: rust
+estimated_minutes: 90
+prerequisites: [03-04]
+tags: [rust, dod, aos, soa, simd, cache-lines, vectorization]
+summary: "Restructure Array-of-Structs into Struct-of-Arrays layouts and write portable SIMD/auto-vectorizable kernels for scanning and dot products."
