@@ -1,4 +1,4 @@
-# Software Engineering Mastery — The Book
+# Software Engineering
 
 > **Build from first principles. Master systems, scale, and craft.**
 
