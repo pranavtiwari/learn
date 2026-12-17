@@ -1,6 +1,6 @@
-# Software Engineering
+# Elements of Software Engineering
 
-> **Build from first principles. Master systems, scale, and craft.**
+> **From Clean Code and Kernels to Consensus and AI**
 
 This is a comprehensive tour of the entire curriculum: 21 modules (tracks), 124 lessons (units), and roughly 170 hours of reading-and-building. Each chapter explains why the domain matters in production, lays out the core mental models you will internalize, maps out every lesson in progression, and summarizes the working artifacts you will have built by the end. Follow the lesson links to inspect detailed theory sections, ASCII diagrams, failure analyses, starter contracts, and automated test suites.
 

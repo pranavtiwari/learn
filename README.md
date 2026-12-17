@@ -41,7 +41,7 @@ Your code lives in `work/` (gitignored), so pulling updates from this repository
 
 ## The Book (One Page Per Module)
 
-**[📖 BOOK.md](BOOK.md)** — a book-style tour of all 21 modules: what each module teaches, what you'll be able to do, every lesson in order, and what you'll build. Start there for the big picture, then follow the lesson links.
+**[📖 Elements of Software Engineering (`BOOK.md`)](BOOK.md)** — *From Clean Code and Kernels to Consensus and AI.* A book-style tour of all 21 modules: what each module teaches, what you'll be able to do, every lesson in order, and what you'll build. Start there for the big picture, then follow the lesson links.
 
 ## Four Ways to Follow This Repo
 
