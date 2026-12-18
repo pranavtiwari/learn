@@ -1,4 +1,4 @@
-# Software Engineering Mastery (`learn`)
+# Elements of Software Engineering (`learn`)
 
 > **Build from first principles. Master systems, scale, and craft.**
 
